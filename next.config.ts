@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "personal123-development.zohostratus.in",
+        hostname: "personal1234-development.zohostratus.in",
         pathname: "/**",
       },
     ],
