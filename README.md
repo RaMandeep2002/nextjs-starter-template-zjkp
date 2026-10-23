@@ -14,7 +14,7 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-The contact route uses SMTP to send enquiries to `CONTACT_TO` (defaults to `sales@srgdigiworld.com`). Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASSWORD` in `.env.local`. During local development, the route returns success without sending when SMTP is not configured.
+The contact route uses SMTP to send enquiries to `CONTACT_TO` (defaults to `sales@srgdigiworld.com`) and an acknowledgement to the email address submitted by the user. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASSWORD` in `.env.local`. During local development, the route returns success without sending when SMTP is not configured.
 
 ## Project structure
 

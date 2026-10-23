@@ -1,8 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export function Logo({ light = false }: { light?: boolean }) {
-  return <Link href="/" aria-label="SRG Digi World home" className="group inline-flex items-center gap-2.5">
-    <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-blue-500/20">S</span>
-    <span className={light ? "text-white" : "text-slate-950"}><span className="block text-[13px] font-extrabold leading-none tracking-[0.14em]">SRG</span><span className="mt-0.5 block text-[9px] font-bold uppercase leading-none tracking-[0.22em] opacity-60">Digi World</span></span>
-  </Link>;
+  return (
+    <Link
+      href="/"
+      aria-label="SRG Digi World home"
+      className="group inline-flex items-center gap-2.5"
+    >
+      <Image
+        src="/logo_ead9e228070deddd436d03f409cc2f2d_1x.png"
+        alt="SRG Digi World"
+        width={144}
+        height={36}
+        className="h-9 w-auto"
+        priority
+      />
+    </Link>
+  );
 }

@@ -95,7 +95,7 @@ export function ContactForm() {
       )}
       {status === "error" && (
         <p className="mt-5 rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-600">
-          Something went wrong. Please email sales@srgdigiworld.com directly.
+          Something went wrong. Please email ramandeepsingh1511@gmail.com directly.
         </p>
       )}
       <button

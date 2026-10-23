@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { siteConfig } from "@/data/site-config";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -46,7 +50,7 @@ export default function RootLayout({
     sameAs: Object.values(siteConfig.socials),
   };
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" className={cn("font-sans", geist.variable)}>
       <body>
         <script
           type="application/ld+json"

@@ -11,10 +11,6 @@ const contactSchema = z.object({
 export async function POST(request: Request) {
     try {
         const payload = contactSchema.parse(await request.json());
-        console.log(process.env.SMTP_HOST,
-            process.env.SMTP_PORT,
-            process.env.SMTP_USER,
-            process.env.SMTP_PASSWORD)
         const {
             SMTP_HOST,
             SMTP_PORT,
@@ -39,21 +35,15 @@ export async function POST(request: Request) {
             secure: Number(SMTP_PORT) === 465,
             auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
         });
-        console.log("enter")
-        await transporter.sendMail({
-            from: SMTP_USER,
-            to: CONTACT_TO,
-            replyTo: payload.email,
-            subject: `New enquiry from ${payload.name} — ${payload.service}`,
-            text: [
-                `Name: ${payload.name}`,
-                `Email: ${payload.email}`,
-                `Phone: ${payload.phone}`,
-                `Service: ${payload.service}`,
-                "",
-                payload.message,
-            ].join("\n"),
-            html: `
+        const enquiryText = [
+            `Name: ${payload.name}`,
+            `Email: ${payload.email}`,
+            `Phone: ${payload.phone}`,
+            `Service: ${payload.service}`,
+            "",
+            payload.message,
+        ].join("\n");
+        const enquiryHtml = `
 <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;color:#111827;">
   <h2 style="margin:0 0 20px 0;font-size:18px;font-weight:600;padding-bottom:12px;border-bottom:1px solid #e5e7eb;">New Website Enquiry</h2>
 
@@ -69,9 +59,48 @@ export async function POST(request: Request) {
     <div style="font-size:15px;line-height:1.6;">${escapeHtml(payload.message).replace(/\n/g, "<br />")}</div>
   </div>
 </div>
-`,
-        });
-        console.log("exit")
+`;
+        const confirmationText = [
+            `Hi ${payload.name},`,
+            "",
+            "Thanks for contacting SRG Digi World. We have received your enquiry and a member of our team will be in touch shortly.",
+            "",
+            `Service: ${payload.service}`,
+            `Message: ${payload.message}`,
+            "",
+            "Regards,",
+            "SRG Digi World",
+        ].join("\n");
+        const confirmationHtml = `
+<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;color:#111827;">
+  <h2 style="margin:0 0 20px 0;font-size:18px;font-weight:600;padding-bottom:12px;border-bottom:1px solid #e5e7eb;">Thanks for getting in touch</h2>
+  <p style="font-size:15px;line-height:1.6;">Hi ${escapeHtml(payload.name)},</p>
+  <p style="font-size:15px;line-height:1.6;">We have received your enquiry and a member of our team will be in touch shortly.</p>
+  <div style="margin-top:20px;padding:16px;background:#f8fafc;border-radius:10px;font-size:15px;line-height:1.6;">
+    <strong>Service:</strong> ${escapeHtml(payload.service)}<br />
+    <strong>Message:</strong> ${escapeHtml(payload.message).replace(/\n/g, "<br />")}
+  </div>
+  <p style="margin-top:24px;font-size:15px;line-height:1.6;">Regards,<br />SRG Digi World</p>
+</div>
+`;
+
+        await Promise.all([
+            transporter.sendMail({
+                from: SMTP_USER,
+                to: CONTACT_TO,
+                replyTo: payload.email,
+                subject: `New enquiry from ${payload.name} — ${payload.service}`,
+                text: enquiryText,
+                html: enquiryHtml,
+            }),
+            transporter.sendMail({
+                from: SMTP_USER,
+                to: payload.email,
+                subject: "We received your enquiry — SRG Digi World",
+                text: confirmationText,
+                html: confirmationHtml,
+            }),
+        ]);
 
         return NextResponse.json({ ok: true });
     } catch (error) {
