@@ -462,7 +462,7 @@ export function CertificationSection() {
           </div> */}
         <div className="flex itmes-center justify-center p-4">
           <Image
-            src="/certificate.jpg"
+            src="https://personal123-development.zohostratus.in/certificate.jpg"
             alt="Certificate"
             width={480}
             height={340}
