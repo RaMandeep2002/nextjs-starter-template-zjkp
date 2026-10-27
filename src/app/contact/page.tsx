@@ -87,7 +87,7 @@ function Office({
         src={office.map}
         title={`${office.name} office map`}
         loading="lazy"
-        className="h-40 w-full border-0 grayscale"
+        className="h-40 w-full border-0 grayscale hover:grayscale-0"
       />
     </div>
   );

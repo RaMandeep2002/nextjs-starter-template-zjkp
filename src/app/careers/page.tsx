@@ -238,7 +238,7 @@ export default function CareersPage() {
 
       <Section
         id="apply"
-        className="scroll-mt-24 bg-[#f7f9fc]"
+        className="scroll-mt-24 bg-[#f7f9fc] dark:bg-[#0b1220]"
         aria-labelledby="apply-title"
       >
         <Container>
@@ -247,15 +247,15 @@ export default function CareersPage() {
               <p className="eyebrow">Apply now</p>
               <h2
                 id="apply-title"
-                className="mt-4 text-4xl font-bold tracking-[-0.05em] text-slate-950 sm:text-5xl"
+                className="mt-4 text-4xl font-bold tracking-[-0.05em] text-slate-950 dark:text-slate-100 sm:text-5xl"
               >
                 Let&apos;s make something meaningful.
               </h2>
-              <p className="mt-5 text-base leading-8 text-slate-500">
+              <p className="mt-5 text-base leading-8 text-slate-500 dark:text-slate-400">
                 Tell us a little about yourself and the kind of work you want to
                 do. We&apos;ll get back to you if there&apos;s a potential fit.
               </p>
-              <div className="mt-8 space-y-4 text-sm text-slate-600">
+              <div className="mt-8 space-y-4 text-sm text-slate-600 dark:text-slate-300">
                 <p className="flex items-center gap-3">
                   <Mail size={17} className="text-blue-600" />{" "}
                   careers@srgdigiworld.com
@@ -268,24 +268,24 @@ export default function CareersPage() {
             </div>
             <form
               onSubmit={handleSubmit}
-              className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9"
+              className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-slate-700/60 dark:bg-[#111c2e] dark:shadow-black/20 sm:p-9"
             >
               {submitted ? (
                 <div className="flex min-h-[430px] flex-col items-center justify-center text-center">
-                  <div className="grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-600">
+                  <div className="grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300">
                     <Check size={28} />
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold text-slate-950">
+                  <h3 className="mt-6 text-2xl font-bold text-slate-950 dark:text-slate-100">
                     Application received.
                   </h3>
-                  <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">
+                  <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
                     Thanks for reaching out. Our team will review your
                     application and be in touch soon.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-7 text-sm font-bold text-blue-600 hover:text-blue-700"
+                    className="mt-7 text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     Send another application
                   </button>
@@ -293,10 +293,10 @@ export default function CareersPage() {
               ) : (
                 <>
                   <div className="mb-7">
-                    <p className="text-xl font-bold tracking-[-0.03em] text-slate-950">
+                    <p className="text-xl font-bold tracking-[-0.03em] text-slate-950 dark:text-slate-100">
                       Start a conversation
                     </p>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                       Fields marked with * are required.
                     </p>
                   </div>
@@ -342,7 +342,7 @@ export default function CareersPage() {
                       </select>
                     </Field>
                     <Field label="Resume / CV *" full>
-                      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-500 transition hover:border-blue-400 hover:bg-blue-50">
+                      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-500 transition hover:border-blue-400 hover:bg-blue-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
                         <Upload size={18} className="text-blue-600" />
                         <span>Choose a PDF, DOC, or DOCX file</span>
                         <input

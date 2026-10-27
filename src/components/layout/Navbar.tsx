@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { Logo } from "./Logo";
 
 const zohoLinks = [
@@ -20,12 +21,53 @@ const salesforceLinks = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<"zoho" | "salesforce" | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const { resolvedTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setMounted(true);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    function closeOnOutsideClick(event: PointerEvent) {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setMega(null);
+      }
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMega(null);
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  function toggleTheme() {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  }
+
+  const dark = mounted && resolvedTheme === "dark";
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-white/80 px-4 shadow-xl shadow-slate-900/5 backdrop-blur-xl sm:px-6">
           <Logo />
           <nav
+            ref={navRef}
             className="hidden items-center gap-7 lg:flex"
             aria-label="Main navigation"
           >
@@ -35,11 +77,13 @@ export function Navbar() {
             <div
               className="relative"
               onMouseEnter={() => setMega("zoho")}
-              onMouseLeave={() => setMega(null)}
             >
               <button
+                type="button"
+                onClick={() => setMega(mega === "zoho" ? null : "zoho")}
                 className="nav-link inline-flex items-center gap-1"
                 aria-expanded={mega === "zoho"}
+                aria-haspopup="menu"
               >
                 Zoho <ChevronDown size={14} />
               </button>
@@ -50,11 +94,15 @@ export function Navbar() {
             <div
               className="relative"
               onMouseEnter={() => setMega("salesforce")}
-              onMouseLeave={() => setMega(null)}
             >
               <button
+                type="button"
+                onClick={() =>
+                  setMega(mega === "salesforce" ? null : "salesforce")
+                }
                 className="nav-link inline-flex items-center gap-1"
                 aria-expanded={mega === "salesforce"}
+                aria-haspopup="menu"
               >
                 Salesforce <ChevronDown size={14} />
               </button>
@@ -72,7 +120,8 @@ export function Navbar() {
               Careers
             </Link>
           </nav>
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-3 lg:flex">
+            <ThemeToggle dark={dark} onClick={toggleTheme} />
             <Link
               href="/contact"
               className="button-primary px-4 py-2.5 text-sm"
@@ -100,13 +149,16 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between">
               <Logo />
-              <button
-                onClick={() => setOpen(false)}
-                className="rounded-xl p-2"
-                aria-label="Close navigation"
-              >
-                <X />
-              </button>
+              <div className="flex items-center gap-2">
+                <ThemeToggle dark={dark} onClick={toggleTheme} />
+                <button
+                  onClick={() => setOpen(false)}
+                  className="rounded-xl p-2 text-slate-700"
+                  aria-label="Close navigation"
+                >
+                  <X />
+                </button>
+              </div>
             </div>
             <div className="mt-12 grid gap-2">
               <MobileLink
@@ -158,6 +210,20 @@ export function Navbar() {
         </div>
       )}
     </>
+  );
+}
+
+function ThemeToggle({ dark, onClick }: { dark: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="theme-toggle rounded-xl p-2 text-slate-700 transition hover:bg-slate-100"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   );
 }
 
