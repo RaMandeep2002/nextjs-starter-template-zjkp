@@ -2,7 +2,7 @@ import { AboutSnapshot, CertificationSection, FinalCta, Hero, ProcessSection, Se
 
 export default function Home() {
   return (
-    <>
+    <div className="home-page">
       <Hero />
       <TrustStrip />
       <AboutSnapshot />
@@ -12,6 +12,6 @@ export default function Home() {
       <CertificationSection />
       <TestimonialsSection />
       <FinalCta />
-    </>
+    </div>
   );
 }
