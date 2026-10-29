@@ -12,7 +12,6 @@ import {
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { About29 } from "@/components/about29";
 
 export const metadata: Metadata = {
   title: "About us",
