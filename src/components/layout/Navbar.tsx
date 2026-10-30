@@ -20,6 +20,9 @@ const salesforceLinks = [
   ["Marketing Cloud", "/salesforce/marketing-cloud"],
 ];
 
+// Reusable Button Classes to keep code clean
+const neumorphicButtonClasses = "group inline-flex h-[52px] items-center justify-between gap-4 rounded-full border border-black/10 bg-[#111b4b] px-2 pl-6 text-[14px] font-semibold text-white shadow-[0_5px_0px_rgba(0,0,0,0.2),0_10px_15px_rgba(0,0,0,0.15),inset_0_2px_5px_rgba(255,255,255,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_8px_0px_rgba(0,0,0,0.15),0_14px_20px_rgba(0,0,0,0.2)] active:translate-y-0 dark:border-white/90 dark:bg-[#f4f4f5] dark:text-[#73737d] dark:shadow-[0_5px_0px_rgba(0,0,0,0.06),0_10px_15px_rgba(0,0,0,0.09),inset_0_2px_5px_rgba(255,255,255,0.95)]";
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<"zoho" | "salesforce" | null>(null);
@@ -62,13 +65,24 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between rounded-full border border-black/[0.06] bg-white/70 px-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-xl transition-colors duration-500 dark:border-white/[0.08] dark:bg-[#0a0a0f]/70 dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] sm:px-8">
+     <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6 lg:px-8">
+  <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between rounded-full px-5 sm:px-8
+    /* Light Mode Neumorphic */
+    border border-white/60 bg-[#f7f6f2]/80 backdrop-blur-xl
+    shadow-[0_8px_24px_rgba(0,0,0,0.06),inset_0_2px_4px_rgba(255,255,255,1)]
+    
+    /* Dark Mode Neumorphic */
+    dark:border-white/[0.05] dark:bg-[#0a0a0f]/80 
+    dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_2px_4px_rgba(255,255,255,0.05)]
+    
+    /* Global Transitions */
+    transition-all duration-500"
+  >
           <Logo />
           
           <nav
             ref={navRef}
-            className="hidden items-center gap-8 lg:flex"
+            className={` hidden items-center gap-8 lg:flex `}
             aria-label="Main navigation"
           >
             <Link href="/about" className="nav-link text-[14px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]">
@@ -117,12 +131,13 @@ export function Navbar() {
 
           <div className="hidden items-center gap-4 lg:flex">
             <ThemeToggle dark={dark} onClick={toggleTheme} />
-            <Link
-              href="/contact"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#16068f] px-6 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
-            >
-              Get a free consultation 
-              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            
+            {/* UPDATED NEUMORPHIC BUTTON */}
+            <Link href="/contact" className={neumorphicButtonClasses}>
+              <span>Get a free consultation</span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20 dark:bg-black/5 dark:group-hover:bg-black/10">
+                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
             </Link>
           </div>
 
@@ -196,12 +211,16 @@ export function Navbar() {
               </div>
 
               <div className="border-t border-black/[0.06] p-6 dark:border-white/[0.08]">
+                {/* Mobile version of the Neumorphic Button */}
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[#16068f] text-[15px] font-semibold text-white transition hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
+                  className={`${neumorphicButtonClasses} w-full max-w-full`}
                 >
-                  Get a free consultation <ArrowUpRight size={16} />
+                  <span>Get a free consultation</span>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 dark:bg-black/5">
+                    <ArrowUpRight size={16} />
+                  </div>
                 </Link>
               </div>
             </motion.aside>

@@ -37,13 +37,16 @@ export function SplashScreen() {
       </div>
 
       {/* Text Animation Container */}
-      <div className="relative overflow-hidden px-4">
-        <h1 className="animate-[slideUp_0.8s_ease-out_forwards] text-4xl font-bold tracking-tighter text-[#1a1a1a] dark:text-white sm:text-6xl md:text-7xl">
-            Welcome To <br/>
+      {/* Text Animation Container */}
+      <div className="relative flex flex-col items-center justify-center overflow-hidden px-4 text-center">
+        <span className="animate-[slideUp_0.6s_ease-out_forwards] text-sm font-semibold uppercase tracking-[0.3em] text-[#7c5cff] dark:text-[#a3ff12] sm:text-base">
+          Welcome To
+        </span>
+        <h1 className="animate-[slideUp_0.8s_ease-out_0.2s_forwards] mt-2 text-5xl font-bold tracking-tighter text-[#1a1a1a] opacity-0 dark:text-white sm:text-7xl md:text-8xl">
           SRG Digi World
         </h1>
       </div>
-      
+
       {/* Subtle loading bar */}
       <div className="mt-8 h-[3px] w-48 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
         <div className="h-full w-full origin-left animate-[loadBar_1.5s_ease-in-out_forwards] bg-gradient-to-r from-[#3F56F1] to-[#7c5cff] dark:from-[#a3ff12] dark:to-[#7c5cff]" />
