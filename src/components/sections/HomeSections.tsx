@@ -608,7 +608,7 @@ export function ServicesSection() {
   ];
 
   return (
-    <Section id="services" className="relative overflow-hidden bg-gradient-to-br from-[#3548d9] via-[#3f56f1] to-[#5f43c7] py-24 text-[#f7f6f2] dark:from-[#11183f] dark:via-[#151c4b] dark:to-[#241747]">
+    <Section id="services" className="relative overflow-hidden bg-gradient-to-br from-[#3548d9] via-[#3f56f1] to-[#5f43c7] py-24 text-[#f7f6f2] dark:from-[#11183f] dark:via-[#080b16] dark:to-[#241747]">
       <Container>
         <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/[0.07]" />
         <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
@@ -740,7 +740,7 @@ export function ProcessSection() {
   ];
 
   return (
-      <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
+  <Section className="relative overflow-hidden bg-white  bg-gradient-to-br  py-24 text-[#f7f6f2] dark:from-[#11183f] dark:via-[#080b16] dark:to-[#241747]">
       <Container>
         <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading
@@ -912,7 +912,7 @@ export function TestimonialsSection() {
   ];
 
   return (
-        <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
+      <Section className="relative overflow-hidden bg-white  bg-gradient-to-br  py-24 text-[#f7f6f2] dark:from-[#11183f] dark:via-[#080b16] dark:to-[#241747]">
       <Container>
         <div className="mb-14">
           <SectionHeading
