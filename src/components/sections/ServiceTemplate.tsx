@@ -27,7 +27,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
                 SRG Digi World <span className="opacity-40">/</span> {service.category}
               </Link>
 
-              <h1 className="text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-[80px]">
+              <h1 className="gradient-text text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-[80px]">
                 {service.title}
               </h1>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-neutral-400 sm:text-xl">

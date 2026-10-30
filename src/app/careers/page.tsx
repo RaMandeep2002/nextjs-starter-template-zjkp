@@ -122,7 +122,8 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      <Section className="bg-white">
+
+         <Section className="py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
             <div>
@@ -163,7 +164,7 @@ export default function CareersPage() {
 
       <Section
         id="open-roles"
-        className="bg-slate-50/80"
+        className="bg-slate-50/80 py-12"
         aria-labelledby="roles-title"
       >
         <Container>
@@ -238,7 +239,7 @@ export default function CareersPage() {
 
       <Section
         id="apply"
-        className="scroll-mt-24 bg-[#f7f9fc] dark:bg-[#0b1220]"
+        className="scroll-mt-24 bg-[#f7f9fc] dark:bg-[#0b1220] py-12"
         aria-labelledby="apply-title"
       >
         <Container>
