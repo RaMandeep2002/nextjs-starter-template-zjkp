@@ -125,7 +125,7 @@ export default function AboutPage() {
       </section>
 
       {/* ---------- Values ---------- */}
-      <Section className="bg-slate-50">
+      <Section className="bg-slate-50 py-24">
         <Container>
           <SectionHeading
             eyebrow="What guides us"
@@ -153,7 +153,7 @@ export default function AboutPage() {
       </Section>
 
       {/* ---------- Vision (dark) ---------- */}
-      <Section className="relative overflow-hidden bg-[#0b1220] text-white">
+      <Section className="relative overflow-hidden bg-[#0b1220] text-white py-24">
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-blue-600/20 blur-3xl"
@@ -189,7 +189,7 @@ export default function AboutPage() {
       </Section>
 
       {/* ---------- Team ---------- */}
-      <Section>
+      <Section className="py-24">
         <Container>
           <SectionHeading
             eyebrow="The people behind the progress"
