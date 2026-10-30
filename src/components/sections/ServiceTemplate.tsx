@@ -47,11 +47,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
               </div>
             </Reveal>
           </div>
-        </Container>
-      </section>
-
-      {/* 2. FLOATING OVERVIEW CARD (Overlaps the hero) */}
-      <Section className="service-hero relative z-20 pb-0 py-8">
+              <Section className=" relative z-20 pb-0 py-8 mt-8">
         <Container>
           <div className="rounded-[32px] p-8 sm:p-12 lg:p-16">
             {/* <div className="grid gap-8 sm:grid-cols-[.3fr_1fr]"> */}
@@ -65,6 +61,11 @@ export function ServiceTemplate({ service }: { service: Service }) {
           </div>
         </Container>
       </Section>
+        </Container>
+      </section>
+
+      {/* 2. FLOATING OVERVIEW CARD (Overlaps the hero) */}
+  
 
       {/* 3. BENEFITS / FEATURES GRID */}
       <Section className="py-24 service-hero">
