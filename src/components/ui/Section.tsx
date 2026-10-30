@@ -5,7 +5,7 @@ export function Section({
   className,
   ...props
 }: HTMLAttributes<HTMLElement>) {
-  return <section {...props} className={cn("py-24 sm:py-32", className)}>{children}</section>;
+  return <section {...props} className={cn("", className)}>{children}</section>;
 }
 export function Container({
   children,
@@ -15,7 +15,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-7xl px-6 lg:px-8", className)}>
+    <div className={cn("mx-auto w-full max-w-7xl", className)}>
       {children}
     </div>
   );

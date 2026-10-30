@@ -5,4 +5,198 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Service } from "@/data/services";
 
-export function ServiceTemplate({ service }: { service: Service }) { const Icon = service.icon; return <><section className="service-hero relative overflow-hidden pt-40 sm:pt-48"><div className={`absolute inset-x-0 top-0 -z-10 h-[540px] bg-gradient-to-br ${service.accent} opacity-[.09]`}/><Container><div className="max-w-4xl"><Reveal><Link href="/" className="eyebrow">SRG Digi World / {service.category}</Link><div className="mt-7 flex items-start gap-5"><div className={`hidden size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${service.accent} text-white shadow-lg sm:grid`}><Icon size={29}/></div><div><h1 className="text-5xl font-bold leading-[1.02] tracking-[-0.06em] text-slate-950 sm:text-7xl">{service.title}</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">{service.description}</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/contact" className="button-primary">Talk to an expert <ArrowRight size={17}/></Link><Link href="#overview" className="button-secondary">Explore the approach <ArrowRight size={17}/></Link></div></div></div></Reveal></div><div id="overview" className="mt-20 grid gap-8 border-t border-slate-200 py-10 sm:grid-cols-[.45fr_1fr]"><p className="eyebrow">The opportunity</p><p className="max-w-3xl text-2xl font-medium leading-10 tracking-[-0.03em] text-slate-800">{service.overview}</p></div></Container></section><Section><Container><SectionHeading eyebrow="What good looks like" title="Designed around the way you work." text="Technology should adapt to your ambition. These are the building blocks we bring together to create a better outcome."/><div className="mt-12 grid gap-4 md:grid-cols-3">{service.features.map((feature, i) => { const FeatureIcon = feature.icon; return <Reveal key={feature.title} delay={i * .08}><div className="h-full rounded-2xl border border-slate-100 bg-slate-50/70 p-7 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5"><div className="grid size-11 place-items-center rounded-xl bg-white text-blue-600 shadow-sm"><FeatureIcon size={20}/></div><h3 className="mt-10 text-xl font-bold text-slate-950">{feature.title}</h3><p className="mt-3 text-sm leading-7 text-slate-500">{feature.text}</p></div></Reveal>})}</div></Container></Section><Section className="bg-[#0b1220] text-white"><Container><div className="grid gap-14 lg:grid-cols-2"><div><p className="eyebrow text-blue-300">The difference it makes</p><h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">Progress should feel tangible.</h2><p className="mt-6 max-w-md leading-8 text-slate-400">We keep the work close to the outcomes your team and customers can actually feel.</p></div><div className="grid gap-4">{service.benefits.map((benefit) => <div key={benefit} className="flex items-center gap-4 border-b border-white/10 pb-5 text-lg font-medium"><span className="grid size-8 place-items-center rounded-full bg-blue-500/20 text-blue-300"><Check size={16}/></span>{benefit}</div>)}</div></div></Container></Section><Section><Container><div className="grid gap-14 lg:grid-cols-[.6fr_1.4fr]"><SectionHeading eyebrow="How we work together" title="A process built for momentum."/><div className="grid gap-0">{service.process.map((step, i) => <Reveal key={step.title} delay={i * .08}><div className="flex gap-6 border-t border-slate-200 py-7"><span className="text-sm font-bold text-blue-600">0{i + 1}</span><div><h3 className="text-xl font-bold text-slate-950">{step.title}</h3><p className="mt-2 max-w-lg text-sm leading-7 text-slate-500">{step.text}</p></div></div></Reveal>)}</div></div></Container></Section><Section className="bg-slate-50/70"><Container><SectionHeading eyebrow="Questions, answered" title="A clearer start."/><div className="mx-auto mt-10 max-w-3xl">{service.faqs.map((faq) => <details key={faq.question} className="group border-t border-slate-200 py-5"><summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-900">{faq.question}<ChevronDown size={18} className="transition group-open:rotate-180"/></summary><p className="max-w-2xl pt-4 text-sm leading-7 text-slate-500">{faq.answer}</p></details>)}</div></Container></Section><Section className="pt-8"><Container><div className="rounded-[2rem] bg-gradient-to-br from-blue-600 to-violet-700 px-8 py-14 text-center sm:px-16"><h2 className="text-3xl font-bold text-white sm:text-4xl">Let&apos;s make the next step useful.</h2><p className="mx-auto mt-4 max-w-lg text-blue-100">Tell us where you are today. We&apos;ll help you see what could be possible.</p><Link href="/contact" className="button-light mt-8">Get a free consultation <ArrowRight size={17}/></Link></div></Container></Section></>; }
+export function ServiceTemplate({ service }: { service: Service }) {
+  const Icon = service.icon;
+
+  return (
+    <div className="bg-[#f7f6f2] text-[#1a1a1a] transition-colors duration-500 dark:bg-[#0a0a0f] dark:text-[#f7f6f2]">
+      
+      {/* 1. HERO SECTION (WordPress Block Style) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f0f0ff] to-[#f7f6f2] pt-40 pb-32 dark:from-[#0a0a0f] dark:to-[#0a0a0f] sm:pt-48">
+        {/* Glow Effects */}
+        <div className={`pointer-events-none absolute -top-40 -left-40 -z-10 h-[700px] w-[700px] rounded-full bg-gradient-to-br ${service.accent} opacity-[0.15] blur-[120px]`} />
+        
+        <Container className="relative z-10">
+          <div className="max-w-4xl">
+            <Reveal>
+              {/* Breadcrumb Pill */}
+              <Link
+                href="/"
+                className="mb-8 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/70 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.15em] text-[#3F56F1] shadow-sm backdrop-blur-md transition-colors hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12] dark:hover:bg-white/10"
+              >
+                SRG Digi World <span className="opacity-40">/</span> {service.category}
+              </Link>
+
+              <h1 className="text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-[80px]">
+                {service.title}
+              </h1>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-neutral-400 sm:text-xl">
+                {service.description}
+              </p>
+
+              {/* Primary Action */}
+              <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <Link
+                  href="/contact"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] px-8 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#3F56F1] hover:shadow-[0_12px_24px_-4px_rgba(63,86,241,0.4)] dark:bg-white dark:text-[#1a1a1a] dark:hover:bg-[#a3ff12]"
+                >
+                  Talk to an expert <ArrowRight size={18} />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2. FLOATING OVERVIEW CARD (Overlaps the hero) */}
+      <Section className="relative z-20 -mt-20 pb-0 sm:-mt-24">
+        <Container>
+          <div className="rounded-[32px] bg-white p-8 shadow-[0_20px_40px_rgba(0,0,0,0.08)] dark:bg-[#11111a] dark:shadow-[0_20px_40px_rgba(0,0,0,0.4)] sm:p-12 lg:p-16">
+            {/* <div className="grid gap-8 sm:grid-cols-[.3fr_1fr]"> */}
+              {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7c5cff] dark:text-[#a3ff12]">
+                The Opportunity
+              </p> */}
+              <p className="text-2xl font-medium leading-[1.6] tracking-[-0.02em] text-[#1a1a1a] dark:text-white sm:text-3xl">
+                {service.overview}
+              </p>
+            {/* </div> */}
+          </div>
+        </Container>
+      </Section>
+
+      {/* 3. BENEFITS / FEATURES GRID */}
+      <Section className="py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Why it matters"
+            title="Built for growth."
+            text="Technology should adapt to your ambition. These are the building blocks we bring together to create a better outcome."
+          />
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {service.features.map((feature, i) => {
+              const FeatureIcon = feature.icon;
+              return (
+                <Reveal key={feature.title} delay={i * 0.08}>
+                  <div className="h-full rounded-2xl border border-black/5 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#11111a] dark:hover:bg-[#1a1a24]">
+                    <div className="grid size-12 place-items-center rounded-xl bg-[#f7f6f2] text-[#3F56F1] shadow-sm dark:bg-white/5 dark:text-[#a3ff12]">
+                      <FeatureIcon size={22} />
+                    </div>
+                    <h3 className="mt-8 text-xl font-bold text-[#1a1a1a] dark:text-white">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-500 dark:text-neutral-400">
+                      {feature.text}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </Section>
+
+      {/* 4. DARK BANNER / BENEFITS SPLIT */}
+      <Section className="bg-[#0b1220] text-white">
+        <Container className="py-24">
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7c5cff] dark:text-[#a3ff12]">
+                The difference it makes
+              </p>
+              <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
+                Progress should feel tangible.
+              </h2>
+              <p className="mt-6 max-w-md leading-8 text-slate-400">
+                We keep the work close to the outcomes your team and customers
+                can actually feel.
+              </p>
+            </div>
+            <div className="grid gap-4">
+              {service.benefits.map((benefit) => (
+                <div
+                  key={benefit}
+                  className="flex items-center gap-4 border-b border-white/10 pb-5 text-lg font-medium"
+                >
+                  <span className="grid size-8 place-items-center rounded-full bg-[#3F56F1]/20 text-[#7c5cff] dark:text-[#a3ff12]">
+                    <Check size={16} />
+                  </span>
+                  {benefit}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. VERTICAL TIMELINE (Light/Dark adaptive) */}
+      <Section className="bg-[#f7f6f2] py-24 dark:bg-[#0a0a0f]">
+        <Container>
+          <div className="mb-20 flex flex-col items-center text-center">
+            <SectionHeading
+              eyebrow="How we work together"
+              title="A process built for momentum."
+            />
+          </div>
+
+          <div className="relative mx-auto max-w-4xl">
+            {/* Central Line */}
+            <div className="absolute left-6 top-2 h-[calc(100%-1rem)] w-px bg-slate-200 dark:bg-white/10 md:left-1/2 md:-translate-x-1/2" />
+
+            <div className="flex flex-col gap-12">
+              {service.process.map((step, i) => {
+                const isEven = i % 2 === 0;
+                return (
+                  <Reveal key={step.title} delay={i * 0.1}>
+                    <div className={`group relative flex flex-col gap-4 md:flex-row md:items-center md:gap-12 ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}>
+                      
+                      {/* Content Box */}
+                      <div className={`flex-1 pl-16 md:pl-0 ${isEven ? "md:text-right" : "md:text-left"}`}>
+                        <div className="rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md dark:bg-[#11111a] dark:shadow-black/40">
+                          <h3 className="text-xl font-bold text-[#1a1a1a] transition-colors duration-300 group-hover:text-[#3F56F1] dark:text-white dark:group-hover:text-[#a3ff12] md:text-2xl">
+                            {step.title}
+                          </h3>
+                          <p className="mt-3 text-sm leading-7 text-slate-500 dark:text-neutral-400 md:text-base">
+                            {step.text}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Timeline Dot */}
+                      <div className="absolute left-6 top-6 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-[#f7f6f2] text-sm font-bold text-[#3F56F1] shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,1)] transition-all duration-300 group-hover:bg-[#3F56F1] group-hover:text-white dark:bg-[#0a0a0f] dark:text-[#a3ff12] dark:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.6),inset_-2px_-2px_4px_rgba(255,255,255,0.05)] dark:group-hover:bg-[#a3ff12] dark:group-hover:text-[#0a0a0f] md:left-1/2 md:top-1/2 md:-translate-y-1/2 md:translate-x-[-50%]">
+                        0{i + 1}
+                      </div>
+
+                      {/* Spacer */}
+                      <div className="hidden flex-1 md:block" />
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 6. FINAL CTA BLOCK */}
+      <Section className="pb-24">
+        <Container>
+          <div className="rounded-[2rem] bg-gradient-to-br from-[#3F56F1] to-[#16068f] px-8 py-16 text-center shadow-2xl sm:px-16 sm:py-24">
+            <h2 className="text-3xl font-bold text-white dark:text-white sm:text-5xl">
+              Let&apos;s make the next step useful.
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-blue-100">
+              Tell us where you are today. We&apos;ll help you see what could be possible.
+            </p>
+            <Link 
+              href="/contact" 
+              className="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-white px-8 text-[15px] font-bold text-[#1a1a1a] dark:text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#f7f6f2] hover:shadow-[0_8px_24px_rgba(255,255,255,0.2)]"
+            >
+              Get a free consultation <ArrowRight size={18} />
+            </Link>
+          </div>
+        </Container>
+      </Section>
+
+    </div>
+  );
+}

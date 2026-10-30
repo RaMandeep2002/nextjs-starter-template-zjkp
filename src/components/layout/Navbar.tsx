@@ -108,7 +108,7 @@ export function Navbar() {
               Web Dev
             </Link>
             <Link href="/digital-marketing" className="nav-link text-[14px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]">
-              Marketing
+              Custom 
             </Link>
             <Link href="/careers" className="nav-link text-[14px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]">
               Careers
@@ -119,7 +119,7 @@ export function Navbar() {
             <ThemeToggle dark={dark} onClick={toggleTheme} />
             <Link
               href="/contact"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1a1a1a] px-6 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#16068f] px-6 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
             >
               Get a free consultation 
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -199,7 +199,7 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[#1a1a1a] text-[15px] font-semibold text-white transition hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[#16068f] text-[15px] font-semibold text-white transition hover:bg-[#16068f] dark:bg-[#a3ff12] dark:text-[#1a1a1a] dark:hover:bg-white"
                 >
                   Get a free consultation <ArrowUpRight size={16} />
                 </Link>
