@@ -12,9 +12,11 @@ export function ServiceTemplate({ service }: { service: Service }) {
     <div className="bg-[#f7f6f2] text-[#1a1a1a] transition-colors duration-500 dark:bg-[#0a0a0f] dark:text-[#f7f6f2]">
       
       {/* 1. HERO SECTION (WordPress Block Style) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f0f0ff] to-[#f7f6f2] pt-40 pb-32 dark:from-[#0a0a0f] dark:to-[#0a0a0f] sm:pt-48">
+      <section className="service-hero relative overflow-hidden  pt-40 pb-32  sm:pt-48">
         {/* Glow Effects */}
         <div className={`pointer-events-none absolute -top-40 -left-40 -z-10 h-[700px] w-[700px] rounded-full bg-gradient-to-br ${service.accent} opacity-[0.15] blur-[120px]`} />
+            <div className="hero-blob hero-blob-one" />
+        <div className="hero-blob hero-blob-two" />
         
         <Container className="relative z-10">
           <div className="max-w-4xl">
@@ -49,9 +51,9 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </section>
 
       {/* 2. FLOATING OVERVIEW CARD (Overlaps the hero) */}
-      <Section className="relative z-20 -mt-20 pb-0 sm:-mt-24">
+      <Section className="service-hero relative z-20 pb-0 py-8">
         <Container>
-          <div className="rounded-[32px] bg-white p-8 shadow-[0_20px_40px_rgba(0,0,0,0.08)] dark:bg-[#11111a] dark:shadow-[0_20px_40px_rgba(0,0,0,0.4)] sm:p-12 lg:p-16">
+          <div className="rounded-[32px] p-8 sm:p-12 lg:p-16">
             {/* <div className="grid gap-8 sm:grid-cols-[.3fr_1fr]"> */}
               {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7c5cff] dark:text-[#a3ff12]">
                 The Opportunity
@@ -65,14 +67,14 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 3. BENEFITS / FEATURES GRID */}
-      <Section className="py-24">
+      <Section className="py-24 service-hero">
         <Container>
           <SectionHeading
             eyebrow="Why it matters"
             title="Built for growth."
             text="Technology should adapt to your ambition. These are the building blocks we bring together to create a better outcome."
           />
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-2">
             {service.features.map((feature, i) => {
               const FeatureIcon = feature.icon;
               return (
@@ -129,7 +131,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 5. VERTICAL TIMELINE (Light/Dark adaptive) */}
-      <Section className="bg-[#f7f6f2] py-24 dark:bg-[#0a0a0f]">
+      <Section className="service-hero py-24">
         <Container>
           <div className="mb-20 flex flex-col items-center text-center">
             <SectionHeading
@@ -178,7 +180,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 6. FINAL CTA BLOCK */}
-      <Section className="pb-24">
+      <Section className="service-hero py-24">
         <Container>
           <div className="rounded-[2rem] bg-gradient-to-br from-[#3F56F1] to-[#16068f] px-8 py-16 text-center shadow-2xl sm:px-16 sm:py-24">
             <h2 className="text-3xl font-bold text-white dark:text-white sm:text-5xl">
