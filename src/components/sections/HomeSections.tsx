@@ -510,12 +510,13 @@ function ValueCard({
 }) {
   return (
     <Reveal className="h-full" delay={0.1}>
+          {/* <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]"></Section> */}
       {/* NEUMORPHIC CARD */}
       <div
-        className="h-full rounded-[24px] bg-[#f7f6f2] p-8 transition-all duration-300 ease-out
+        className="h-full rounded-[24px] bg-[#f5f7fb] p-8 transition-all duration-300 ease-out
         shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,1)] 
         hover:-translate-y-1 hover:shadow-[12px_12px_24px_rgba(0,0,0,0.08),-12px_-12px_24px_rgba(255,255,255,1)] 
-        dark:bg-[#0a0a0f] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
+        dark:bg-[#080b16] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
         dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.5),-12px_-12px_24px_rgba(255,255,255,0.04)]"
       >
         <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#f7f6f2] text-[#0a0a0f] shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,1)] dark:bg-[#0a0a0f] dark:text-[#a3ff12] dark:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.4),inset_-2px_-2px_4px_rgba(255,255,255,0.03)]">
@@ -534,7 +535,7 @@ function ValueCard({
 
 export function AboutSnapshot() {
   return (
-    <Section className="bg-[#f7f6f2] dark:bg-[#0a0a0f]">
+       <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
       <Container>
         <div className="grid gap-16 lg:grid-cols-2 lg:items-start">
           <Reveal>
@@ -674,7 +675,7 @@ export function ServicesSection() {
 /* ---------- STATS ---------- */
 export function StatsSection() {
   return (
-    <Section className="bg-[#f1f0ea] dark:bg-[#141420]">
+     <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_2fr] lg:items-center">
           <div>
@@ -739,7 +740,7 @@ export function ProcessSection() {
   ];
 
   return (
-    <Section className="bg-[#f7f6f2] dark:bg-[#0a0a0f]">
+      <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
       <Container>
         <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading
@@ -756,7 +757,7 @@ export function ProcessSection() {
                   className="rounded-[24px] bg-[#f7f6f2] p-7 transition-all duration-300 ease-out
                   shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,1)] 
                   hover:-translate-y-1 hover:shadow-[12px_12px_24px_rgba(0,0,0,0.08),-12px_-12px_24px_rgba(255,255,255,1)]
-                  dark:bg-[#0a0a0f] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
+                  dark:bg-[#080b16] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
                   dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.5),-12px_-12px_24px_rgba(255,255,255,0.04)]"
                 >
                   <span className="font-display text-sm text-[#7c5cff] dark:text-[#a3ff12]">
@@ -911,7 +912,7 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <Section className="bg-[#f7f6f2] dark:bg-[#0a0a0f]">
+        <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
       <Container>
         <div className="mb-14">
           <SectionHeading
@@ -929,7 +930,7 @@ export function TestimonialsSection() {
                 className="h-full rounded-[24px] bg-[#f7f6f2] p-8 transition-all duration-300 ease-out
                 shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,1)] 
                 hover:-translate-y-1 hover:shadow-[12px_12px_24px_rgba(0,0,0,0.08),-12px_-12px_24px_rgba(255,255,255,1)]
-                dark:bg-[#0a0a0f] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
+                dark:bg-[#080b16] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.4),-8px_-8px_16px_rgba(255,255,255,0.03)] 
                 dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.5),-12px_-12px_24px_rgba(255,255,255,0.04)]"
               >
                 <Quote
@@ -964,7 +965,7 @@ export function TestimonialsSection() {
 /* ---------- FINAL CTA ---------- */
 export function FinalCta() {
   return (
-    <Section className="bg-[#f7f6f2] py-20 dark:bg-[#0a0a0f]">
+       <Section className="bg-[#f5f7fb] py-24 dark:bg-[#080b16]">
       <Container>
         {/* NEUMORPHIC CTA WRAPPER */}
         <div
