@@ -566,7 +566,7 @@ export function AboutSnapshot() {
               icon={BarChart3}
               title="Learn The New Language of Business"
               text="Data, automation, and digital strategy are today's business fluency. We translate complex concepts into practical actions your team can own and act on."
-Zap            />
+         />
           </div>
         </div>
       </Container>
