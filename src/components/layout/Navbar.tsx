@@ -22,7 +22,7 @@ const salesforceLinks = [
 
 // Reusable Button Classes to keep code clean
 const neumorphicButtonClasses =
-  "group inline-flex h-[56px] items-center justify-between gap-4 rounded-full border border-black/10 bg-[#111b4b] px-2 pl-7 text-[15px] font-semibold text-white shadow-[0_5px_0px_rgba(0,0,0,0.2),0_10px_15px_rgba(0,0,0,0.15),inset_0_2px_5px_rgba(255,255,255,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_8px_0px_rgba(0,0,0,0.15),0_14px_20px_rgba(0,0,0,0.2)] active:translate-y-0 dark:border-white/90 dark:bg-[#f4f4f5] dark:text-[#73737d] dark:shadow-[0_5px_0px_rgba(0,0,0,0.06),0_10px_15px_rgba(0,0,0,0.09),inset_0_2px_5px_rgba(255,255,255,0.95)]";
+  "group inline-flex h-[56px] items-center justify-between gap-4 rounded-full border border-black/10 bg-blue-800 px-2 pl-7 text-26 font-semibold text-white shadow-[0_5px_0px_rgba(0,0,0,0.2),0_10px_15px_rgba(0,0,0,0.15),inset_0_2px_5px_rgba(255,255,255,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_8px_0px_rgba(0,0,0,0.15),0_14px_20px_rgba(0,0,0,0.2)] active:translate-y-0 dark:border-white/90 dark:bg-[#f4f4f5] dark:text-[#73737d] dark:shadow-[0_5px_0px_rgba(0,0,0,0.06),0_10px_15px_rgba(0,0,0,0.09),inset_0_2px_5px_rgba(255,255,255,0.95)]";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -66,19 +66,9 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6 lg:px-8">
+      <header className="fixed inset-x-0 z-50 ">
         <div
-          className="mx-auto flex h-[88px] max-w-7xl items-center justify-between rounded-full px-6 sm:px-10
-    /* Light Mode Neumorphic */
-    border border-white/60 bg-[#f7f6f2]/80 backdrop-blur-xl
-    shadow-[0_8px_24px_rgba(0,0,0,0.06),inset_0_2px_4px_rgba(255,255,255,1)]
-    
-    /* Dark Mode Neumorphic */
-    dark:border-white/[0.05] dark:bg-[#080b16]/80 
-    dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_2px_4px_rgba(255,255,255,0.05)]
-    
-    /* Global Transitions */
-    transition-all duration-500"
+          className="flex h-25 items-center justify-between px-6 sm:px-10 transition-all duration-500 bg-white"
         >
           <Logo />
 
@@ -89,7 +79,7 @@ export function Navbar() {
           >
             <Link
               href="/about"
-              className="nav-link text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+              className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
             >
               About
             </Link>
@@ -97,7 +87,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMega(mega === "zoho" ? null : "zoho")}
-                className="nav-link inline-flex items-center gap-1.5 text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+                className="inline-flex items-center gap-1.5 text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
                 aria-expanded={mega === "zoho"}
               >
                 Zoho{" "}
@@ -121,7 +111,7 @@ export function Navbar() {
                 onClick={() =>
                   setMega(mega === "salesforce" ? null : "salesforce")
                 }
-                className="nav-link inline-flex items-center gap-1.5 text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+                className="inline-flex items-center gap-1.5 text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
                 aria-expanded={mega === "salesforce"}
               >
                 Salesforce{" "}
@@ -138,19 +128,19 @@ export function Navbar() {
             </div>
             <Link
               href="/website-development"
-              className="nav-link text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+              className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
             >
               Web Dev
             </Link>
             <Link
               href="/digital-marketing"
-              className="nav-link text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+              className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
             >
               Custom
             </Link>
             <Link
               href="/careers"
-              className="nav-link text-[15px] font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+              className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
             >
               Careers
             </Link>
@@ -313,7 +303,7 @@ function MegaMenu({ title, links }: { title: string; links: string[][] }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.98 }}
       transition={{ duration: 0.2 }}
-      className="absolute left-1/2 top-12 w-72 -translate-x-1/2 rounded-[22px] border border-black/[0.06] bg-white/90 p-4 shadow-2xl shadow-black/5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#141420]/90 dark:shadow-black/40"
+      className="absolute left-1/2 top-12 w-72 -translate-x-1/2 border border-black/[0.06] bg-white/90 p-4 shadow-2xl shadow-black/5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#141420]/90 dark:shadow-black/40"
     >
       <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400 dark:text-neutral-500">
         {title}
@@ -322,7 +312,7 @@ function MegaMenu({ title, links }: { title: string; links: string[][] }) {
         <Link
           key={href}
           href={href}
-          className="block rounded-xl px-3 py-3 text-[15px] font-semibold text-neutral-700 transition hover:bg-neutral-100 hover:text-[#16068f] dark:text-neutral-300 dark:hover:bg-white/[0.06] dark:hover:text-[#a3ff12]"
+          className="block rounded-xl px-3 py-3 text-26 font-semibold text-neutral-700 transition hover:bg-neutral-100 hover:text-[#16068f] dark:text-neutral-300 dark:hover:bg-white/[0.06] dark:hover:text-[#a3ff12]"
         >
           {label}
         </Link>

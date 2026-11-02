@@ -4,6 +4,7 @@ import {
   Bot,
   Cloud,
   Code2,
+  Layers3,
   Megaphone,
   Palette,
   Search,
@@ -16,7 +17,7 @@ import {
 
 export type Service = {
   slug: string;
-  category: "Zoho" | "Salesforce" | "Website Development" | "Digital Marketing";
+  category: "Zoho" | "Salesforce" | "Website Development" | "Custom Development";
   title: string;
   eyebrow: string;
   description: string;
@@ -557,50 +558,50 @@ export const webService: Service = {
 };
 
 export const marketingService: Service = {
-  slug: "digital-marketing",
-  category: "Digital Marketing",
-  title: "Digital Marketing",
-  eyebrow: "Earn attention that compounds",
-  icon: Search,
-  accent: "from-fuchsia-500 to-purple-700",
+  slug: "custom-development",
+  category: "Custom Development",
+  title: "Custom Development",
+  eyebrow: "Technology built around your business",
+  icon: Code2,
+  accent: "from-blue-500 to-indigo-700",
   description:
-    "A thoughtful, measurable growth engine across SEO, social, paid media, and content.",
+    "Build tailored websites, web applications, APIs, and software solutions designed around your unique business needs.",
   overview:
-    "Good marketing is not louder. It is more relevant, more consistent, and more useful. We help you build a connected digital presence that earns trust, creates demand, and gives you a clearer view of what is working.",
+    "Off-the-shelf software cannot solve every business challenge. We build custom digital solutions that fit your workflows, connect your systems, and help your business operate more efficiently. From powerful web applications to scalable backend systems, every solution is designed with performance, security, and long-term growth in mind.",
   features: [
     {
-      title: "Search visibility",
-      text: "Create an SEO foundation that brings the right people to you.",
-      icon: Search,
+      title: "Custom web applications",
+      text: "Develop responsive, user-friendly web applications tailored to your business workflows and customer needs.",
+      icon: Code2,
     },
     {
-      title: "Social momentum",
-      text: "Build a recognizable voice and community around your point of view.",
-      icon: Megaphone,
+      title: "API development & integration",
+      text: "Connect your tools, automate data exchange, and build reliable APIs that make your systems work together.",
+      icon: Workflow,
     },
     {
-      title: "Performance media",
-      text: "Put budget behind the ideas and audiences with the most potential.",
-      icon: BarChart3,
+      title: "Scalable software solutions",
+      text: "Create secure, maintainable applications with an architecture designed to support future growth.",
+      icon: Layers3,
     },
   ],
   benefits: [
-    "A stronger digital presence",
-    "More efficient acquisition",
-    "Marketing you can explain with confidence",
+    "Solutions tailored to your business requirements",
+    "Improved efficiency through automation and integration",
+    "Secure, scalable, and maintainable software",
   ],
   process: [
     {
-      title: "Position",
-      text: "We clarify your story, audience, and growth opportunities.",
+      title: "Discover",
+      text: "We understand your goals, workflows, technical requirements, and the problems your software needs to solve.",
     },
     {
-      title: "Create",
-      text: "We develop content and campaigns that feel unmistakably yours.",
+      title: "Develop",
+      text: "We design, build, and test your solution using suitable technologies and proven development practices.",
     },
     {
-      title: "Learn",
-      text: "We measure, share the signal, and make the next move smarter.",
+      title: "Deploy & improve",
+      text: "We launch your application, monitor its performance, and help you refine it as your business evolves.",
     },
   ],
   faqs: sharedFaqs,

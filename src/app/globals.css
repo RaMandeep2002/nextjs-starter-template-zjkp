@@ -2368,6 +2368,7 @@ html.dark body:has(.home-page) header button:hover {
   }
 }
 
+
 html {
   color-scheme: light;
 }
@@ -2461,4 +2462,42 @@ html.dark {
 .dark [class~="bg-emerald-50"],
 .dark [class~="bg-red-50"] {
   filter: saturate(.8) brightness(.8);
+}
+
+
+/* 1. First define the overall scrollbar width/height */
+::-webkit-scrollbar {
+  width: 10px;  /* Vertical scrollbar width */
+  height: 10px; /* Horizontal scrollbar height */
+}
+
+/* 2. Define the track (optional) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+  border-radius: 5px;
+}
+
+/* 3. Core: Customize the thumb */
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* Thumb color */
+  border-radius: 5px;     /* Rounded corners */
+  border: 2px solid transparent; /* Can be used with background-clip to create a spacing effect */
+  background-clip: padding-box;
+}
+
+/* 4. Thumb hover state */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555; 
+}
+
+@media (pointer: fine) {
+  body, 
+  a, 
+  button, 
+  [role="button"],
+  input,
+  textarea,
+  select {
+    cursor: none !important;
+  }
 }

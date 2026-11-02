@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Container, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -11,11 +11,33 @@ export function ServiceTemplate({ service }: { service: Service }) {
   return (
     <div className="bg-[#f7f6f2] text-[#1a1a1a] transition-colors duration-500 dark:bg-[#0a0a0f] dark:text-[#f7f6f2]">
       
-      {/* 1. HERO SECTION (WordPress Block Style) */}
-      <section className="service-hero relative overflow-hidden  pt-40 pb-32  sm:pt-48">
+      {/* 1. HERO SECTION (WordPress Block Style with Background Image) */}
+      <section className="relative isolate overflow-hidden pt-40 pb-32 sm:pt-48">
+        
+        {/* === BACKGROUND IMAGE & OVERLAYS === */}
+        <div
+          className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/hero-1.jpg')", // <-- ADD YOUR IMAGE PATH HERE
+          }}
+          aria-hidden="true"
+        />
+        
+        {/* Dark Gradient Overlay (Left to Right) to make text readable */}
+        <div 
+          className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0a0a0f]/95 via-[#0a0a0f]/80 to-[#0a0a0f]/20 dark:from-[#0a0a0f]/95 dark:via-[#0a0a0f]/80 dark:to-[#0a0a0f]/30" 
+          aria-hidden="true" 
+        />
+
+        {/* Bottom Fade so the image blends into the page background seamlessly */}
+        {/* <div 
+          className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-[#f7f6f2] to-transparent dark:from-[#0a0a0f]" 
+          aria-hidden="true" 
+        /> */}
+
         {/* Glow Effects */}
         <div className={`pointer-events-none absolute -top-40 -left-40 -z-10 h-[700px] w-[700px] rounded-full bg-gradient-to-br ${service.accent} opacity-[0.15] blur-[120px]`} />
-            <div className="hero-blob hero-blob-one" />
+        <div className="hero-blob hero-blob-one" />
         <div className="hero-blob hero-blob-two" />
         
         <Container className="relative z-10">
@@ -24,15 +46,18 @@ export function ServiceTemplate({ service }: { service: Service }) {
               {/* Breadcrumb Pill */}
               <Link
                 href="/"
-                className="mb-8 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/70 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.15em] text-[#3F56F1] shadow-sm backdrop-blur-md transition-colors hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12] dark:hover:bg-white/10"
+                className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.15em] text-white shadow-sm backdrop-blur-md transition-colors hover:bg-white/20 dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12] dark:hover:bg-white/10"
               >
                 SRG Digi World <span className="opacity-40">/</span> {service.category}
               </Link>
 
-              <h1 className="gradient-text text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-[80px]">
+              {/* Headline - forced to white for contrast */}
+              <h1 className="text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-white sm:text-6xl md:text-7xl lg:text-[80px]">
                 {service.title}
               </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-neutral-400 sm:text-xl">
+              
+              {/* Description - forced to light gray/white for contrast */}
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 sm:text-xl">
                 {service.description}
               </p>
 
@@ -40,32 +65,26 @@ export function ServiceTemplate({ service }: { service: Service }) {
               <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] px-8 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#3F56F1] hover:shadow-[0_12px_24px_-4px_rgba(63,86,241,0.4)] dark:bg-white dark:text-[#1a1a1a] dark:hover:bg-[#a3ff12]"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#3F56F1] px-8 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#3245d8] hover:shadow-[0_12px_24px_-4px_rgba(63,86,241,0.4)] dark:bg-[#a3ff12] dark:text-[#0a0a0f] dark:hover:bg-[#8ce800]"
                 >
                   Talk to an expert <ArrowRight size={18} />
                 </Link>
               </div>
             </Reveal>
           </div>
-              <Section className=" relative z-20 pb-0 py-8 mt-8">
-        <Container>
-          <div className="rounded-[32px] p-8 sm:p-12 lg:p-16">
-            {/* <div className="grid gap-8 sm:grid-cols-[.3fr_1fr]"> */}
-              {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7c5cff] dark:text-[#a3ff12]">
-                The Opportunity
-              </p> */}
-              <p className="text-2xl font-medium leading-[1.6] tracking-[-0.02em] text-[#1a1a1a] dark:text-white sm:text-3xl">
-                {service.overview}
-              </p>
-            {/* </div> */}
-          </div>
-        </Container>
-      </Section>
+          
+          {/* Floating Overview Card */}
+          <Section className="relative z-20 pb-0 py-8 mt-8">
+            <Container>
+              <div className="rounded-[32px] p-8 sm:p-12 lg:p-16">
+                <p className="text-2xl font-medium leading-[1.6] tracking-[-0.02em] text-white/95 sm:text-3xl">
+                  {service.overview}
+                </p>
+              </div>
+            </Container>
+          </Section>
         </Container>
       </section>
-
-      {/* 2. FLOATING OVERVIEW CARD (Overlaps the hero) */}
-  
 
       {/* 3. BENEFITS / FEATURES GRID */}
       <Section className="py-24 service-hero">

@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
         hostname: "personal1234-development.zohostratus.in",
         pathname: "/**",
       },
+       {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
     ],
   },
 };

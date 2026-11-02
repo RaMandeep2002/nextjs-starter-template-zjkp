@@ -7,7 +7,7 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[#111b4b] via-[#18255f] to-[#32206b] pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e] rounded-3xl m-4">
+    <footer className="relative overflow-hidden bg-blue-700 pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e] rounded-3xl m-4">
       {/* Background Grid Pattern for consistency - White lines */}
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-20 rounded-3xl"

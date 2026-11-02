@@ -36,15 +36,6 @@ const roles = [
     tags: ["Salesforce", "Apex", "2+ years"],
   },
   {
-    title: "Digital Marketing Strategist",
-    department: "Growth",
-    location: "Remote / India",
-    type: "Full-time",
-    description:
-      "Turn sharp thinking into digital campaigns that help ambitious businesses get found and remembered.",
-    tags: ["Strategy", "Content", "1+ year"],
-  },
-  {
     title: "Frontend Developer",
     department: "Technology",
     location: "Remote / India",
