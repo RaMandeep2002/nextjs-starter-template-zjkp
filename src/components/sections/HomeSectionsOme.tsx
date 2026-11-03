@@ -980,7 +980,7 @@ export function FinalCta() {
                 className="group/btn relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-8 text-sm font-bold text-slate-950 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
               >
                 <span className="relative z-10 flex items-center gap-2">
-                  Book a free consultation
+                  Get a free consultation
                   <ArrowRight
                     size={17}
                     className="transition-transform duration-300 group-hover/btn:translate-x-1"

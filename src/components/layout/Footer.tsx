@@ -9,6 +9,21 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#020001] pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e] rounded-3xl m-4">
       {/* Background Grid Pattern for consistency - White lines */}
+
+        <div
+        className="absolute inset-0 -z-10 bg-white/50 dark:bg-[#08101d]/50"
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute -left-20 -top-20 h-96 w-96 rotate-45 opacity-20">
+        <div className="grid grid-cols-4 gap-2">
+          {[...Array(16)].map((_, i) => (
+            <div
+              key={i}
+              className="h-16 w-16 rounded-md border border-slate-300 bg-slate-300"
+            />
+          ))}
+        </div>
+      </div>
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-20 rounded-3xl"
         style={{
@@ -46,7 +61,7 @@ export function Footer() {
 
           {/* Explore Links */}
           <div>
-            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
+            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white">
               Explore
             </p>
             <div className="grid gap-4">
@@ -64,7 +79,7 @@ export function Footer() {
 
           {/* Capabilities Links */}
           <div>
-            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
+             <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white">
               Capabilities
             </p>
             <div className="grid gap-4">
@@ -81,7 +96,7 @@ export function Footer() {
 
           {/* Contact Column */}
           <div>
-            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
+           <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white">
               Let&apos;s connect
             </p>
             <div className="grid gap-5 text-sm text-blue-100">
@@ -89,7 +104,14 @@ export function Footer() {
                 <MapPin size={18} className="mt-0.5 shrink-0 text-blue-600" />
                 <p className="leading-relaxed">
                   Chandigarh, India
-                  <br />
+                 
+                </p>
+              </div>
+
+               <div className="flex gap-3">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-blue-600" />
+                <p className="leading-relaxed">
+                  
                   Los Angeles, USA
                 </p>
               </div>
