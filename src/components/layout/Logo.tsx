@@ -13,7 +13,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         alt="SRG Digi World"
         width={144}
         height={36}
-        className="h-9 w-auto"
+        className="h-14 w-auto"
         priority
       />
     </Link>
