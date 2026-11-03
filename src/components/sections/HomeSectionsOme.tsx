@@ -1047,21 +1047,21 @@ const services_cu = [
     title: "Zoho One",
     desc: "Sed ut perspiciatis unde is voluptatem accusant",
     icon: PenTool,
-    image: "/assets/01.jpg", // Replace with your actual image path
+    image: "https://personal1234-development.zohostratus.in/01.jpg", // Replace with your actual image path
   },
   {
     id: "02",
     title: "Zoho CRM",
     desc: "Sed ut perspiciatis unde is voluptatem accusant",
     icon: Settings,
-    image: "/assets/01.jpg",
+    image: "https://personal1234-development.zohostratus.in/01.jpg",
   },
   {
     id: "03",
     title: "Zoho Creator",
     desc: "Sed ut perspiciatis unde is voluptatem accusant",
     icon: Briefcase,
-    image: "/assets/01.jpg",
+    image: "https://personal1234-development.zohostratus.in/01.jpg",
   },
 ];
 
