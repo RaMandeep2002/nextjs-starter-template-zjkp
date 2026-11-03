@@ -1,0 +1,166 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Code2,
+  Database,
+  Globe2,
+  LayoutDashboard,
+  LockKeyhole,
+  RefreshCw,
+  ServerCog,
+} from "lucide-react";
+import { Container } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Explore the digital, CRM, development, and marketing services from SRG Digi World.",
+};
+
+const services = [
+  {
+    title: "Custom Software Development",
+    description:
+      "Purpose-built software that turns complex workflows into a competitive advantage.",
+    icon: Code2,
+    href: "/website-development",
+    tone: "from-blue-500 to-indigo-600",
+  },
+  {
+    title: "Website Design & Development",
+    description:
+      "Fast, considered digital experiences that make your business easier to choose.",
+    icon: Globe2,
+    href: "/website-development",
+    tone: "from-cyan-500 to-blue-600",
+  },
+  {
+    title: "CRM Implementation & Strategy",
+    description:
+      "Clearer pipelines, connected customer context, and systems your team will use.",
+    icon: LayoutDashboard,
+    href: "/salesforce",
+    tone: "from-violet-500 to-purple-600",
+  },
+  {
+    title: "Data & Business Intelligence",
+    description:
+      "Bring your data together so every decision is grounded in a sharper picture.",
+    icon: BarChart3,
+    href: "/zoho",
+    tone: "from-amber-400 to-orange-500",
+  },
+  {
+    title: "Cloud & Infrastructure",
+    description:
+      "Reliable foundations that keep your tools, teams, and customers moving forward.",
+    icon: ServerCog,
+    href: "/contact",
+    tone: "from-emerald-400 to-teal-600",
+  },
+  {
+    title: "Data Security & Compliance",
+    description:
+      "Practical safeguards that protect sensitive information without slowing people down.",
+    icon: LockKeyhole,
+    href: "/contact",
+    tone: "from-rose-400 to-red-600",
+  },
+  {
+    title: "App Development & UI/UX",
+    description:
+      "Useful, intuitive products designed around the people who rely on them every day.",
+    icon: Database,
+    href: "/website-development",
+    tone: "from-fuchsia-500 to-violet-600",
+  },
+  {
+    title: "Digital Marketing & Growth",
+    description:
+      "Content, campaigns, and insight that turn attention into sustainable momentum.",
+    icon: RefreshCw,
+    href: "/digital-marketing",
+    tone: "from-sky-400 to-cyan-600",
+  },
+] as const;
+
+export default function ServicesPage() {
+  return (
+    <div className="relative overflow-hidden bg-[#f7f6f2] text-[#0a1020] dark:bg-[#090d18] dark:text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[46rem] -translate-x-1/2 rounded-full bg-blue-200/35 blur-[120px] dark:bg-blue-900/20"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[-12rem] top-[38rem] h-[28rem] w-[28rem] rounded-full bg-violet-200/30 blur-[110px] dark:bg-violet-900/15"
+      />
+
+      <section className="relative px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <Reveal>
+              <span className="inline-flex items-center rounded-full border border-blue-200 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-600 shadow-sm backdrop-blur dark:border-blue-400/20 dark:bg-white/5 dark:text-blue-300">
+                Our focusable services
+              </span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="mt-7 text-4xl font-bold leading-[1.08] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-7xl dark:text-white">
+                How we work to help you
+                <br className="hidden sm:block" /> {" "}
+                <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent">
+                  build what&apos;s next.
+                </span>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
+                From the first idea to the systems that keep it running, we bring
+                strategy, design, and technology together around your goals.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+
+              return (
+                <Reveal key={service.title} delay={index * 0.06} className="h-full">
+                  <Link
+                    href={service.href}
+                    className="group relative flex h-full min-h-[285px] flex-col overflow-hidden rounded-[1.6rem] border border-slate-200/80 bg-white/80 p-7 shadow-[0_12px_45px_rgba(30,64,175,0.06)] backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-[0_22px_55px_rgba(30,64,175,0.15)] dark:border-white/10 dark:bg-white/[0.045] dark:hover:border-blue-400/30 dark:hover:shadow-[0_22px_55px_rgba(0,0,0,0.25)]"
+                  >
+                    <div
+                      className={`grid size-14 place-items-center rounded-2xl bg-gradient-to-br ${service.tone} text-white shadow-lg shadow-blue-900/10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
+                    >
+                      <Icon size={25} strokeWidth={1.8} />
+                    </div>
+                    <div className="mt-8 flex flex-1 flex-col">
+                      <h2 className="max-w-[15rem] text-xl font-bold leading-snug tracking-[-0.035em] text-slate-950 dark:text-white">
+                        {service.title}
+                      </h2>
+                      <p className="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-400">
+                        {service.description}
+                      </p>
+                      <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-blue-600 dark:text-blue-300">
+                        Explore service
+                        <ArrowUpRight
+                          size={16}
+                          className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}

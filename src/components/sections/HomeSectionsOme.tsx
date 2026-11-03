@@ -1162,7 +1162,7 @@ export function ServicesCarousel() {
               className="group relative flex h-[420px] w-[85vw] shrink-0 snap-center overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:w-[400px] lg:w-full lg:shrink dark:bg-[#111827]"
             >
               {/* Left Content Area */}
-              <div className="relative z-10 flex w-[55%] flex-col justify-between py-8 pl-6 pr-2 sm:pl-8 transition-colors duration-300 group-hover:bg-slate-50 dark:group-hover:bg-[#151e31]">
+              <div className="relative z-10 flex w-[40%] flex-col justify-between py-8 pl-6 pr-2 sm:pl-8 transition-colors duration-300 group-hover:bg-slate-50 dark:group-hover:bg-[#151e31]">
                 {/* Icon */}
                 <div className="text-blue-700 dark:text-[#a3ff12]">
                   <service.icon size={42} strokeWidth={1.2} />
@@ -1192,7 +1192,7 @@ export function ServicesCarousel() {
                   className="object-cover transition-transform duration-700 ease-out"
                 />
                 {/* linear Overlay to blend the image seamlessly into the white background */}
-                <div className="absolute inset-0 bg-linear-to-r from-white via-white/40 to-transparent dark:from-[#111827] dark:via-[#111827]/40" />
+                {/* <div className="absolute inset-0 bg-linear-to-r from-white via-white/40 to-transparent dark:from-[#111827] dark:via-[#111827]/40" /> */}
               </div>
             </Link>
           ))}

@@ -83,6 +83,12 @@ export function Navbar() {
             >
               About
             </Link>
+                 <Link
+              href="/services"
+              className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
+            >
+             Services
+            </Link>
             <div className="relative" onMouseEnter={() => setMega("zoho")}>
               <button
                 type="button"
@@ -126,6 +132,7 @@ export function Navbar() {
                 )}
               </AnimatePresence>
             </div>
+       
             <Link
               href="/website-development"
               className="text-26 font-semibold text-neutral-600 transition hover:text-[#16068f] dark:text-neutral-300 dark:hover:text-[#a3ff12]"
