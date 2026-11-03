@@ -7,7 +7,7 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-blue-700 pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e] rounded-3xl m-4">
+    <footer className="relative overflow-hidden bg-[#020001] pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e] rounded-3xl m-4">
       {/* Background Grid Pattern for consistency - White lines */}
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-20 rounded-3xl"
@@ -33,7 +33,7 @@ export function Footer() {
                     className="h-16 w-auto"
                     priority
                   />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-blue-100/80">
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-gray-200">
               Making technology simple, and digital progress feel practical for
               ambitious teams.
             </p>
@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Explore Links */}
           <div>
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-200/70">
+            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
               Explore
             </p>
             <div className="grid gap-4">
@@ -64,7 +64,7 @@ export function Footer() {
 
           {/* Capabilities Links */}
           <div>
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-200/70">
+            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
               Capabilities
             </p>
             <div className="grid gap-4">
@@ -81,12 +81,12 @@ export function Footer() {
 
           {/* Contact Column */}
           <div>
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-200/70">
+            <p className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-gray-200">
               Let&apos;s connect
             </p>
             <div className="grid gap-5 text-sm text-blue-100">
               <div className="flex gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-[#F5C518]" />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-blue-600" />
                 <p className="leading-relaxed">
                   Chandigarh, India
                   <br />
@@ -98,7 +98,7 @@ export function Footer() {
                 href={`mailto:${siteConfig.email}`}
                 className="group flex items-center gap-3 transition-colors hover:text-white"
               >
-                <Mail size={16} className="text-[#F5C518] transition-transform group-hover:scale-110" />
+                <Mail size={16} className="text-blue-600 transition-transform group-hover:scale-110" />
                 <span className="border-b border-transparent transition-colors group-hover:border-white">
                   {siteConfig.email}
                 </span>
@@ -108,7 +108,7 @@ export function Footer() {
                 href={`tel:${siteConfig.phoneIndia}`}
                 className="group flex items-center gap-3 transition-colors hover:text-white"
               >
-                <Phone size={16} className="text-[#F5C518] transition-transform group-hover:scale-110" />
+                <Phone size={16} className="text-blue-600 transition-transform group-hover:scale-110" />
                 <span className="border-b border-transparent transition-colors group-hover:border-white">
                   {siteConfig.phoneIndia}
                 </span>
@@ -118,10 +118,10 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/20 py-8 text-xs text-blue-200/70 sm:flex-row">
+        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/20 py-8 text-md text-gray-200 sm:flex-row">
           <p>© {new Date().getFullYear()} SRG Digi World. All rights reserved.</p>
           <p className="flex items-center gap-1">
-            Digital systems for better business <span className="text-[#F5C518] font-bold text-lg leading-none">.</span>
+            Digital systems for better business <span className="text-blue-600 font-bold text-lg leading-none">.</span>
           </p>
         </div>
       </div>
@@ -156,7 +156,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
         {label}
         <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#F5C518] transition-all duration-300 group-hover:w-full" />
       </span>
-      <ArrowUpRight size={14} className="opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-[#F5C518]" />
+      <ArrowUpRight size={14} className="opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-blue-600" />
     </Link>
   );
 }
