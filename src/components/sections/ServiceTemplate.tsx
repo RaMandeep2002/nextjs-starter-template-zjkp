@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Container, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,7 +12,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
     <div className="bg-[#f7f6f2] text-[#1a1a1a] transition-colors duration-500 dark:bg-[#0a0a0f] dark:text-[#f7f6f2]">
       
       {/* 1. HERO SECTION (WordPress Block Style with Background Image) */}
-      <section className="relative isolate overflow-hidden pt-40 pb-32 sm:pt-48">
+      <section className="relative isolate overflow-hidden pt-40 pb-32 sm:pt-48 p-6">
         
         {/* === BACKGROUND IMAGE & OVERLAYS === */}
         <div
@@ -62,32 +62,36 @@ export function ServiceTemplate({ service }: { service: Service }) {
               </p>
 
               {/* Primary Action */}
-              <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              {/* <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
                   className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#3F56F1] px-8 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#3245d8] hover:shadow-[0_12px_24px_-4px_rgba(63,86,241,0.4)] dark:bg-[#a3ff12] dark:text-[#0a0a0f] dark:hover:bg-[#8ce800]"
                 >
                   Talk to an expert <ArrowRight size={18} />
                 </Link>
-              </div>
+              </div> */}
             </Reveal>
           </div>
           
           {/* Floating Overview Card */}
-          <Section className="relative z-20 pb-0 py-8 mt-8">
-            <Container>
-              <div className="rounded-[32px] p-8 sm:p-12 lg:p-16">
-                <p className="text-2xl font-medium leading-[1.6] tracking-[-0.02em] text-white/95 sm:text-3xl">
+         
+        </Container>
+      </section>
+
+      <section className="bg-[#f7f6f2] text-[#1a1a1a] transition-colors duration-500 dark:bg-[#0a0a0f] dark:text-[#f7f6f2]"> 
+        <Container>
+           <Section className="relative z-20 pb-0 py-8 mt-8 p-6">
+              <div className="sm:p-12">
+                <p className="text-2xl font-medium leading-[1.6] tracking-[-0.02em] text-black dark:text-white sm:text-3xl">
                   {service.overview}
                 </p>
               </div>
-            </Container>
           </Section>
         </Container>
       </section>
 
       {/* 3. BENEFITS / FEATURES GRID */}
-      <Section className="py-24 service-hero">
+      <Section className="py-24 service-hero ">
         <Container>
           <SectionHeading
             eyebrow="Why it matters"
@@ -118,7 +122,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 4. DARK BANNER / BENEFITS SPLIT */}
-      <Section className="bg-[#0b1220] text-white">
+      <Section className="bg-[#0b1220] text-white p-6">
         <Container className="py-24">
           <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
             <div>
@@ -151,7 +155,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 5. VERTICAL TIMELINE (Light/Dark adaptive) */}
-      <Section className="service-hero py-24">
+      <Section className="service-hero py-24 p-6 pt-20">
         <Container>
           <div className="mb-20 flex flex-col items-center text-center">
             <SectionHeading
@@ -200,24 +204,68 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       {/* 6. FINAL CTA BLOCK */}
-      <Section className="service-hero py-24">
-        <Container>
-          <div className="rounded-[2rem] bg-gradient-to-br from-[#3F56F1] to-[#16068f] px-8 py-16 text-center shadow-2xl sm:px-16 sm:py-24">
-            <h2 className="text-3xl font-bold text-white dark:text-white sm:text-5xl">
-              Let&apos;s make the next step useful.
+   <Section className="bg-white py-24 dark:bg-[#0a0a0f]">
+      <Container>
+        <div className="group relative overflow-hidden rounded-[2.5rem] bg-[#0a0f1c] px-6 py-20 text-center shadow-2xl sm:px-12 sm:py-28 lg:px-20">
+          
+          {/* --- Background Effects --- */}
+          {/* Subtle Dot Grid Pattern */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
+              maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+              WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+            }}
+          />
+
+          {/* Glowing Orbs (Brand Blue & Lime) */}
+          <div className="pointer-events-none absolute -left-20 -top-20 h-[400px] w-[400px] rounded-full bg-[#3F56F1]/40 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
+          <div className="pointer-events-none absolute -bottom-32 -right-20 h-[400px] w-[400px] rounded-full bg-[#a3ff12]/20 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
+
+          {/* Top Highlight Border */}
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+          {/* --- Content --- */}
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#a3ff12] backdrop-blur-md">
+              <Sparkles size={14} />
+              Let's make it happen
+            </div>
+
+            <h2 className="font-display text-4xl font-black leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Ready to build something <br className="hidden sm:block" />
+              that <span className="bg-gradient-to-r from-blue-400 to-[#a3ff12] bg-clip-text text-transparent">lasts?</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-blue-100">
-              Tell us where you are today. We&apos;ll help you see what could be possible.
+            
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Tell us where you want to go — we'll help you map the route to get there.
             </p>
-            <Link 
-              href="/contact" 
-              className="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-white px-8 text-[15px] font-bold text-[#1a1a1a] dark:text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#f7f6f2] hover:shadow-[0_8px_24px_rgba(255,255,255,0.2)]"
-            >
-              Get a free consultation <ArrowRight size={18} />
-            </Link>
+
+            {/* Premium CTA Button */}
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/contact"
+                className="group/btn relative inline-flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-sm font-bold text-slate-950 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(163,255,18,0.3)]"
+              >
+                <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover/btn:text-slate-900">
+                  Start a conversation
+                  <ArrowRight size={18} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </span>
+                {/* Lime Green Hover Gradient */}
+                <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#a3ff12] to-[#8ce800] opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
+              </Link>
+            </div>
+
+            {/* Trust Microcopy */}
+            <p className="mt-6 text-xs font-medium text-slate-400">
+              No commitment required. Response within 24 hours.
+            </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </Container>
+    </Section>
 
     </div>
   );

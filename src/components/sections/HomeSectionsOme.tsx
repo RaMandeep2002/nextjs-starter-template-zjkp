@@ -577,55 +577,29 @@ export function ProcessSection() {
   );
 }
 
-import { CheckCircle2 } from "lucide-react";
-
 export function CertificationSection() {
   const certs = [
-    { title: "Salesforce Certified", subtitle: "Administrator", icon: Cloud },
-    {
-      title: "Salesforce Certified",
-      subtitle: "Platform Developer I",
-      icon: Code2,
-    },
-    {
-      title: "Salesforce Certified",
-      subtitle: "Platform Developer II",
-      icon: Users,
-    },
-    { title: "Salesforce Certified", subtitle: "CPQ Specialist", icon: Award },
-    {
-      title: "Zoho Advanced Partner",
-      subtitle: "Implementation Specialist",
-      icon: ShieldCheck,
-    },
-    {
-      title: "Enterprise Security",
-      subtitle: "SOC 2 & Cloud Compliance",
-      icon: ShieldCheck,
-    },
+    { title: "Salesforce", subtitle: "Administrator", icon: Cloud },
+    { title: "Salesforce", subtitle: "Platform Dev I", icon: Code2 },
+    { title: "Salesforce", subtitle: "Platform Dev II", icon: Users },
+    { title: "Salesforce", subtitle: "CPQ Specialist", icon: Award },
+    { title: "Zoho", subtitle: "Implementation", icon: ShieldCheck },
+    { title: "Enterprise", subtitle: "SOC 2 Compliance", icon: ShieldCheck },
   ];
 
   return (
     <section className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]">
-      {/* Ambient background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#16068f]/[0.04] blur-3xl dark:bg-[#a3ff12]/[0.02]" />
-
       <Container>
-        <div className="relative overflow-hidden rounded-[32px] border border-black/[0.08] bg-white/70 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.05)] backdrop-blur-xl dark:border-white/10 dark:bg-[#0c1022]/70 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-12 lg:grid lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-16">
-          {/* Decorative Backdrops inside the card */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#16068f]/[0.08] blur-3xl dark:bg-[#a3ff12]/[0.05]" />
-          <div className="pointer-events-none absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-blue-500/[0.06] blur-3xl dark:bg-blue-500/[0.03]" />
-
+        <div className="relative overflow-hidden rounded-md border border-black/[0.08] bg-white/70 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.05)] backdrop-blur-xl dark:border-white/10 dark:bg-[#0c1022]/70 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-12 lg:p-16">
           {/* LEFT COLUMN: Heading & Copy */}
-          <div className="relative z-10 lg:pr-6">
+          <div className="relative z-10 mb-16 max-w-3xl">
             <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#16068f]/20 bg-[#16068f]/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#16068f] dark:border-[#a3ff12]/20 dark:bg-[#a3ff12]/[0.08] dark:text-[#a3ff12]">
               <ShieldCheck size={14} className="animate-pulse" />
               Enterprise Verification
             </span>
 
             <h2 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-neutral-900 dark:text-white sm:text-4xl lg:text-5xl">
-              Proven credentials.
-              <br />
+              Proven credentials.{" "}
               <span className="bg-gradient-to-r from-[#16068f] to-[#7c5cff] bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#71d7ff]">
                 Zero guesswork.
               </span>
@@ -637,45 +611,37 @@ export function CertificationSection() {
               to strict enterprise security, performance, and maintainability
               standards.
             </p>
-
-            {/* Added Trust Indicators */}
-            {/* <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2
-                  size={16}
-                  className="text-emerald-500 dark:text-[#a3ff12]"
-                />
-                Vetted Experts
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2
-                  size={16}
-                  className="text-emerald-500 dark:text-[#a3ff12]"
-                />
-                Active Badges
-              </span>
-            </div> */}
           </div>
 
-          {/* RIGHT COLUMN: Grid of Certifications */}
-          <div className="relative z-10 mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-0">
+          {/* RIGHT COLUMN: Grid of Certifications (Grid Style from Image) */}
+          <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {certs.map((c) => {
               const Icon = c.icon;
               return (
                 <div
                   key={c.subtitle}
-                  className="group flex items-center gap-4 rounded-2xl border border-black/[0.06] bg-white/80 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#16068f]/40 hover:bg-white hover:shadow-lg dark:border-white/[0.06] dark:bg-white/[0.03] dark:hover:border-[#a3ff12]/40 dark:hover:bg-white/[0.06]"
+                  className="group relative flex flex-col items-center justify-center overflow-hidden rounded-md border border-blue-500/30 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg dark:hover:border-blue-500/30"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#16068f]/10 text-[#16068f] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#16068f] group-hover:text-white dark:bg-[#a3ff12]/10 dark:text-[#a3ff12] dark:group-hover:bg-[#a3ff12] dark:group-hover:text-[#080b16]">
-                    <Icon size={22} strokeWidth={2} />
-                  </div>
+                  {/* Slide-up Blue Background Overlay */}
+                  <div className="absolute inset-0 z-0 translate-y-full bg-blue-700 transition-transform duration-500 ease-in-out group-hover:translate-y-0" />
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[13px] font-bold tracking-tight text-neutral-900 dark:text-white">
-                      {c.title}
-                    </h3>
-                    <p className="mt-0.5 text-[11px] font-medium text-neutral-500 transition-colors group-hover:text-neutral-700 dark:text-neutral-400 dark:group-hover:text-neutral-300">
+                  {/* Content Wrapper */}
+                  <div className="relative z-10 flex flex-col items-center">
+                    {/* Icon */}
+                    <div className="mb-6 flex items-center justify-center text-blue-700 transition-colors duration-300 group-hover:text-white dark:text-white">
+                      <Icon size={44} strokeWidth={1.2} />
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-lg font-bold leading-tight tracking-tight text-neutral-900 transition-colors duration-300 group-hover:text-white dark:text-white">
+                      {c.title} <br />
                       {c.subtitle}
+                    </h3>
+
+                    {/* Subtitle / Description */}
+                    <p className="mt-3 max-w-[200px] text-[13px] italic leading-relaxed text-neutral-500 transition-colors duration-300 group-hover:text-blue-100 dark:text-neutral-400 dark:group-hover:text-blue-100">
+                      Active certification & <br className="hidden sm:block" />
+                      verified expertise
                     </p>
                   </div>
                 </div>
@@ -1026,7 +992,7 @@ const repeated = [...items, ...items, ...items, ...items];
 
 export function TextMarquee() {
   return (
-    <div className="relative w-full overflow-hidden border-y border-black/6 bg-white py-10 dark:border-white/6 dark:bg-[#070a14]">
+    <div className="relative w-full overflow-hidden border-y border-black/6 bg-white py-10 dark:border-white/6 dark:bg-[#070a14] ">
       {/* Edge fades */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-white to-transparent dark:from-[#070a14]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent dark:from-[#070a14]" />
@@ -1513,6 +1479,7 @@ export default function HomePage() {
       <BrandCarousel />
       <AboutSection />
       {/* <AboutSnapshot /> */}
+      <TextMarquee />
       <ServicesCarousel />
       {/* <ServicesSection /> */}
       <TextMarquee />

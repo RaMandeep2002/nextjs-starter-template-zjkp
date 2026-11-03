@@ -267,36 +267,69 @@ export default function AboutPage() {
       </Section>
 
       {/* ---------- Final CTA ---------- */}
-      <Section className="py-24">
-        <Container>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#3F56F1] to-[#16068f] px-8 py-20 text-center shadow-2xl sm:px-16 sm:py-24">
-            {/* Subtle dot pattern */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-10"
-              style={{
-                backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
-                backgroundSize: "24px 24px",
-              }}
-            />
+    <Section className="bg-white py-24 dark:bg-[#0a0a0f]">
+      <Container>
+        <div className="group relative overflow-hidden rounded-[2.5rem] bg-[#0a0f1c] px-6 py-20 text-center shadow-2xl sm:px-12 sm:py-28 lg:px-20">
+          
+          {/* --- Background Effects --- */}
+          {/* Subtle Dot Grid Pattern */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
+              maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+              WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+            }}
+          />
+
+          {/* Glowing Orbs (Brand Blue & Lime) */}
+          <div className="pointer-events-none absolute -left-20 -top-20 h-[400px] w-[400px] rounded-full bg-[#3F56F1]/40 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
+          <div className="pointer-events-none absolute -bottom-32 -right-20 h-[400px] w-[400px] rounded-full bg-[#a3ff12]/20 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
+
+          {/* Top Highlight Border */}
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+          {/* --- Content --- */}
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#a3ff12] backdrop-blur-md">
+              <Sparkles size={14} />
+              Let's make it happen
+            </div>
+
+            <h2 className="font-display text-4xl font-black leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Ready to build something <br className="hidden sm:block" />
+              that <span className="bg-gradient-to-r from-blue-400 to-[#a3ff12] bg-clip-text text-transparent">lasts?</span>
+            </h2>
             
-            <div className="relative z-10">
-              <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-                Ready to build something that lasts?
-              </h2>
-              <p className="mx-auto mt-6 max-w-xl text-lg text-blue-100">
-                Tell us where you want to go — we'll help you map the route to get there.
-              </p>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Tell us where you want to go — we'll help you map the route to get there.
+            </p>
+
+            {/* Premium CTA Button */}
+            <div className="mt-10 flex justify-center">
               <Link
                 href="/contact"
-                className="group mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-8 text-sm font-bold text-[#1a1a1a] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(255,255,255,0.2)] dark:bg-[#a3ff12] dark:text-[#0a0a0f] dark:hover:shadow-[0_12px_24px_rgba(163,255,18,0.2)]"
+                className="group/btn relative inline-flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-sm font-bold text-slate-950 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(163,255,18,0.3)]"
               >
-                Start a conversation
-                <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover/btn:text-slate-900">
+                  Start a conversation
+                  <ArrowRight size={18} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </span>
+                {/* Lime Green Hover Gradient */}
+                <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#a3ff12] to-[#8ce800] opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
               </Link>
             </div>
+
+            {/* Trust Microcopy */}
+            <p className="mt-6 text-xs font-medium text-slate-400">
+              No commitment required. Response within 24 hours.
+            </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </Container>
+    </Section>
+  
 
     </div>
   );
