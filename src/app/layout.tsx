@@ -59,7 +59,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           {/* Add SplashScreen here */}
-          <SplashScreen />
+          {/* <SplashScreen /> */}
           <CustomCursor />
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>

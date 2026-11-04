@@ -2054,7 +2054,7 @@ body:has(.home-page) header button {
 
 /* Homepage dark mode: keep the same hierarchy while shifting the canvas and surfaces. */
 html.dark body:has(.home-page) {
-  background: #080f1d;
+  background: #080f1d;  
 }
 
 html.dark body:has(.home-page) header>div {
@@ -2501,4 +2501,39 @@ html.dark {
   select {
     cursor: none !important;
   }
+}
+
+
+.services-pagination .swiper-pagination-bullet {
+  display: inline-block;
+  width: 52px;
+  height: 4px;
+  margin: 0 !important;
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    background-color 300ms ease,
+    width 300ms ease;
+}
+
+.services-pagination .swiper-pagination-bullet-active {
+  background: #2474e8;
+}
+
+.dark .services-pagination .swiper-pagination-bullet {
+  background: #334155;
+}
+
+.dark .services-pagination .swiper-pagination-bullet-active {
+  background: #a3ff12;
+}
+
+.services-swiper .swiper {
+  overflow: hidden;
+}
+
+.services-swiper .swiper-wrapper {
+  align-items: stretch;
 }

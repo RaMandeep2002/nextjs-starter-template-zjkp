@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { Logo } from "./Logo";
+// import { Logo } from "./Logo";
 import { siteConfig } from "@/data/site-config";
 import Image from "next/image";
 
@@ -15,6 +15,16 @@ export function Footer() {
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute -left-20 -top-20 h-96 w-96 rotate-45 opacity-20">
+        <div className="grid grid-cols-4 gap-2">
+          {[...Array(16)].map((_, i) => (
+            <div
+              key={i}
+              className="h-16 w-16 rounded-md border border-slate-300 bg-slate-300"
+            />
+          ))}
+        </div>
+      </div>
+      <div className="pointer-events-none absolute -right-20 -bottom-20 h-96 w-96 rotate-45 opacity-20">
         <div className="grid grid-cols-4 gap-2">
           {[...Array(16)].map((_, i) => (
             <div
