@@ -7,37 +7,37 @@ export function CertificationSection() {
     {
       title: "Zoho",
       subtitle: "Advanced Partner",
-      image: "/assets/img/zoho.png",
+      image: "https://personal1234-development.zohostratus.in/zoho.png",
       brand: "enterprise",
     },
     {
       title: "Salesforce",
       subtitle: "Administrator",
-      image: "/assets/img/salesforce-original.png",
+      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
     {
       title: "Zoho CRM",
       subtitle: "Certified Administrator",
-      image: "/assets/img/zoho.png",
+      image: "https://personal1234-development.zohostratus.in/zoho.png",
       brand: "salesforce",
     },
     {
       title: "Salesforce",
       subtitle: "Platform Dev I",
-      image: "/assets/img/salesforce-original.png",
+      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
     {
       title: "Zoho Creator",
       subtitle: "Certified Developer Associate",
-      image: "/assets/img/zoho.png",
+      image: "https://personal1234-development.zohostratus.in/zoho.png",
       brand: "zoho",
     },
     {
       title: "Salesforce",
       subtitle: "Platform Dev II",
-      image: "/assets/img/salesforce-original.png",
+      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
   ];

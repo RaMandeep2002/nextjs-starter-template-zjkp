@@ -64,6 +64,6 @@ export default function RootLayout({
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
-    </html>
+    </html> 
   );
 }
