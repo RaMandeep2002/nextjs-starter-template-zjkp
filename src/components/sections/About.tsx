@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { Container } from "../layout/layoutsection";
 import Link from "next/link";
-import { Check, ChevronRight, HeadphonesIcon, Lightbulb, PieChart } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  HeadphonesIcon,
+  Lightbulb,
+  PieChart,
+} from "lucide-react";
 
 const features = [
   {
@@ -67,7 +73,7 @@ export default function AboutSection() {
   return (
     <section className="relative isolate overflow-hidden bg-white py-20 dark:bg-slate-950 sm:py-28 rounded-2xl m-8">
       {/* Top Left Subtle Diamond Pattern Background (Optional decorative touch) */}
- 
+
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
         style={{
@@ -75,6 +81,10 @@ export default function AboutSection() {
         }}
         aria-hidden="true"
       />
+
+      <div className="pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tighter text-black/[0.04] dark:text-gray-200/[0.04] sm:text-[18rem] md:text-[24rem]">
+        About Us
+      </div>
 
       <div
         className="absolute inset-0 -z-10 bg-white/50 dark:bg-[#08101d]/50"

@@ -4,6 +4,7 @@ import { Container, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Service } from "@/data/services";
+import AboutSection from "./About";
 
 export function ServiceTemplate({ service }: { service: Service }) {
   const Icon = service.icon;

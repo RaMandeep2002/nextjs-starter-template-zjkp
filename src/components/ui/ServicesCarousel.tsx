@@ -54,6 +54,10 @@ export function ServicesCarousel() {
       {/* Background decoration */}
       <div className="pointer-events-none absolute right-0 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-blue-100/50 blur-3xl dark:bg-blue-900/10" />
 
+      <div className="pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tighter text-black/[0.04] dark:text-gray-200/[0.04] sm:text-[18rem] md:text-[24rem]">
+  Services
+      </div>
+
       <Container>
         {/* Header */}
         <div className="mb-12 flex flex-col justify-between gap-8 md:mb-14 md:flex-row md:items-end">

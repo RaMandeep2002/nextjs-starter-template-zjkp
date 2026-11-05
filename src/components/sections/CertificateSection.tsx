@@ -8,155 +8,113 @@ export function CertificationSection() {
       title: "Zoho",
       subtitle: "Advanced Partner",
       image: "https://personal1234-development.zohostratus.in/zoho.png",
-      brand: "enterprise",
+      brand: "zoho",
     },
     {
       title: "Salesforce",
       subtitle: "Administrator",
-      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
+      image:
+        "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
     {
       title: "Zoho CRM",
       subtitle: "Certified Administrator",
       image: "https://personal1234-development.zohostratus.in/zoho.png",
-      brand: "salesforce",
+      brand: "zoho",
     },
     {
       title: "Salesforce",
       subtitle: "Platform Dev I",
-      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
+      image:
+        "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
     {
       title: "Zoho Creator",
-      subtitle: "Certified Developer Associate",
+      subtitle: "Certified Developer",
       image: "https://personal1234-development.zohostratus.in/zoho.png",
       brand: "zoho",
     },
     {
       title: "Salesforce",
       subtitle: "Platform Dev II",
-      image: "https://personal1234-development.zohostratus.in/salesforce-original.png",
+      image:
+        "https://personal1234-development.zohostratus.in/salesforce-original.png",
       brand: "salesforce",
     },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#090d1c]">
-      <Container>
-        <div className="relative overflow-hidden rounded-2xl border border-black/[0.08] bg-white/70 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.05)] backdrop-blur-xl dark:border-white/10 dark:bg-[#090d1c] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-12 lg:p-16">
-          <div className="relative z-10 mb-16 max-w-7xl">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#16068f]/20 bg-[#16068f]/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#16068f] dark:border-[#a3ff12]/20 dark:bg-[#a3ff12]/[0.08] dark:text-[#a3ff12]">
-              <ShieldCheck size={14} />
-              Enterprise Verification 
+    <section className="relative isolate mx-auto my-8 w-[calc(100%-2rem)] max-w-560 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
+      {/* Giant Background Watermark Text - Dark Mode Compatible */}
+      <div className="pointer-events-none absolute -top-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tight text-black/[0.03] dark:text-white/[0.03] sm:text-[18rem] md:text-[24rem]">
+        Certified
+      </div>
+
+      <Container className="relative z-10">
+        {/* Header Section */}
+        <div className="mx-auto mb-20 max-w-4xl text-center">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:border-[#a3ff12]/20 dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+            <ShieldCheck size={16} />
+            Enterprise Verification
+          </span>
+
+          <h2 className="font-display text-4xl font-black leading-[1.1] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-7xl">
+            Proven credentials. <br />
+            <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#71d7ff]">
+              Zero guesswork.
             </span>
+          </h2>
 
-            <h2 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-neutral-900 dark:text-white sm:text-4xl lg:text-5xl">
-              Proven credentials.{" "}
-              <span className="bg-gradient-to-r from-[#16068f] to-[#7c5cff] bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#71d7ff]">
-                Zero guesswork.
-              </span>
-            </h2>
+          <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+            We maintain active certifications with Salesforce, Zoho, and cloud
+            infrastructure bodies so every architecture we recommend adheres to
+            strict enterprise security, performance, and maintainability
+            standards.
+          </p>
+        </div>
 
-            <p className="mt-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
-              We maintain expertise across Salesforce, Zoho, and enterprise
-              security standards to deliver secure, reliable, and maintainable
-              solutions.
-            </p>
-          </div>
+        {/* Certification Grid */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {certs.map((c) => {
+            return (
+              <div
+                key={`${c.title}-${c.subtitle}`}
+                className="group relative flex min-h-[300px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-2xl dark:border-white/10 dark:bg-[#0c1022] dark:hover:border-blue-500/50"
+              >
+                {/* Hover Gradient Background - Dark Mode turns into a bright Lime/Blue gradient */}
+                <div className="absolute inset-0 z-0 translate-y-full bg-gradient-to-br from-blue-600 to-indigo-700 transition-transform duration-500 ease-in-out group-hover:translate-y-0 dark:from-blue-700 dark:to-indigo-800" />
 
-          <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {certs.map((c) => {
-              //   const Icon = c.icon;
+                {/* Subtle Glow behind logo */}
+                <div className="absolute top-10 z-0 h-32 w-32 rounded-full bg-white/20 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:bg-white/30" />
 
-              return (
-                <div
-                  key={`${c.title}-${c.subtitle}`}
-                  className="group relative flex min-h-[230px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-800 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/10 dark:border-white/10 dark:bg-slate-900/60"
-                >
-                  {/* Hover background */}
-                  <div className="absolute inset-0 z-0 translate-y-full bg-gradient-to-br from-blue-700 to-indigo-800 transition-transform duration-500 ease-in-out group-hover:translate-y-0" />
-
-                  <div className="relative z-10 flex flex-col items-center">
-                    {/* Logo or Image Container */}
-                    <div
-                      className={`mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-slate-50 p-2 transition-all duration-300 group-hover:scale-110 group-hover:bg-white/15 dark:bg-white/5 
-                     ${
-                       c.brand === "salesforce"
-                         ? "text-[#00A1E0]"
-                         : c.brand === "zoho"
-                           ? "text-[#E42527]"
-                           : "text-blue-700 dark:text-blue-400"
-                     }`}
-                    >
-                      <Image
-                        src={c.image}
-                        alt={`${c.title} ${c.subtitle}`}
-                        width={64}
-                        height={64}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-
-                    <h3 className="text-lg font-bold leading-tight tracking-tight text-neutral-900 transition-colors duration-300 group-hover:text-white dark:text-white">
-                      {c.title}
-                      <span className="mt-1 block text-base font-semibold">
-                        {c.subtitle}
-                      </span>
-                    </h3>
-
-                    <p className="mt-3 max-w-[200px] text-[13px] leading-relaxed text-neutral-500 transition-colors duration-300 group-hover:text-blue-100 dark:text-neutral-400">
-                      {c.brand === "enterprise"
-                        ? "Enterprise security standard"
-                        : "Certification and platform expertise"}
-                    </p>
+                <div className="relative z-10 flex flex-col items-center">
+                  {/* Logo Image Container */}
+                  <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-2xl bg-white p-3 shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:bg-white/10 dark:bg-white/5 dark:shadow-none">
+                    <Image
+                      src={c.image}
+                      alt={`${c.title} ${c.subtitle}`}
+                      width={80}
+                      height={80}
+                      /* Keeping the image as-is, no forced invert */
+                      className="h-full w-full object-contain transition-all duration-500"
+                    />
                   </div>
+
+                  {/* Text Content */}
+                  <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-white dark:text-white">
+                    {c.title}
+                    <span className="mt-2 block text-base font-semibold text-slate-500 transition-colors duration-300 group-hover:text-blue-100 dark:text-slate-400">
+                      {c.subtitle}
+                    </span>
+                  </h3>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </Container>
-{/* 
-     <div className="absolute top-40 right-[30%] z-30 hidden lg:block">
-  <AwardBadge />
-</div> */}
     </section>
-  );
-}
-
-function AwardBadge() {
-  return (
-    <div className="relative flex h-36 w-36 items-center justify-center drop-shadow-xl">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
-        {/* Starburst background */}
-        <polygon
-          points="50,0 55,10 65,5 68,15 80,12 80,25 92,25 88,38 98,42 90,52 100,60 90,68 98,80 85,82 88,95 75,92 72,100 60,92 50,100 40,92 28,100 25,92 12,95 15,82 2,80 10,68 0,60 10,52 2,42 12,38 8,25 20,25 20,12 32,15 35,5 45,10"
-          fill="#123a9e"
-        />
-        {/* Inner Gold Circle */}
-        <circle
-          cx="50"
-          cy="50"
-          r="32"
-          fill="#1b1b1b"
-          stroke="#d4af37"
-          strokeWidth="1.5"
-        />
-      </svg>
-
-      <div className="relative z-10 flex flex-col items-center justify-center pt-1 text-white">
-        <span className="font-serif text-2xl italic text-[#d4af37]">Best</span>
-        <span className="mt-1 text-[9px] font-bold uppercase tracking-widest text-white">
-          Award
-        </span>
-        <div className="mt-1 flex gap-1 text-[#d4af37]">
-          <span className="text-[8px]">★</span>
-          <span className="text-[8px]">★</span>
-          <span className="text-[8px]">★</span>
-        </div>
-      </div>
-    </div>
   );
 }
