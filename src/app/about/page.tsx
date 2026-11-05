@@ -213,7 +213,6 @@ export default function AboutPage() {
                     {[
                       { name: "Zoho & Salesforce", icon: Cloud },
                       { name: "Web Design & Dev", icon: Code2 },
-                      { name: "Digital Marketing", icon: Megaphone },
                     ].map((service, idx) => (
                       <div
                         key={idx}
