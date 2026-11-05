@@ -60,7 +60,7 @@ export default function FinalCta() {
     reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : v;
 
   return (
-    <section className="relative rounded-2xl bg-white py-20 dark:bg-[#08101d] sm:py-28">
+    <section className="relative rounded-2xl py-20 sm:py-28">
       <Container>
         <motion.div
           ref={cardRef}

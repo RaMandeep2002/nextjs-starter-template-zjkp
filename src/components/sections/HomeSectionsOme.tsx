@@ -1,8 +1,6 @@
 "use client";
 
-import {
-  ChevronDown,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
@@ -17,9 +15,6 @@ import { Container } from "../layout/layoutsection";
 import FinalCta from "./FinalCTA";
 import TextMarquee from "./TextMarquee";
 import StatsSection from "./StatsSection";
-
-
-
 
 export function TrustStrip() {
   return (
@@ -103,16 +98,46 @@ export function BrandCarousel() {
 
       <Container>
         <div className="mx-auto max-w-7xl px-6">
-          {/* Heading — blur-in + rise */}
-          <motion.h6
+          <motion.div
             variants={safe(headingVariants)}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className="mb-10 text-center text-2xl font-medium leading-9 tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+            className="mb-12 flex flex-col items-center text-center"
           >
-            Partner
-          </motion.h6>
+            {/* Eyebrow pill */}
+            {/* <span className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/60 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12]">
+              <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
+              Trusted by teams
+            </span> */}
+
+            {/* Main heading */}
+            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
+              Our{" "}
+              <span className="bg-gradient-to-r from-[#3F56F1] to-[#7c5cff] bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#7c5cff]">
+                Partners
+              </span>
+            </h2>
+
+            {/* Supporting line */}
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 dark:text-neutral-400 sm:text-lg">
+              The brands and platforms we build with — and the results we create
+              together.
+            </p>
+
+            {/* Animated accent underline */}
+            <motion.span
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.6,
+                delay: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-6 h-[2px] w-16 origin-left rounded-full bg-gradient-to-r from-[#3F56F1] to-transparent dark:from-[#a3ff12]"
+            />
+          </motion.div>
         </div>
 
         {/* Marquee track — fade+rise on enter */}
@@ -143,7 +168,7 @@ export function BrandCarousel() {
                       }
                 }
                 style={{ transformPerspective: 700 }}
-                className="group/tile relative flex h-24 w-36 shrink-0 flex-col items-center justify-center gap-3"
+                className="group/tile relative flex h-24 w-46 shrink-0 flex-col items-center justify-center gap-3"
               >
                 {/* Logo — greyscale → color, plus subtle spring scale on hover */}
                 <motion.div
@@ -230,135 +255,134 @@ export function FaqSection() {
     },
   ];
 
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-     const sectionRef = useRef<HTMLDivElement>(null);
-  
-    // Track whether we're on a mobile viewport.
-    // Starts as `null` so we can distinguish "not yet measured"
-    // from "measured and it's mobile".
-    const [isMobile, setIsMobile] = useState<boolean | null>(null);
-  
-    useEffect(() => {
-      const mq = window.matchMedia("(max-width: 767px)");
-  
-      const update = () => setIsMobile(mq.matches);
-      update(); // set on first render
-  
-      // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
-      mq.addEventListener("change", update);
-      return () => mq.removeEventListener("change", update);
-    }, []);
-  
-    // Hooks must run unconditionally, so always call them.
-    // But we neutralize the values when on mobile.
-    const { scrollYProgress } = useScroll({
-      target: sectionRef,
-      offset: ["start end", "end start"],
-    });
-  
-    const smoothProgress = useSpring(scrollYProgress, {
-      stiffness: 120,
-      damping: 30,
-      mass: 0.4,
-    });
-  
-    // On mobile → constant 1 (no scaling). Otherwise → the animated values.
-    const scale = useTransform(
-      smoothProgress,
-      [0, 0.5, 1],
-      isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
-    );
-  
-    const opacity = useTransform(
-      smoothProgress,
-      [0, 0.25, 0.75, 1],
-      isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
-    );
-  
-    const borderRadius = useTransform(
-      smoothProgress,
-      [0, 0.5, 1],
-      isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
-    );
-  
-    // While we don't yet know the viewport (SSR / first paint),
-    // render with no animation to avoid a flash on mobile.
-    const shouldAnimate = isMobile === false;
+  // Track whether we're on a mobile viewport.
+  // Starts as `null` so we can distinguish "not yet measured"
+  // from "measured and it's mobile".
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+
+    const update = () => setIsMobile(mq.matches);
+    update(); // set on first render
+
+    // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Hooks must run unconditionally, so always call them.
+  // But we neutralize the values when on mobile.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+  });
+
+  // On mobile → constant 1 (no scaling). Otherwise → the animated values.
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.5, 1],
+    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
+  );
+
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.25, 0.75, 1],
+    isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
+  );
+
+  const borderRadius = useTransform(
+    smoothProgress,
+    [0, 0.5, 1],
+    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
+  );
+
+  // While we don't yet know the viewport (SSR / first paint),
+  // render with no animation to avoid a flash on mobile.
+  const shouldAnimate = isMobile === false;
   return (
     <div ref={sectionRef} className="relative">
-     <motion.section
-       style={
+      <motion.section
+        style={
           shouldAnimate
             ? { scale, opacity, borderRadius }
             : { borderRadius: "2.5rem" }
-        } className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]">
-      <Container>
-        <div className="mx-auto max-w-3xl">
-          <SectionHeading
-            // centered
-            eyebrow="Frequently Asked Questions"
-            title="Everything you need to know about partnering with us."
-            text="Have a specific challenge? Here are answers to the most common questions leaders ask before kicking off an engagement."
-          />
+        }
+        className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]"
+      >
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading
+              // centered
+              eyebrow="Frequently Asked Questions"
+              title="Everything you need to know about partnering with us."
+              text="Have a specific challenge? Here are answers to the most common questions leaders ask before kicking off an engagement."
+            />
 
-          <div className="mt-12 space-y-3.5">
-            {faqs.map((faq, idx) => {
-              const isOpen = openIdx === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm transition-all dark:border-white/[0.08] dark:bg-[#0c1022]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between p-5 text-left text-sm font-bold text-neutral-900 transition hover:text-[#16068f] dark:text-neutral-100 dark:hover:text-[#a3ff12] sm:text-base"
-                    aria-expanded={isOpen}
+            <div className="mt-12 space-y-3.5">
+              {faqs.map((faq, idx) => {
+                const isOpen = openIdx === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm transition-all dark:border-white/[0.08] dark:bg-[#0c1022]"
                   >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`ml-4 shrink-0 transition-transform duration-300 ${
-                        isOpen
-                          ? "rotate-180 text-[#16068f] dark:text-[#a3ff12]"
-                          : "text-neutral-400"
-                      }`}
-                    />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIdx(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between p-5 text-left text-sm font-bold text-neutral-900 transition hover:text-[#16068f] dark:text-neutral-100 dark:hover:text-[#a3ff12] sm:text-base"
+                      aria-expanded={isOpen}
+                    >
+                      <span>{faq.q}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`ml-4 shrink-0 transition-transform duration-300 ${
+                          isOpen
+                            ? "rotate-180 text-[#16068f] dark:text-[#a3ff12]"
+                            : "text-neutral-400"
+                        }`}
+                      />
+                    </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <div className="border-t border-black/[0.05] p-5 pt-3 text-xs leading-relaxed text-neutral-600 dark:border-white/[0.06] dark:text-neutral-400 sm:text-sm">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          <div className="border-t border-black/[0.05] p-5 pt-3 text-xs leading-relaxed text-neutral-600 dark:border-white/[0.06] dark:text-neutral-400 sm:text-sm">
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </Container>
-     </motion.section>
+        </Container>
+      </motion.section>
     </div>
   );
 }
-
-
 
 export default function HomePage() {
   return (
     <main className="overflow-hidden bg-white dark:bg-[#08101d]">
       <Hero />
       <BrandCarousel />
-      <AboutSection />  
+      <AboutSection />
       <TextMarquee />
       <ServicesCarousel />
       <CertificationSection />

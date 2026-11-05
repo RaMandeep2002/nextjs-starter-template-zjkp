@@ -9,7 +9,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       className="group inline-flex items-center gap-2.5"
     >
       <Image
-        src= "https://personal1234-development.zohostratus.in/logo.png"
+        src= "https://personal1234-development.zohostratus.in/main.png"
         alt="SRG Digi World"
         width={144}
         height={36}

@@ -92,7 +92,7 @@ export function ServicesCarousel() {
     const opacity = useTransform(
       smoothProgress,
       [0, 0.25, 0.75, 1],
-      isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
+      isMobile ? [1, 1, 1, 1] : [1, 1, 1, 1],
     );
   
     const borderRadius = useTransform(
@@ -213,7 +213,7 @@ export function ServicesCarousel() {
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       {/* Gradient overlay to blend image into text */}
-                      <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent dark:from-[#111827]" />
+                      {/* <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent dark:from-[#111827]" /> */}
                     </div>
 
                     {/* Floating Center Arrow */}
