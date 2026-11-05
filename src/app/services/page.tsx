@@ -91,7 +91,7 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <div className="relative overflow-hidden bg-[#f7f6f2] text-[#0a1020] dark:bg-[#090d18] dark:text-white">
+    <div className="relative overflow-hidden ">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[46rem] -translate-x-1/2 rounded-full bg-blue-200/35 blur-[120px] dark:bg-blue-900/20"
@@ -141,8 +141,8 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="relative px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44">
-        <Container>
+      <section className="relative px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 rounded-3xl bg-[#f7f6f2] text-[#0a1020] dark:bg-[#090d18] dark:text-white">
+        <div className="mx-auto w-full max-w-7xl ">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
               <span className="inline-flex items-center rounded-full border border-blue-200 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-600 shadow-sm backdrop-blur dark:border-blue-400/20 dark:bg-white/5 dark:text-blue-300">
@@ -219,7 +219,7 @@ export default function ServicesPage() {
               );
             })}
           </div>
-        </Container>
+        </div>
       </section>
 
 

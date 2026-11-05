@@ -1,19 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
   ChevronDown,
-  Cloud,
-  Code2,
-  Globe2,
-  Layers3,
-  Settings,
 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { SectionHeading } from "../ui/SectionHeading";
 import Image from "next/image";
 import { ServicesCarousel } from "../ui/ServicesCarousel";
@@ -47,7 +39,7 @@ export function TrustStrip() {
     </Container>
   );
 }
-
+import { useReducedMotion, type Variants } from "framer-motion";
 
 const brands = [
   { name: "Zoho", src: "/assets/img/zoho.svg" },
@@ -60,40 +52,105 @@ const brands = [
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
   { name: "Zoho", src: "/assets/img/zoho.svg" },
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  // { name: "Brand 3", src: "/assets/img/brand/03.png" },
-  // { name: "Brand 4", src: "/assets/img/brand/04.png" },
-  // { name: "Brand 5", src: "/assets/img/brand/05.png" },
-  // { name: "Brand 6", src: "/assets/img/brand/06.png" },
-  // { name: "Brand 7", src: "/assets/img/brand/07.png" },
-  // { name: "Brand 8", src: "/assets/img/brand/08.png" },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const headingVariants: Variants = {
+  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.8, ease: EASE },
+  },
+};
+
+const trackVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.9, ease: EASE, delay: 0.15 },
+  },
+};
+
 export function BrandCarousel() {
+  const reduce = useReducedMotion();
+
+  const safe = (v: Variants): Variants =>
+    reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : v;
+
   return (
-    <section className="relative w-full overflow-hidden bg-white py-14 dark:bg-[#070a14] sm:py-16">
-      {/* Soft edge fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-white to-transparent dark:from-[#070a14]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent dark:from-[#070a14]" />
+    <section className="relative w-full overflow-hidden bg-white py-14 dark:bg-[#070a14] sm:py-16 mt-8">
+      {/* Animated soft edge fades (scale in horizontally on enter) */}
+      <motion.div
+        initial={reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
+        whileInView={{ opacity: 1, scaleX: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1, ease: EASE }}
+        style={{ transformOrigin: "left" }}
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-white to-transparent dark:from-[#070a14]"
+      />
+      <motion.div
+        initial={reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
+        whileInView={{ opacity: 1, scaleX: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1, ease: EASE }}
+        style={{ transformOrigin: "right" }}
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent dark:from-[#070a14]"
+      />
+
       <Container>
-        {" "}
         <div className="mx-auto max-w-7xl px-6">
-          <h6
-            // className="mb-10 text-center text-xs font-bold uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400"
-            className=" mb-10  text-2xl text-center  font-medium leading-9 tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+          {/* Heading — blur-in + rise */}
+          <motion.h6
+            variants={safe(headingVariants)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="mb-10 text-center text-2xl font-medium leading-9 tracking-tight text-slate-900 dark:text-white sm:text-3xl"
           >
             Partner
-          </h6>
+          </motion.h6>
         </div>
-        {/* Marquee track */}
-        <div className="group relative flex overflow-hidden">
+
+        {/* Marquee track — fade+rise on enter */}
+        <motion.div
+          variants={safe(trackVariants)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          className="group relative flex overflow-hidden"
+        >
           <div className="flex w-max animate-marquee items-center gap-16 pr-16 group-hover:[animation-play-state:paused]">
             {[...brands, ...brands].map((brand, i) => (
-              <div
+              <motion.div
                 key={`${brand.name}-${i}`}
-                className="group flex h-24 w-36 shrink-0 flex-col items-center justify-center gap-3"
+                whileHover={
+                  reduce
+                    ? {}
+                    : {
+                        y: -6,
+                        scale: 1.06,
+                        rotateX: 6,
+                        rotateY: -6,
+                        transition: {
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 18,
+                        },
+                      }
+                }
+                style={{ transformPerspective: 700 }}
+                className="group/tile relative flex h-24 w-36 shrink-0 flex-col items-center justify-center gap-3"
               >
-                {/* Logo Image - Greyscale that colors on hover */}
-                <div className="relative flex h-12 w-full items-center justify-center opacity-50 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 dark:opacity-40 dark:group-hover:opacity-100">
+                {/* Logo — greyscale → color, plus subtle spring scale on hover */}
+                <motion.div
+                  className="relative flex h-12 w-full items-center justify-center opacity-50 grayscale transition-[opacity,filter] duration-300 group-hover/tile:opacity-100 group-hover/tile:grayscale-0 dark:opacity-40 dark:group-hover/tile:opacity-100"
+                  whileHover={reduce ? {} : { scale: 1.08 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                >
                   <Image
                     src={brand.src}
                     alt={brand.name}
@@ -101,19 +158,35 @@ export function BrandCarousel() {
                     height={60}
                     className="max-h-full w-auto object-contain"
                   />
-                </div>
 
-                {/* Brand Name - Positioned at the bottom */}
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-white">
+                  {/* Shine sweep — only visible on hover */}
+                  {!reduce && (
+                    <motion.span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden"
+                      initial={{ opacity: 0 }}
+                      whileHover={{ opacity: 1 }}
+                    >
+                      <motion.span
+                        className="absolute inset-y-0 w-12 bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/30"
+                        initial={{ x: "-150%" }}
+                        whileHover={{ x: "250%" }}
+                        transition={{ duration: 0.8, ease: EASE }}
+                      />
+                    </motion.span>
+                  )}
+                </motion.div>
+
+                {/* Brand name — darkens + turns blue on hover */}
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 transition-colors duration-300 group-hover/tile:text-blue-700 dark:text-slate-400 dark:group-hover/tile:text-[#a3ff12]">
                   {brand.name}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Container>
 
-      {/* Marquee animation — add to globals.css if not using Tailwind config */}
       <style jsx>{`
         @keyframes marquee {
           from {
@@ -125,12 +198,12 @@ export function BrandCarousel() {
         }
         :global(.animate-marquee) {
           animation: marquee 40s linear infinite;
+          will-change: transform;
         }
       `}</style>
     </section>
   );
 }
-
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -157,8 +230,68 @@ export function FaqSection() {
     },
   ];
 
+
+     const sectionRef = useRef<HTMLDivElement>(null);
+  
+    // Track whether we're on a mobile viewport.
+    // Starts as `null` so we can distinguish "not yet measured"
+    // from "measured and it's mobile".
+    const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  
+    useEffect(() => {
+      const mq = window.matchMedia("(max-width: 767px)");
+  
+      const update = () => setIsMobile(mq.matches);
+      update(); // set on first render
+  
+      // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
+    }, []);
+  
+    // Hooks must run unconditionally, so always call them.
+    // But we neutralize the values when on mobile.
+    const { scrollYProgress } = useScroll({
+      target: sectionRef,
+      offset: ["start end", "end start"],
+    });
+  
+    const smoothProgress = useSpring(scrollYProgress, {
+      stiffness: 120,
+      damping: 30,
+      mass: 0.4,
+    });
+  
+    // On mobile → constant 1 (no scaling). Otherwise → the animated values.
+    const scale = useTransform(
+      smoothProgress,
+      [0, 0.5, 1],
+      isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
+    );
+  
+    const opacity = useTransform(
+      smoothProgress,
+      [0, 0.25, 0.75, 1],
+      isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
+    );
+  
+    const borderRadius = useTransform(
+      smoothProgress,
+      [0, 0.5, 1],
+      isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
+    );
+  
+    // While we don't yet know the viewport (SSR / first paint),
+    // render with no animation to avoid a flash on mobile.
+    const shouldAnimate = isMobile === false;
   return (
-    <section className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]">
+    <div ref={sectionRef} className="relative">
+     <motion.section
+       style={
+          shouldAnimate
+            ? { scale, opacity, borderRadius }
+            : { borderRadius: "2.5rem" }
+        } className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]">
       <Container>
         <div className="mx-auto max-w-3xl">
           <SectionHeading
@@ -213,7 +346,8 @@ export function FaqSection() {
           </div>
         </div>
       </Container>
-    </section>
+     </motion.section>
+    </div>
   );
 }
 

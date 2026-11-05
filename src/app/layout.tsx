@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/data/site-config";
 import { SplashScreen } from "@/components/layout/SplashScreen"; // Import the splash screen
 import { CustomCursor } from "@/components/customeCursor";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -61,7 +62,7 @@ export default function RootLayout({
           {/* Add SplashScreen here */}
           <SplashScreen />
           <CustomCursor />
-          <SiteShell>{children}</SiteShell>
+          <SiteShell><SmoothScroll>{children}</SmoothScroll></SiteShell>
         </ThemeProvider>
       </body>
     </html> 

@@ -1,6 +1,8 @@
 import { ShieldCheck } from "lucide-react";
 import { Container } from "../layout/layoutsection";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 export function CertificationSection() {
   const certs = [
@@ -45,8 +47,68 @@ export function CertificationSection() {
     },
   ];
 
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+  // Track whether we're on a mobile viewport.
+  // Starts as `null` so we can distinguish "not yet measured"
+  // from "measured and it's mobile".
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+
+    const update = () => setIsMobile(mq.matches);
+    update(); // set on first render
+
+    // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Hooks must run unconditionally, so always call them.
+  // But we neutralize the values when on mobile.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+  });
+
+  // On mobile → constant 1 (no scaling). Otherwise → the animated values.
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.5, 1],
+    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
+  );
+
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.25, 0.75, 1],
+    isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
+  );
+
+  const borderRadius = useTransform(
+    smoothProgress,
+    [0, 0.5, 1],
+    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
+  );
+
+  // While we don't yet know the viewport (SSR / first paint),
+  // render with no animation to avoid a flash on mobile.
+  const shouldAnimate = isMobile === false;
+
   return (
-    <section className="relative isolate mx-auto my-8 w-[calc(100%-2rem)] max-w-560 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
+     <div ref={sectionRef} className="relative">
+       <motion.section
+       style={
+          shouldAnimate
+            ? { scale, opacity, borderRadius }
+            : { borderRadius: "2.5rem" }
+        } className="relative isolate mx-auto my-8 w-[calc(100%-2rem)] max-w-560 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
       {/* Giant Background Watermark Text - Dark Mode Compatible */}
       <div className="pointer-events-none absolute -top-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tight text-black/[0.03] dark:text-white/[0.03] sm:text-[18rem] md:text-[24rem]">
         Certified
@@ -115,6 +177,8 @@ export function CertificationSection() {
           })}
         </div>
       </Container>
-    </section>
+    </motion.section>
+     </div>
+   
   );
 }
