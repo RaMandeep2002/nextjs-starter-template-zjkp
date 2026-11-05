@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   ArrowUpRight,
@@ -17,6 +17,7 @@ import {
   AnimatePresence,
   useScroll,
   useTransform,
+  useMotionTemplate,
   useReducedMotion,
   type Variants,
 } from "framer-motion";
@@ -42,6 +43,17 @@ const navLinkClasses =
 
 const neumorphicButtonClasses =
   "group inline-flex h-[52px] items-center justify-between gap-3 rounded-full border border-blue-900/10 bg-blue-800 py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white shadow-[0_5px_12px_rgba(30,64,175,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-[0_10px_24px_rgba(30,64,175,0.22)] active:translate-y-0 dark:border-white/10 dark:bg-[#a3ff12] dark:text-slate-950 dark:shadow-[0_5px_16px_rgba(163,255,18,0.12)] dark:hover:bg-[#b7ff45]";
+
+/* ------- Client detection without setState-in-effect ------- */
+const emptySubscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true, // client snapshot
+    () => false, // server snapshot
+  );
+}
 
 /* ------- Reusable hover-underline nav link ------- */
 function NavItem({
@@ -86,47 +98,48 @@ const drawerItem: Variants = {
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<"zoho" | "salesforce" | null>(null);
-  const [mounted, setMounted] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
   const reduce = useReducedMotion();
 
-  /* ----- Scroll-linked compacting ----- */
+  /* ----- Theme hydration-safe read (no setState in effect) ----- */
+  const isClient = useIsClient();
+  const themeReady = isClient && resolvedTheme !== undefined;
+  const dark = themeReady && resolvedTheme === "dark";
+
+  /* ----- Scroll-linked compacting (single template for shadow) ----- */
   const { scrollY } = useScroll();
+
   const navY = useTransform(scrollY, [0, 80], [0, -6]);
   const navScale = useTransform(scrollY, [0, 80], [1, 0.985]);
-  const navShadow = useTransform(
-    scrollY,
-    [0, 80],
-    [
-      "0 8px 30px rgba(15,23,42,0.06)",
-      "0 20px 40px rgba(15,23,42,0.14)",
-    ],
-  );
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const shadowY = useTransform(scrollY, [0, 80], [8, 20]);
+  const shadowBlur = useTransform(scrollY, [0, 80], [30, 40]);
+  const shadowAlpha = useTransform(scrollY, [0, 80], [0.06, 0.14]);
 
+  const navShadow = useMotionTemplate`0 ${shadowY}px ${shadowBlur}px rgba(15,23,42,${shadowAlpha})`;
+
+  /* ----- Outside click + Escape, merged into one effect ----- */
   useEffect(() => {
-    function closeOnOutsideClick(event: PointerEvent) {
+    function onPointerDown(event: PointerEvent) {
       if (!navRef.current?.contains(event.target as Node)) setMega(null);
     }
-    function closeOnEscape(event: KeyboardEvent) {
+    function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMega(null);
         setOpen(false);
       }
     }
-    document.addEventListener("pointerdown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, []);
 
+  /* ----- Body scroll lock while drawer is open ----- */
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -137,8 +150,6 @@ export function Navbar() {
   function toggleTheme() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   }
-
-  const dark = mounted && resolvedTheme === "dark";
 
   return (
     <>
@@ -151,7 +162,9 @@ export function Navbar() {
       >
         <motion.div
           style={
-            reduce ? undefined : { y: navY, scale: navScale, boxShadow: navShadow }
+            reduce
+              ? undefined
+              : { y: navY, scale: navScale, boxShadow: navShadow }
           }
           className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 rounded-2xl border border-slate-200/70 bg-white/90 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-2xl transition-colors duration-300 sm:px-6 lg:px-8 dark:border-white/10 dark:bg-[#0c1022]/90"
         >
@@ -252,7 +265,11 @@ export function Navbar() {
 
           {/* Desktop Actions */}
           <div className="hidden shrink-0 items-center gap-3 xl:flex">
-            <ThemeToggle dark={dark} onClick={toggleTheme} />
+            <ThemeToggle
+              dark={dark}
+              ready={themeReady}
+              onClick={toggleTheme}
+            />
 
             <Link href="/contact" className={neumorphicButtonClasses}>
               <span>Get a free consultation</span>
@@ -267,7 +284,11 @@ export function Navbar() {
 
           {/* Mobile / Tablet Actions */}
           <div className="flex items-center gap-2 xl:hidden">
-            <ThemeToggle dark={dark} onClick={toggleTheme} />
+            <ThemeToggle
+              dark={dark}
+              ready={themeReady}
+              onClick={toggleTheme}
+            />
 
             <motion.button
               type="button"
@@ -327,11 +348,31 @@ export function Navbar() {
                 </p>
 
                 <div className="grid gap-1">
-                  <DrawerLink href="/about" label="About" close={() => setOpen(false)} />
-                  <DrawerLink href="/services" label="Services" close={() => setOpen(false)} />
-                  <DrawerLink href="/website-development" label="Website Development" close={() => setOpen(false)} />
-                  <DrawerLink href="/digital-marketing" label="Custom" close={() => setOpen(false)} />
-                  <DrawerLink href="/careers" label="Careers" close={() => setOpen(false)} />
+                  <DrawerLink
+                    href="/about"
+                    label="About"
+                    close={() => setOpen(false)}
+                  />
+                  <DrawerLink
+                    href="/services"
+                    label="Services"
+                    close={() => setOpen(false)}
+                  />
+                  <DrawerLink
+                    href="/website-development"
+                    label="Website Development"
+                    close={() => setOpen(false)}
+                  />
+                  <DrawerLink
+                    href="/digital-marketing"
+                    label="Custom"
+                    close={() => setOpen(false)}
+                  />
+                  <DrawerLink
+                    href="/careers"
+                    label="Careers"
+                    close={() => setOpen(false)}
+                  />
                 </div>
 
                 <MobileGroup title="Zoho">
@@ -394,9 +435,11 @@ export function Navbar() {
 /* ---------------- Theme Toggle (icon swap + rotate) ---------------- */
 function ThemeToggle({
   dark,
+  ready,
   onClick,
 }: {
   dark: boolean;
+  ready: boolean;
   onClick: () => void;
 }) {
   return (
@@ -409,18 +452,23 @@ function ThemeToggle({
       className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white text-slate-600 transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/10"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={dark ? "sun" : "moon"}
-          initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-          animate={{ rotate: 0, opacity: 1, scale: 1 }}
-          exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-          transition={{ duration: 0.28, ease: EASE }}
-          className="flex items-center justify-center"
-        >
-          {!dark ? <Moon size={19} /> : <Sun size={19} />}
-        </motion.span>
-      </AnimatePresence>
+      {/* Hidden until theme resolves — prevents hydration mismatch & layout shift */}
+      {!ready ? (
+        <span className="h-[19px] w-[19px]" aria-hidden />
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={dark ? "sun" : "moon"}
+            initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+            transition={{ duration: 0.28, ease: EASE }}
+            className="flex items-center justify-center"
+          >
+            {dark ? <Sun size={19} /> : <Moon size={19} />}
+          </motion.span>
+        </AnimatePresence>
+      )}
     </motion.button>
   );
 }
@@ -459,7 +507,9 @@ function MegaMenu({
       className="absolute left-1/2 top-[calc(100%+22px)] z-50 w-[310px] -translate-x-1/2 rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-[0_24px_70px_rgba(15,23,42,0.14)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#141827]/95 dark:shadow-black/40"
     >
       <div className="rounded-xl bg-slate-50 px-4 py-4 dark:bg-white/[0.04]">
-        <p className="text-sm font-bold text-slate-900 dark:text-white">{title}</p>
+        <p className="text-sm font-bold text-slate-900 dark:text-white">
+          {title}
+        </p>
         <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           {description}
         </p>
