@@ -3,15 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
-  Lightbulb,
-  Sparkles,
-  Target,
-  Users,
-  Quote,
   Cloud,
   Code2,
+  Lightbulb,
+  Mail,
   Megaphone,
+  Play,
+  Quote,
+  Star,
+  Target,
+  Users,
 } from "lucide-react";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -23,122 +26,192 @@ export const metadata: Metadata = {
     "Meet SRG Digi World, a digital systems partner for ambitious businesses.",
 };
 
+/* ---------------- Data (replace with your real content) ---------------- */
+const stats = [
+  { value: "10+", label: "Years of experience" },
+  { value: "250+", label: "Projects delivered" },
+  { value: "98%", label: "Client retention" },
+  { value: "40+", label: "Team members" },
+];
+
+const services = [
+  {
+    icon: Cloud,
+    title: "Zoho & Salesforce",
+    text: "CRM setup, automation and integrations that fit how your team sells.",
+    href: "/services",
+  },
+  {
+    icon: Code2,
+    title: "Web design & development",
+    text: "Fast, accessible websites and web apps built to convert.",
+    href: "/website-development",
+  },
+  {
+    icon: Megaphone,
+    title: "Digital marketing",
+    text: "Campaigns and content that bring in the right customers.",
+    href: "/digital-marketing",
+  },
+];
+
+const skills = [
+  { label: "CRM & automation", value: 95 },
+  { label: "Web development", value: 90 },
+  { label: "Digital marketing", value: 85 },
+];
+
 const pillars = [
-  {
-    icon: Lightbulb,
-    title: "Inventive",
-    text: "We stay curious and look for the smarter route.",
-  },
-  {
-    icon: Target,
-    title: "Purposeful",
-    text: "We keep the work anchored to outcomes that matter.",
-  },
-  {
-    icon: Users,
-    title: "Human",
-    text: "We build with your people, not around them.",
-  },
-  {
-    icon: Check,
-    title: "Committed",
-    text: "We stay close enough to make progress stick.",
-  },
+  { icon: Lightbulb, title: "Inventive", text: "We stay curious and look for the smarter route." },
+  { icon: Target, title: "Purposeful", text: "We keep the work anchored to outcomes that matter." },
+  { icon: Users, title: "Human", text: "We build with your people, not around them." },
+  { icon: Check, title: "Committed", text: "We stay close enough to make progress stick." },
 ];
 
 const team = [
   {
-    role: "Strategy & Growth",
-    letter: "S",
-    color: "bg-blue-600",
-    text: "Curious minds aligned around your next best move.",
+    name: "Rahul Sharma",
+    role: "Founder & CEO",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600",
   },
   {
-    role: "Platform Experts",
-    letter: "P",
-    color: "bg-violet-600",
-    text: "Deep specialists in CRM, web, and marketing platforms.",
+    name: "Priya Mehta",
+    role: "Head of Strategy",
+    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600",
   },
   {
-    role: "Design & Content",
-    letter: "D",
-    color: "bg-amber-500",
-    text: "Crafting experiences that feel clear and considered.",
+    name: "Arjun Singh",
+    role: "Lead Developer",
+    img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600",
   },
   {
-    role: "Delivery & Support",
-    letter: "D",
-    color: "bg-emerald-600",
-    text: "Steady hands that keep the work moving after launch.",
+    name: "Neha Kapoor",
+    role: "Design Director",
+    img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600",
   },
 ];
 
+const testimonials = [
+  {
+    quote:
+      "They understood our business before touching a single tool. Our sales process finally feels connected.",
+    name: "Amit Verma",
+    role: "Operations Head, Northwind Retail",
+  },
+  {
+    quote:
+      "Clear communication, steady delivery and real support after launch. We have worked with them for three years now.",
+    name: "Sana Khan",
+    role: "Founder, Brightpath Learning",
+  },
+];
+
+const clients = ["Northwind", "Brightpath", "Lumina", "Orbitly", "Cedar & Co", "Vertex"];
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
+
 export default function AboutPage() {
   return (
-    // Outer wrapper with padding to create the floating box effect
-    <div className="min-h-screen  p-4 transition-colors duration-500 sm:p-6 lg:p-8">
-      {/* Main Floating Page Container */}
-      <div className="relative isolate mx-auto max-w-560 overflow-hidden ">
-        {/* ---------- Hero Section ---------- */}
-        <section className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
-          {/* Background Glow */}
-          {/* <div
-            aria-hidden
-            className="pointer-events-none absolute -top-40 right-0 h-[40rem] w-[40rem] rounded-full bg-gradient-to-br from-blue-200/40 via-violet-200/30 to-transparent blur-3xl dark:from-[#3F56F1]/20 dark:via-[#a3ff12]/10"
-          /> */}
+    <div className="min-h-screen p-3 transition-colors duration-500 sm:p-5">
+      <div className="relative isolate mx-auto max-w-560 overflow-hidden">
+        {/* =====================================================
+            1. PAGE BANNER — breadcrumb + title + overlapping images
+        ===================================================== */}
+        <section className="relative overflow-hidden rounded-[2rem] bg-[#0b1220] pb-40 pt-36 text-white sm:pt-44">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/30 blur-[120px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 left-0 h-[26rem] w-[26rem] rounded-full bg-[#a3ff12]/10 blur-[120px]"
+          />
 
           <Container className="relative z-10">
-            <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
-              <div className="max-w-2xl">
+            <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+              <div>
                 <Reveal>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-blue-700 shadow-sm dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-400">
-                    <Sparkles size={14} />
-                    About SRG Digi World
-                  </div>
+                  <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-slate-300">
+                    <Link href="/" className={`rounded-full hover:text-white ${focusRing}`}>
+                      Home
+                    </Link>
+                    <span className="opacity-40">/</span>
+                    <span className="font-semibold text-white">About us</span>
+                  </nav>
                 </Reveal>
 
                 <Reveal delay={0.1}>
-                  <h1 className="mt-8 text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
-                    Technology is better when it feels{" "}
-                    <span className="bg-gradient-to-r from-[#3F56F1] to-[#7c5cff] bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#71d7ff]">
-                      human.
-                    </span>
+                  <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+                    Technology is better when it feels human.
                   </h1>
                 </Reveal>
 
                 <Reveal delay={0.2}>
-                  <p className="mt-8 text-lg leading-relaxed text-slate-600 dark:text-neutral-400 sm:text-xl">
-                    We are a team of strategists, makers, and technologists
+                  <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+                    We are a team of strategists, makers and technologists
                     helping businesses turn complexity into productive momentum.
                   </p>
                 </Reveal>
+
+                <Reveal delay={0.3}>
+                  <div className="mt-10 flex flex-wrap items-center gap-5">
+                    <Link
+                      href="/contact"
+                      className={`group inline-flex h-14 items-center gap-3 rounded-full bg-[#a3ff12] py-1 pl-7 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] ${focusRing}`}
+                    >
+                      Work with us
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white transition-transform duration-300 group-hover:rotate-45">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </Link>
+
+                    {/* Video-style play button, a common WordPress banner element.
+                        Point href at your video or a "Our story" section. */}
+                    <Link
+                      href="#story"
+                      className={`group inline-flex items-center gap-3 rounded-full text-sm font-semibold ${focusRing}`}
+                    >
+                      <span className="relative grid size-14 place-items-center rounded-full border border-white/25 bg-white/10 transition-colors group-hover:bg-white/20">
+                        <span className="absolute inset-0 animate-ping rounded-full border border-white/20 motion-reduce:hidden" />
+                        <Play size={18} fill="currentColor" />
+                      </span>
+                      Our story
+                    </Link>
+                  </div>
+                </Reveal>
               </div>
 
-              {/* Hero Image composition */}
-              <Reveal delay={0.15} className="relative">
-                <div className="relative mx-auto aspect-square w-full max-w-lg overflow-hidden rounded-[2.5rem] border border-slate-200 bg-slate-100 shadow-xl dark:border-white/10 dark:bg-slate-800 lg:mx-0">
-                  <Image
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
-                    alt="Team collaborating"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  {/* Floating stat card over image */}
-                  <div className="absolute bottom-6 -left-6 rounded-2xl border border-white/40 bg-white/90 p-6 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-[#11111a]/90">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#a3ff12]/20 text-[#10b981] dark:text-[#a3ff12]">
-                        <Check size={24} strokeWidth={3} />
-                      </div>
-                      <div>
-                        <span className="block text-2xl font-black text-slate-900 dark:text-white">
-                          98%
-                        </span>
-                        <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                          Retention Rate
-                        </span>
-                      </div>
+              {/* Image composition */}
+              <Reveal delay={0.15}>
+                <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
+                  <div className="relative ml-auto aspect-[4/4.4] w-[80%] overflow-hidden rounded-[2rem] border border-white/10 bg-slate-800">
+                    <Image
+                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
+                      alt="Team collaborating"
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 32rem, 80vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="absolute -bottom-10 left-0 aspect-square w-[44%] overflow-hidden rounded-3xl border-[6px] border-[#0b1220] bg-slate-800 shadow-2xl">
+                    <Image
+                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600"
+                      alt="Team meeting"
+                      fill
+                      sizes="(min-width: 1024px) 14rem, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="absolute right-[-0.5rem] top-8 hidden rounded-2xl bg-white p-4 text-slate-950 shadow-xl sm:block">
+                    <div className="flex gap-0.5 text-[#d4af37]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
+                      ))}
                     </div>
+                    <p className="mt-1 text-2xl font-black">4.9/5</p>
+                    <p className="text-xs text-slate-500">Client satisfaction</p>
                   </div>
                 </div>
               </Reveal>
@@ -146,94 +219,135 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        {/* ---------- Intro / Positioning ---------- */}
-        <section className="relative py-24">
-          <div className="mx-auto w-full max-w-450">
-            <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-[#f7f9fc] p-8 shadow-sm dark:bg-[#0d121f] md:p-12 lg:p-16">
-              {/* Subtle Background Glows */}
-              <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-500/5" />
-              <div className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-[#a3ff12]/10 blur-3xl dark:bg-[#a3ff12]/5" />
+        {/* =====================================================
+            2. COUNTER BAR — overlaps the banner (classic WP pattern)
+        ===================================================== */}
+        <div className="relative z-20 -mt-24 px-3 sm:px-8">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 overflow-hidden rounded-3xl border border-black/5 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#11111a] dark:shadow-black/40 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`px-6 py-8 text-center sm:py-10 ${
+                  i > 0 ? "lg:border-l lg:border-black/5 dark:lg:border-white/10" : ""
+                } ${i % 2 === 1 ? "border-l border-black/5 dark:border-white/10 lg:border-l" : ""} ${
+                  i > 1 ? "border-t border-black/5 dark:border-white/10 lg:border-t-0" : ""
+                }`}
+              >
+                <dd className="text-4xl font-bold tracking-tight text-[#3F56F1] dark:text-[#a3ff12] sm:text-5xl">
+                  {s.value}
+                </dd>
+                <dt className="mt-2 text-sm font-medium text-slate-600 dark:text-neutral-400">
+                  {s.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-              <div className="pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tighter text-gray-200/[0.04] dark:text-gray-200/[0.04] sm:text-[6rem] md:text-[14rem]">
-            Who we are
-          </div>
-
-              <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-                {/* LEFT COLUMN: Images & Floating Stats */}
-                <div className="relative mx-auto w-full max-w-lg lg:mx-0">
-                  {/* Main Image */}
-                  <div className="relative aspect-square overflow-hidden rounded-[2rem] border-4 border-white shadow-xl dark:border-[#11111a]">
+        {/* =====================================================
+            3. WHO WE ARE — images, text, checklist, skill bars
+        ===================================================== */}
+        <section id="story" className="scroll-mt-28 py-24 sm:py-32">
+          <Container>
+            <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-28">
+              <Reveal>
+                <div className="relative mx-auto w-full max-w-xl lg:mx-0">
+                  <div className="absolute -left-4 -top-4 h-3/4 w-3/4 rounded-[2rem] bg-[#3F56F1]/10 dark:bg-[#a3ff12]/10" aria-hidden="true" />
+                  <div className="relative aspect-[4/4.6] w-[85%] overflow-hidden rounded-[2rem] bg-slate-200 dark:bg-slate-800">
                     <Image
-                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
-                      alt="Team meeting"
+                      src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=900"
+                      alt="Our team at work"
                       fill
+                      sizes="(min-width: 1024px) 30rem, 80vw"
                       className="object-cover"
                     />
                   </div>
-
-                  {/* Floating Decorative Element */}
-                  <div className="absolute -bottom-6 -right-6 flex items-center gap-4 rounded-2xl border border-white/40 bg-white/90 p-5 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-[#11111a]/90">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
-                      <Check size={24} strokeWidth={3} />
-                    </div>
-                    <div>
-                      <p className="text-xl font-black text-slate-900 dark:text-white">
-                        10+ Years
-                      </p>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Of Excellence
-                      </p>
-                    </div>
+                  <div className="absolute -bottom-6 right-0 rounded-3xl bg-[#3F56F1] px-7 py-6 text-white shadow-xl dark:bg-[#a3ff12] dark:text-slate-950">
+                    <p className="text-5xl font-black leading-none">10+</p>
+                    <p className="mt-2 text-sm font-semibold">Years of digital excellence</p>
                   </div>
                 </div>
+              </Reveal>
 
-                {/* RIGHT COLUMN: Content & Services */}
+              <Reveal delay={0.1}>
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-400">
-                    Who we are
-                  </span>
-
-                  <h2 className="mt-6 text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-[2.75rem]">
-                    We are a one-stop destination for{" "}
-                    <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#71d7ff]">
-                      digital excellence.
-                    </span>
+                  <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">Who we are</p>
+                  <h2 className="mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
+                    Your one-stop destination for digital excellence.
                   </h2>
-
-                  <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                    We pride ourselves on providing exceptional service and
-                    support to our clients. Our team of experts is passionate
-                    about helping businesses achieve their goals and is
-                    committed to providing personalized solutions that drive
-                    real growth.
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    We pride ourselves on exceptional service and support. Our
+                    experts are passionate about helping businesses reach their
+                    goals, with personalised solutions that drive real growth.
                   </p>
 
-                  {/* Service Pillars / Tags */}
-                  <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                    {[
-                      { name: "Zoho & Salesforce", icon: Cloud },
-                      { name: "Web Design & Dev", icon: Code2 },
-                    ].map((service, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4 transition-all duration-300 hover:border-blue-500 hover:bg-white dark:border-white/20 dark:bg-white/[0.02] dark:hover:border-[#a3ff12]/50 dark:hover:bg-white/[0.05]"
-                      >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-slate-300">
-                          <service.icon size={20} />
+                  <div className="mt-8 space-y-5">
+                    {skills.map((s) => (
+                      <div key={s.label}>
+                        <div className="mb-2 flex items-center justify-between text-sm font-semibold text-slate-800 dark:text-slate-200">
+                          <span>{s.label}</span>
+                          <span>{s.value}%</span>
                         </div>
-                        <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                          {service.name}
-                        </span>
+                        <div
+                          role="progressbar"
+                          aria-label={s.label}
+                          aria-valuenow={s.value}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
+                        >
+                          <div
+                            className="h-full rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]"
+                            style={{ width: `${s.value}%` }}
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
-          </div>
+          </Container>
         </section>
 
-        {/* ---------- Values / Pillars ---------- */}
+        {/* =====================================================
+            4. SERVICES — icon boxes
+        ===================================================== */}
+        <Section className="py-4">
+          <div className="mx-3 rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:mx-5 sm:py-24">
+            <Container>
+              <SectionHeading
+                eyebrow="What we do"
+                title="Everything your business needs to grow online."
+                align="center"
+              />
+              <div className="mt-14 grid gap-6 md:grid-cols-3">
+                {services.map((s, i) => (
+                  <Reveal key={s.title} delay={i * 0.08}>
+                    <Link
+                      href={s.href}
+                      className={`group flex h-full flex-col rounded-3xl border border-black/5 bg-white p-8 transition-colors hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40 ${focusRing}`}
+                    >
+                      <span className="grid size-14 place-items-center rounded-2xl bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
+                        <s.icon size={26} />
+                      </span>
+                      <h3 className="mt-7 text-xl font-bold text-slate-950 dark:text-white">{s.title}</h3>
+                      <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-neutral-400">{s.text}</p>
+                      <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12]">
+                        Learn more
+                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+            </Container>
+          </div>
+        </Section>
+
+        {/* =====================================================
+            5. VALUES
+        ===================================================== */}
         <Section className="py-24">
           <Container>
             <SectionHeading
@@ -241,78 +355,55 @@ export default function AboutPage() {
               title="The right technology changes more than your tools."
               text="SRG Digi World started with a simple belief: businesses deserve better advice than a list of features. We get close to the work, understand what is holding a team back, and build a thoughtful path forward."
             />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {pillars.map((pillar, i) => (
-                <Reveal key={pillar.title} delay={i * 0.08}>
-                  {/* Dashed Border Cards matching previous designs */}
-                  <div className="group h-full rounded-3xl border border-dashed border-slate-300 bg-white/80 p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-xl dark:border-white/20 dark:bg-[#11111a]/80 dark:hover:border-[#a3ff12]/50">
-                    <div className="grid size-14 place-items-center rounded-2xl bg-slate-50 text-[#3F56F1] transition-colors duration-300 group-hover:bg-[#3F56F1] group-hover:text-white dark:bg-white/5 dark:text-[#a3ff12] dark:group-hover:bg-[#a3ff12] dark:group-hover:text-[#0a0a0f]">
-                      <pillar.icon size={24} />
-                    </div>
-                    <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-neutral-400">
-                      {pillar.text}
-                    </p>
-                  </div>
-                </Reveal>
+            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              {pillars.map((p) => (
+                <div key={p.title} className="bg-white p-8 dark:bg-[#0a0a0f]">
+                  <p.icon size={28} className="text-[#3F56F1] dark:text-[#a3ff12]" />
+                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-neutral-400">{p.text}</p>
+                </div>
               ))}
             </div>
           </Container>
         </Section>
 
-        {/* ---------- Vision (Dark Block) ---------- */}
-        {/* Added margin to make it float like a card */}
-        <Section className="relative isolate mx-4 overflow-hidden rounded-[2.5rem] bg-[#0b1220] py-24 text-white sm:mx-8 md:mx-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/20 blur-[120px]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-32 -right-20 h-[30rem] w-[30rem] rounded-full bg-[#a3ff12]/10 blur-[120px]"
-          />
-
-          <div className="pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tighter text-gray-200/[0.04] dark:text-gray-200/[0.04] sm:text-[18rem] md:text-[24rem]">
-            Vision
-          </div>
+        {/* =====================================================
+            6. VISION — dark block with quote
+        ===================================================== */}
+        <Section className="relative isolate mx-3 overflow-hidden rounded-[2rem] bg-[#0b1220] py-24 text-white sm:mx-5">
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/20 blur-[120px]" />
           <Container>
-            <div className="relative grid items-center gap-16 lg:grid-cols-2">
+            <div className="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#a3ff12] backdrop-blur-md">
-                  Our Vision
-                </div>
-                <h2 className="mt-6 text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+                <p className="text-sm font-semibold text-[#a3ff12]">Our vision</p>
+                <h2 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                   Make meaningful progress feel possible.
                 </h2>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <ul className="mt-8 flex flex-wrap gap-3">
                   {["Simpler", "Relevant", "Transformative"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-slate-300 backdrop-blur-sm"
-                    >
+                    <li key={tag} className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-slate-200">
                       {tag}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-
-              <div className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md sm:p-12">
-                <Quote className="absolute -top-6 -left-6 h-16 w-16 text-white/5" />
-                <p className="text-lg leading-relaxed text-slate-300 sm:text-xl">
-                  &quot;In the ever-changing digital landscape, we envision and
+              <figure className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-12">
+                <Quote className="h-10 w-10 text-[#a3ff12]" aria-hidden="true" />
+                <blockquote className="mt-5 text-lg leading-relaxed text-slate-200 sm:text-xl">
+                  In the ever-changing digital landscape, we envision and
                   deliver solutions that simplify challenges for the user and
                   remain relevant. We wish to reinvent innovation by building
-                  digital capabilities that transform business landscapes.&quot;
-                </p>
-              </div>
+                  digital capabilities that transform business landscapes.
+                </blockquote>
+              </figure>
             </div>
           </Container>
         </Section>
 
-        {/* ---------- Team ---------- */}
-        <Section className="py-24">
+        {/* =====================================================
+            7. TEAM — photo cards with hover contact bar
+        ===================================================== */}
+        <Section className="py-24 sm:py-32">
           <Container>
             <SectionHeading
               eyebrow="The people behind the progress"
@@ -320,87 +411,113 @@ export default function AboutPage() {
               align="center"
             />
             <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {team.map((member, i) => (
-                <Reveal key={member.role} delay={i * 0.08}>
-                  <div className="group h-full rounded-[2rem] border border-dashed border-slate-300 bg-white/80 p-8 backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-xl dark:border-white/20 dark:bg-[#11111a]/80 dark:hover:border-[#a3ff12]/50">
-                    <div
-                      className={`grid size-16 place-items-center rounded-2xl text-2xl font-bold text-white shadow-lg ${member.color}`}
-                    >
-                      {member.letter}
+              {team.map((m, i) => (
+                <Reveal key={m.name} delay={i * 0.08}>
+                  <article className="group">
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800">
+                      <Image
+                        src={m.img}
+                        alt={`${m.name}, ${m.role}`}
+                        fill
+                        sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 90vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between rounded-2xl bg-white/90 px-4 py-3 opacity-0 backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#11111a]/90">
+                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Get in touch</span>
+                        <Link
+                          href="/contact"
+                          aria-label={`Contact ${m.name}`}
+                          className={`grid size-9 place-items-center rounded-full bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950 ${focusRing}`}
+                        >
+                          <Mail size={16} />
+                        </Link>
+                      </div>
                     </div>
-                    <h3 className="mt-8 text-lg font-bold text-slate-950 dark:text-white">
-                      {member.role}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
-                      {member.text}
-                    </p>
-                  </div>
+                    <h3 className="mt-5 text-lg font-bold text-slate-950 dark:text-white">{m.name}</h3>
+                    <p className="text-sm text-slate-500 dark:text-neutral-400">{m.role}</p>
+                  </article>
                 </Reveal>
               ))}
             </div>
           </Container>
         </Section>
 
-        {/* ---------- Final CTA ---------- */}
-        <Section className="px-4 pb-12 sm:px-8 md:px-12">
-          <Container>
-            <div className="group relative overflow-hidden rounded-[2.5rem] bg-[#0a0f1c] px-6 py-20 text-center shadow-2xl sm:px-12 sm:py-28 lg:px-20">
-              {/* Background Effects */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-[0.12]"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(#ffffff 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                  maskImage:
-                    "radial-gradient(ellipse at center, black 40%, transparent 80%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse at center, black 40%, transparent 80%)",
-                }}
+        {/* =====================================================
+            8. TESTIMONIALS + CLIENT STRIP
+        ===================================================== */}
+        <Section className="py-4">
+          <div className="mx-3 rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:mx-5 sm:py-24">
+            <Container>
+              <SectionHeading
+                eyebrow="Kind words"
+                title="What our clients say."
+                align="center"
               />
-              <div className="pointer-events-none absolute -left-20 -top-20 h-[400px] w-[400px] rounded-full bg-[#3F56F1]/40 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
-              <div className="pointer-events-none absolute -bottom-32 -right-20 h-[400px] w-[400px] rounded-full bg-[#a3ff12]/20 blur-[100px] transition-opacity duration-1000 group-hover:opacity-70" />
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              <div className="mt-14 grid gap-6 lg:grid-cols-2">
+                {testimonials.map((t, i) => (
+                  <Reveal key={t.name} delay={i * 0.08}>
+                    <figure className="h-full rounded-3xl border border-black/5 bg-white p-8 dark:border-white/10 dark:bg-[#11111a] sm:p-10">
+                      <div className="flex gap-0.5 text-[#d4af37]" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, k) => (
+                          <Star key={k} size={16} fill="currentColor" strokeWidth={0} />
+                        ))}
+                      </div>
+                      <blockquote className="mt-5 text-lg leading-relaxed text-slate-800 dark:text-slate-200">
+                        {t.quote}
+                      </blockquote>
+                      <figcaption className="mt-6 flex items-center gap-3">
+                        <span className="grid size-11 place-items-center rounded-full bg-[#3F56F1] text-sm font-bold text-white dark:bg-[#a3ff12] dark:text-slate-950">
+                          {t.name[0]}
+                        </span>
+                        <span>
+                          <span className="block text-sm font-bold text-slate-950 dark:text-white">{t.name}</span>
+                          <span className="block text-xs text-slate-500 dark:text-neutral-400">{t.role}</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
 
-              {/* Content */}
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#a3ff12] backdrop-blur-md">
-                  <Sparkles size={14} />
-                  Let's make it happen
+              <ul className="mt-14 grid grid-cols-2 items-center gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
+                {clients.map((c) => (
+                  <li key={c} className="text-lg font-bold tracking-tight text-slate-400 dark:text-neutral-600">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </Container>
+          </div>
+        </Section>
+
+        {/* =====================================================
+            9. FINAL CTA
+        ===================================================== */}
+        <Section className="px-3 pb-8 pt-6 sm:px-5">
+          <Container>
+            <div className="relative overflow-hidden rounded-[2rem] bg-[#3F56F1] px-6 py-16 text-white sm:px-12 sm:py-20 lg:px-20 dark:bg-[#0b1220]">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/10" />
+              <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+                <div>
+                  <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+                    Ready to build something that lasts?
+                  </h2>
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                    Tell us where you want to go and we will help you map the
+                    route. No commitment, and we reply within 24 hours.
+                  </p>
                 </div>
-
-                <h2 className="font-display text-4xl font-black leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  Ready to build something <br className="hidden sm:block" />
-                  that{" "}
-                  <span className="bg-gradient-to-r from-blue-400 to-[#a3ff12] bg-clip-text text-transparent">
-                    lasts?
-                  </span>
-                </h2>
-
-                <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Tell us where you want to go — we'll help you map the route to
-                  get there.
-                </p>
-
-                <div className="mt-10 flex justify-center">
+                <div className="lg:justify-self-end">
                   <Link
                     href="/contact"
-                    className="group/btn relative inline-flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-sm font-bold text-slate-950 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(163,255,18,0.3)]"
+                    className={`group inline-flex h-14 items-center gap-3 rounded-full bg-white py-1 pl-8 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100 ${focusRing}`}
                   >
-                    <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover/btn:text-slate-900">
-                      Start a conversation
-                      <ArrowRight
-                        size={18}
-                        className="transition-transform duration-300 group-hover/btn:translate-x-1"
-                      />
+                    Start a conversation
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-transform duration-300 group-hover:translate-x-0.5 dark:bg-[#a3ff12] dark:text-slate-950">
+                      <ArrowRight size={18} />
                     </span>
-                    <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#a3ff12] to-[#8ce800] opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
                   </Link>
                 </div>
-
-                <p className="mt-6 text-xs font-medium text-slate-400">
-                  No commitment required. Response within 24 hours.
-                </p>
               </div>
             </div>
           </Container>

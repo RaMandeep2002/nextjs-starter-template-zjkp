@@ -47,173 +47,148 @@ const brands = [
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
   { name: "Zoho", src: "/assets/img/zoho.svg" },
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
+  { name: "Zoho", src: "/assets/img/zoho.svg" },
+  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
 ];
-
 const EASE = [0.22, 1, 0.36, 1] as const;
-
+ 
 const headingVariants: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.8, ease: EASE },
-  },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
-
+ 
 const trackVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: EASE, delay: 0.15 },
-  },
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.9, delay: 0.2, ease: EASE } },
 };
-
+ 
+function LogoCard({ brand }: { brand: { name: string; src: string } }) {
+  return (
+    <li className="group/tile flex h-28 w-52 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#3F56F1]/40 hover:shadow-xl hover:shadow-[#3F56F1]/10 dark:border-white/10 dark:hover:border-[#a3ff12]/50 dark:hover:shadow-[#a3ff12]/10">
+      <div className="relative flex h-12 w-full items-center justify-center opacity-60 grayscale transition-[opacity,filter] duration-300 group-hover/tile:opacity-100 group-hover/tile:grayscale-0">
+        <Image
+          src={brand.src}
+          alt={brand.name}
+          width={140}
+          height={60}
+          className="max-h-full w-auto object-contain"
+        />
+      </div>
+      <p className="text-xs font-semibold text-slate-500 transition-colors duration-300 group-hover/tile:text-[#3F56F1]">
+        {brand.name}
+      </p>
+    </li>
+  );
+}
+ 
+function MarqueeRow({
+  items,
+  reverse = false,
+  duration = 45,
+}: {
+  items: typeof brands;
+  reverse?: boolean;
+  duration?: number;
+}) {
+  return (
+    <div
+      className="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+      style={{ ["--marquee-duration" as string]: `${duration}s` }}
+    >
+      <div
+        className={`marquee-track flex w-max items-center gap-5 pr-5 group-hover:[animation-play-state:paused] ${
+          reverse ? "marquee-reverse" : ""
+        }`}
+      >
+        <ul className="flex items-center gap-5">
+          {items.map((b) => (
+            <LogoCard key={b.name} brand={b} />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+ 
 export function BrandCarousel() {
   const reduce = useReducedMotion();
-
   const safe = (v: Variants): Variants =>
     reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : v;
-
+ 
+  // Two rows moving in opposite directions; split the list so they differ.
+  const half = Math.ceil(brands.length / 2);
+  const rowOne = brands.length > 6 ? brands.slice(0, half) : brands;
+ 
   return (
-    <section className="relative w-full overflow-hidden bg-white py-14 dark:bg-[#070a14] sm:py-16 mt-8">
-      {/* Animated soft edge fades (scale in horizontally on enter) */}
-      {/* <motion.div
-        initial={reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
-        whileInView={{ opacity: 1, scaleX: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1, ease: EASE }}
-        style={{ transformOrigin: "left" }}
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-white to-transparent dark:from-[#070a14]"
+    <section
+      aria-labelledby="partners-heading"
+      className="relative isolate mt-8 w-full overflow-hidden bg-slate-50 py-16 dark:bg-[#070a14] sm:py-24"
+    >
+      {/* Soft background glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[48rem] -translate-x-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#3F56F1]/15"
       />
-      <motion.div
-        initial={reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
-        whileInView={{ opacity: 1, scaleX: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1, ease: EASE }}
-        style={{ transformOrigin: "right" }}
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent dark:from-[#070a14]"
-      /> */}
-
-      <Container>
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div
-            variants={safe(headingVariants)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className="mb-12 flex flex-col items-center text-center"
-          >
-            {/* Eyebrow pill */}
-            {/* <span className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/60 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12]">
-              <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
-              Trusted by teams
-            </span> */}
-
-            {/* Main heading */}
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
-              Our{" "}
-              <span className="bg-gradient-to-r from-[#3F56F1] to-[#7c5cff] bg-clip-text text-transparent dark:from-[#a3ff12] dark:to-[#7c5cff]">
-                Partners
-              </span>
-            </h2>
-
-            {/* Supporting line */}
-            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 dark:text-neutral-400 sm:text-lg">
-              The brands and platforms we build with — and the results we create
-              together.
-            </p>
-
-            {/* Animated accent underline */}
-            <motion.span
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-6 h-[2px] w-16 origin-left rounded-full bg-gradient-to-r from-[#3F56F1] to-transparent dark:from-[#a3ff12]"
-            />
-          </motion.div>
-        </div>
-
-        {/* Marquee track — fade+rise on enter */}
+ 
+      <div className="mx-auto max-w-7xl px-6">
         <motion.div
-          variants={safe(trackVariants)}
+          variants={safe(headingVariants)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="group relative flex overflow-hidden"
+          className="mx-auto mb-14 flex max-w-2xl flex-col items-center text-center"
         >
-          <div className="flex w-max animate-marquee items-center gap-16 pr-16 group-hover:[animation-play-state:paused]">
-            {[...brands, ...brands].map((brand, i) => (
-              <motion.div
-                key={`${brand.name}-${i}`}
-                whileHover={
-                  reduce
-                    ? {}
-                    : {
-                        y: -6,
-                        scale: 1.06,
-                        rotateX: 6,
-                        rotateY: -6,
-                        transition: {
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 18,
-                        },
-                      }
-                }
-                style={{ transformPerspective: 700 }}
-                className="group/tile relative flex h-24 w-46 shrink-0 flex-col items-center justify-center gap-3"
-              >
-                {/* Logo — greyscale → color, plus subtle spring scale on hover */}
-                <motion.div
-                  className="relative flex h-12 w-full items-center justify-center opacity-50 grayscale transition-[opacity,filter] duration-300 group-hover/tile:opacity-100 group-hover/tile:grayscale-0 dark:opacity-40 dark:group-hover/tile:opacity-100"
-                  whileHover={reduce ? {} : { scale: 1.08 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                >
-                  <Image
-                    src={brand.src}
-                    alt={brand.name}
-                    width={140}
-                    height={60}
-                    className="max-h-full w-auto object-contain"
-                  />
-
-                  {/* Shine sweep — only visible on hover */}
-                  {!reduce && (
-                    <motion.span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 overflow-hidden"
-                      initial={{ opacity: 0 }}
-                      whileHover={{ opacity: 1 }}
-                    >
-                      <motion.span
-                        className="absolute inset-y-0 w-12 bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/30"
-                        initial={{ x: "-150%" }}
-                        whileHover={{ x: "250%" }}
-                        transition={{ duration: 0.8, ease: EASE }}
-                      />
-                    </motion.span>
-                  )}
-                </motion.div>
-
-                {/* Brand name — darkens + turns blue on hover */}
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 transition-colors duration-300 group-hover/tile:text-blue-700 dark:text-slate-400 dark:group-hover/tile:text-[#a3ff12]">
-                  {brand.name}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-sm font-semibold text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12]">
+            <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
+            {brands.length > 0 ? `${brands.length}+ partners` : "Our partners"}
+          </span>
+ 
+          <h2
+            id="partners-heading"
+            className="mt-6 text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl lg:text-5xl"
+          >
+            Trusted by the brands and platforms we build with.
+          </h2>
+ 
+          <p className="mt-5 text-base leading-7 text-slate-600 dark:text-neutral-400 sm:text-lg">
+            The teams we partner with, and the results we create together.
+          </p>
         </motion.div>
-      </Container>
-
-      <style jsx>{`
-        @keyframes marquee {
+      </div>
+ 
+      <motion.div
+        variants={safe(trackVariants)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="space-y-5"
+      >
+        <MarqueeRow items={rowOne} duration={45} />
+        {/* <MarqueeRow items={rowTwo} reverse duration={55} /> */}
+      </motion.div>
+ 
+      <style jsx global>{`
+        @keyframes marquee-left {
           from {
             transform: translateX(0);
           }
@@ -221,14 +196,24 @@ export function BrandCarousel() {
             transform: translateX(-50%);
           }
         }
-        :global(.animate-marquee) {
-          animation: marquee 40s linear infinite;
+        .marquee-track {
+          animation: marquee-left var(--marquee-duration, 45s) linear infinite;
           will-change: transform;
+        }
+        .marquee-reverse {
+          animation-direction: reverse;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track {
+            animation: none;
+          }
         }
       `}</style>
     </section>
   );
 }
+ 
+
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 

@@ -1,187 +1,162 @@
 "use client";
 
-import { Globe2, Settings, BarChart3, Code2 } from "lucide-react";
-
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import {
-  useInView,
   animate,
   motion,
-  useScroll,
-  useTransform,
-  useSpring,
+  useInView,
+  useReducedMotion,
+  type Variants,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { Container } from "../layout/layoutsection";
+import { ArrowUpRight, BarChart3, Code2, Globe2, Settings } from "lucide-react";
 
-// Custom Counter Component — purely a number counter now.
-function Counter({
-  from = 0,
-  to,
-  duration = 2,
-}: {
-  from?: number;
-  to: number;
-  duration?: number;
-}) {
-  const nodeRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(nodeRef, { once: true, margin: "-50px" });
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const stats = [
+  { value: 35, suffix: "+", label: "Countries represented", icon: Globe2 },
+  { value: 853, suffix: "+", label: "Projects completed", icon: Settings },
+  { value: 55, suffix: "+", label: "Revenue per year", icon: BarChart3 },
+  { value: 35, suffix: "+", label: "Experienced team members", icon: Code2 },
+];
+
+/* Number counter: counts up once when scrolled into view */
+function Counter({ to, duration = 2.2 }: { to: number; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (!inView) return;
-    const node = nodeRef.current;
+    const node = ref.current;
     if (!node) return;
+    if (reduce) {
+      node.textContent = String(to);
+      return;
+    }
+    if (!inView) return;
 
-    const controls = animate(from, to, {
+    const controls = animate(0, to, {
       duration,
       ease: "easeOut",
-      onUpdate(value) {
-        node.textContent = Math.round(value).toString();
+      onUpdate(v) {
+        node.textContent = String(Math.round(v));
       },
     });
-
     return () => controls.stop();
-  }, [from, to, duration, inView]);
+  }, [to, duration, inView, reduce]);
 
-  return <span ref={nodeRef}>{from}</span>;
+  return <span ref={ref}>0</span>;
 }
 
+const parent: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+const child: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+};
+const still: Variants = { hidden: { opacity: 1 }, show: { opacity: 1 } };
+
 export default function StatsSection() {
-  const stats = [
-    { value: 35, suffix: "+", label: "Countries\nRepresented", icon: Globe2 },
-    { value: 853, suffix: "+", label: "Completed\nProject", icon: Settings },
-    { value: 55, suffix: "+", label: "Revenue\nIn per year", icon: BarChart3 },
-    { value: 35, suffix: "+", label: "Experience\nTeam Member", icon: Code2 },
-  ];
-
-  // ---- Scroll-driven scale animation (desktop only) ----
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  // null = not measured yet (SSR / first paint) → render without animation
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.4,
-  });
-
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
-  );
-
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
-  );
-
-  const borderRadius = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
-  );
-
-  const shouldAnimate = isMobile === false;
+  const reduce = useReducedMotion();
+  const p = reduce ? still : parent;
+  const c = reduce ? still : child;
 
   return (
-    <div ref={sectionRef} className="relative">
-      <motion.section
-        style={
-          shouldAnimate
-            ? { scale, opacity, borderRadius }
-            : { borderRadius: "2.5rem" }
-        }
-        className="relative isolate mx-auto my-8 w-[calc(100%-2rem)] max-w-560 overflow-hidden bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24 will-change-transform"
+    <section
+      aria-labelledby="stats-heading"
+      className="relative isolate mx-auto my-8 w-[calc(100%-2rem)] max-w-560 overflow-hidden rounded-[2.5rem] bg-[#0b1220] py-16 text-white sm:py-20 lg:py-24"
+    >
+      {/* Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#3F56F1]/30 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 right-0 -z-10 h-[24rem] w-[24rem] rounded-full bg-[#a3ff12]/10 blur-[120px]"
+      />
+
+      <motion.div
+        variants={p}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.25 }}
+        className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24 lg:px-14"
       >
-        {/* Background Flowing Lines (SVG) */}
-        <div className="pointer-events-none absolute inset-0 z-0 opacity-40 mix-blend-multiply dark:opacity-10 dark:mix-blend-screen">
-          <svg
-            className="h-full w-full"
-            viewBox="0 0 1440 600"
-            fill="none"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
+        {/* LEFT: text */}
+        <div>
+          <motion.p variants={c} className="text-sm font-semibold text-[#a3ff12]">
+            Our impact
+          </motion.p>
+          <motion.h2
+            id="stats-heading"
+            variants={c}
+            className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl"
           >
-            <path
-              d="M-100 400 C 200 100, 400 600, 800 300 C 1100 100, 1300 400, 1600 200"
-              stroke="#cbd5e1"
-              strokeWidth="1"
-            />
-            <path
-              d="M-100 420 C 200 120, 400 620, 800 320 C 1100 120, 1300 420, 1600 220"
-              stroke="#cbd5e1"
-              strokeWidth="1"
-            />
-            <path
-              d="M-100 440 C 200 140, 400 640, 800 340 C 1100 140, 1300 440, 1600 240"
-              stroke="#cbd5e1"
-              strokeWidth="1"
-            />
-            <path
-              d="M-100 460 C 200 160, 400 660, 800 360 C 1100 160, 1300 460, 1600 260"
-              stroke="#cbd5e1"
-              strokeWidth="1"
-            />
-            <path
-              d="M-100 480 C 200 180, 400 680, 800 380 C 1100 180, 1300 480, 1600 280"
-              stroke="#cbd5e1"
-              strokeWidth="1"
-            />
-          </svg>
+            Numbers that reflect the work we do.
+          </motion.h2>
+          <motion.p
+            variants={c}
+            className="mt-6 max-w-md text-base leading-7 text-slate-300 sm:text-lg"
+          >
+            From first strategy call to long-term support, we measure ourselves
+            by the results our clients see.
+          </motion.p>
+          <motion.div variants={c} className="mt-9">
+            <Link
+              href="/about"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-white py-1 pl-7 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]"
+            >
+              More about us
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight size={18} />
+              </span>
+            </Link>
+          </motion.div>
         </div>
 
-        <Container className="relative z-10">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="group relative flex flex-col items-center pt-12 transition-transform duration-300 hover:-translate-y-2"
+        {/* RIGHT: stat grid */}
+        <dl className="grid gap-4 sm:grid-cols-2">
+          {stats.map((s, i) => {
+            const featured = i === 0;
+            return (
+              <motion.div
+                key={s.label}
+                variants={c}
+                className={`group relative overflow-hidden rounded-3xl p-7 transition-colors duration-300 sm:p-8 ${
+                  featured
+                    ? "bg-[#3F56F1] text-white"
+                    : "border border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"
+                }`}
               >
-                {/* Overlapping Circular Icon */}
-                <div className="absolute top-0 z-20 flex h-[84px] w-[84px] items-center justify-center rounded-full border-[6px] border-[#f1ede6] bg-white text-blue-700 transition-all duration-500 group-hover:border-blue-700 group-hover:bg-blue-700 group-hover:text-white group-hover:shadow-lg group-hover:shadow-blue-700/20 dark:border-slate-950">
-                  <stat.icon
-                    size={32}
-                    strokeWidth={1.5}
-                    className="transition-colors duration-500"
-                  />
-                </div>
+                <span
+                  className={`grid size-12 place-items-center rounded-2xl ${
+                    featured ? "bg-white/20" : "bg-white/10 text-[#a3ff12]"
+                  }`}
+                >
+                  <s.icon size={22} strokeWidth={1.75} />
+                </span>
 
-                {/* Main Card Body */}
-                <div className="relative flex h-full w-full flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pb-10 pt-16 text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-500 group-hover:shadow-xl dark:bg-slate-900">
-                  {/* Slide-up Blue Background Overlay */}
-                  <div className="absolute inset-0 z-0 translate-y-full bg-blue-700 transition-transform duration-500 ease-in-out group-hover:translate-y-0" />
-
-                  {/* Content Wrapper */}
-                  <div className="relative z-10 flex flex-col items-center">
-                    <strong className="mb-3 flex items-center font-display text-5xl font-black text-slate-900 transition-colors duration-300 group-hover:text-white dark:text-white sm:text-6xl">
-                      <Counter to={stat.value} duration={2.5} />
-                      {stat.suffix}
-                    </strong>
-                    <span className="whitespace-pre-line text-[15px] font-semibold leading-relaxed text-slate-700 transition-colors duration-300 group-hover:text-blue-100 dark:text-slate-300">
-                      {stat.label}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </motion.section>
-    </div>
+                <dd className="mt-8 flex items-baseline text-5xl font-bold tracking-tight sm:text-6xl">
+                  <Counter to={s.value} />
+                  <span className={featured ? "text-white" : "text-[#a3ff12]"}>
+                    {s.suffix}
+                  </span>
+                </dd>
+                <dt
+                  className={`mt-2 text-sm font-medium ${
+                    featured ? "text-blue-100" : "text-slate-300"
+                  }`}
+                >
+                  {s.label}
+                </dt>
+              </motion.div>
+            );
+          })}
+        </dl>
+      </motion.div>
+    </section>
   );
 }

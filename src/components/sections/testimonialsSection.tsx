@@ -42,12 +42,16 @@ const testimonials = [
 ];
 
 // Split into two rows for the marquee effect
-const row1 = [...testimonials.slice(0, 3), ...testimonials.slice(0, 3)];
-const row2 = [
+const row1 = [
   ...testimonials.slice(3),
   ...testimonials.slice(3),
   ...testimonials.slice(3),
 ];
+// const row2 = [
+//   ...testimonials.slice(3),
+//   ...testimonials.slice(3),
+//   ...testimonials.slice(3),
+// ];
 
 export default function TestimonialsMarquee() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -149,7 +153,7 @@ export default function TestimonialsMarquee() {
           </div>
 
           {/* Bottom Row - Scrolls Right */}
-          <div className="group flex overflow-hidden">
+          {/* <div className="group flex overflow-hidden">
             <div className="flex w-max animate-marquee-right gap-6 pr-6 group-hover:[animation-play-state:paused]">
               {row2.map((testimonial, i) => (
                 <TestimonialCard
@@ -158,7 +162,7 @@ export default function TestimonialsMarquee() {
                 />
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Tailwind CSS Keyframes for the Marquee */}
