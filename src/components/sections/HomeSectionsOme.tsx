@@ -79,7 +79,7 @@ export function BrandCarousel() {
   return (
     <section className="relative w-full overflow-hidden bg-white py-14 dark:bg-[#070a14] sm:py-16 mt-8">
       {/* Animated soft edge fades (scale in horizontally on enter) */}
-      <motion.div
+      {/* <motion.div
         initial={reduce ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
         whileInView={{ opacity: 1, scaleX: 1 }}
         viewport={{ once: true, amount: 0.3 }}
@@ -94,7 +94,7 @@ export function BrandCarousel() {
         transition={{ duration: 1, ease: EASE }}
         style={{ transformOrigin: "right" }}
         className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent dark:from-[#070a14]"
-      />
+      /> */}
 
       <Container>
         <div className="mx-auto max-w-7xl px-6">

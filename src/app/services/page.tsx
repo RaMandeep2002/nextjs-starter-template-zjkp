@@ -142,7 +142,8 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="relative px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 mt-8 rounded-3xl bg-[#f7f6f2] text-[#0a1020] dark:bg-[#090d18] dark:text-white">
+     <section className="relative mx-4 mt-8 overflow-hidden rounded-3xl bg-[#f7f6f2] px-5 pb-24 pt-36 text-[#0a1020] sm:mx-6 sm:px-8 sm:pb-32 sm:pt-44 lg:mx-8 dark:bg-[#090d18] dark:text-white">
+
         <div className="mx-auto w-full max-w-360 ">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>

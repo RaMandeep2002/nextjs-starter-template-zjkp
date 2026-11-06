@@ -35,7 +35,7 @@ export default function TextMarquee() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden border-y border-black/5 bg-white py-10 dark:border-white/5 dark:bg-[#070a14]">
+    <div className="relative w-full overflow-hidden border-y border-black/5 p-2 bg-white py-10 dark:border-white/5 dark:bg-[#070a14]">
       {/* Edge fades */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent dark:from-[#070a14]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent dark:from-[#070a14]" />

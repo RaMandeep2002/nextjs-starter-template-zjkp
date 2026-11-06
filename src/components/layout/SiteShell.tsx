@@ -13,9 +13,18 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-slate-900 antialiased dark:bg-[#080b16] dark:text-white">
-      {/* Full width on mobile, capped + centered from sm up */}
-      <div className="mx-auto flex w-full grow flex-col border border-black">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf9f6] text-slate-900 antialiased dark:bg-[#080b16] dark:text-white">
+      {/* Ambient background glows — very subtle, behind everything */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute -top-40 left-1/2 h-[480px] w-[800px] -translate-x-1/2 rounded-full bg-sky-100/50 blur-3xl dark:bg-sky-500/[0.06]" />
+        <div className="absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-violet-100/40 blur-3xl dark:bg-violet-500/[0.05]" />
+      </div>
+
+      {/* Main shell — full width on mobile, capped + centered on desktop */}
+      <div className="mx-auto flex w-full max-w-560 grow flex-col">
         <Navbar />
 
         <motion.main
@@ -25,6 +34,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           }
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.55, ease: EASE }}
+          className="relative flex-1"
         >
           {children}
         </motion.main>
