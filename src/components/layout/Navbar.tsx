@@ -166,7 +166,7 @@ export function Navbar() {
               ? undefined
               : { y: navY, scale: navScale, boxShadow: navShadow }
           }
-          className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 rounded-2xl border border-slate-200/70 bg-white/90 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-2xl transition-colors duration-300 sm:px-6 lg:px-8 dark:border-white/10 dark:bg-[#0c1022]/90"
+       className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 rounded-2xl border border-slate-200/70 bg-white/70 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-3xl backdrop-saturate-150 transition-colors duration-300 sm:px-6 lg:px-8 dark:border-white/10 dark:bg-[#0c1022]/60"
         >
           {/* Logo — subtle spring scale on hover */}
           <motion.div
