@@ -139,9 +139,10 @@ export default function Hero() {
               custom={0}
               className="mt-7 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg md:text-xl"
             >
-              We don&apos;t just build software. We engineer the Zoho, Salesforce, and modern
-              web architectures that eliminate bottlenecks, scale with your growth, and turn
-              complex data into decisive business momentum.
+                        SRG Digi World sets up and customises Zoho and Salesforce, then builds the
+            websites and integrations around them, so your sales, support and finance
+            data live in one place.
+
             </motion.p>
 
             {/* ---------- CTA Buttons ---------- */}
