@@ -62,10 +62,26 @@ const skills = [
 ];
 
 const pillars = [
-  { icon: Lightbulb, title: "Inventive", text: "We stay curious and look for the smarter route." },
-  { icon: Target, title: "Purposeful", text: "We keep the work anchored to outcomes that matter." },
-  { icon: Users, title: "Human", text: "We build with your people, not around them." },
-  { icon: Check, title: "Committed", text: "We stay close enough to make progress stick." },
+  {
+    icon: Lightbulb,
+    title: "Inventive",
+    text: "We stay curious and look for the smarter route.",
+  },
+  {
+    icon: Target,
+    title: "Purposeful",
+    text: "We keep the work anchored to outcomes that matter.",
+  },
+  {
+    icon: Users,
+    title: "Human",
+    text: "We build with your people, not around them.",
+  },
+  {
+    icon: Check,
+    title: "Committed",
+    text: "We stay close enough to make progress stick.",
+  },
 ];
 
 const team = [
@@ -106,7 +122,14 @@ const testimonials = [
   },
 ];
 
-const clients = ["Northwind", "Brightpath", "Lumina", "Orbitly", "Cedar & Co", "Vertex"];
+const clients = [
+  "Northwind",
+  "Brightpath",
+  "Lumina",
+  "Orbitly",
+  "Cedar & Co",
+  "Vertex",
+];
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
@@ -132,8 +155,14 @@ export default function AboutPage() {
             <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
               <div>
                 <Reveal>
-                  <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-slate-300">
-                    <Link href="/" className={`rounded-full hover:text-white ${focusRing}`}>
+                  <nav
+                    aria-label="Breadcrumb"
+                    className="flex items-center gap-2 text-sm text-slate-300"
+                  >
+                    <Link
+                      href="/"
+                      className={`rounded-full hover:text-white ${focusRing}`}
+                    >
                       Home
                     </Link>
                     <span className="opacity-40">/</span>
@@ -168,7 +197,7 @@ export default function AboutPage() {
 
                     {/* Video-style play button, a common WordPress banner element.
                         Point href at your video or a "Our story" section. */}
-                    <Link
+                    {/* <Link
                       href="#story"
                       className={`group inline-flex items-center gap-3 rounded-full text-sm font-semibold ${focusRing}`}
                     >
@@ -177,7 +206,7 @@ export default function AboutPage() {
                         <Play size={18} fill="currentColor" />
                       </span>
                       Our story
-                    </Link>
+                    </Link> */}
                   </div>
                 </Reveal>
               </div>
@@ -207,11 +236,18 @@ export default function AboutPage() {
                   <div className="absolute right-[-0.5rem] top-8 hidden rounded-2xl bg-white p-4 text-slate-950 shadow-xl sm:block">
                     <div className="flex gap-0.5 text-[#d4af37]">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
+                        <Star
+                          key={i}
+                          size={14}
+                          fill="currentColor"
+                          strokeWidth={0}
+                        />
                       ))}
                     </div>
                     <p className="mt-1 text-2xl font-black">4.9/5</p>
-                    <p className="text-xs text-slate-500">Client satisfaction</p>
+                    <p className="text-xs text-slate-500">
+                      Client satisfaction
+                    </p>
                   </div>
                 </div>
               </Reveal>
@@ -228,9 +264,13 @@ export default function AboutPage() {
               <div
                 key={s.label}
                 className={`px-6 py-8 text-center sm:py-10 ${
-                  i > 0 ? "lg:border-l lg:border-black/5 dark:lg:border-white/10" : ""
+                  i > 0
+                    ? "lg:border-l lg:border-black/5 dark:lg:border-white/10"
+                    : ""
                 } ${i % 2 === 1 ? "border-l border-black/5 dark:border-white/10 lg:border-l" : ""} ${
-                  i > 1 ? "border-t border-black/5 dark:border-white/10 lg:border-t-0" : ""
+                  i > 1
+                    ? "border-t border-black/5 dark:border-white/10 lg:border-t-0"
+                    : ""
                 }`}
               >
                 <dd className="text-4xl font-bold tracking-tight text-[#3F56F1] dark:text-[#a3ff12] sm:text-5xl">
@@ -252,7 +292,10 @@ export default function AboutPage() {
             <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-28">
               <Reveal>
                 <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-                  <div className="absolute -left-4 -top-4 h-3/4 w-3/4 rounded-[2rem] bg-[#3F56F1]/10 dark:bg-[#a3ff12]/10" aria-hidden="true" />
+                  <div
+                    className="absolute -left-4 -top-4 h-3/4 w-3/4 rounded-[2rem] bg-[#3F56F1]/10 dark:bg-[#a3ff12]/10"
+                    aria-hidden="true"
+                  />
                   <div className="relative aspect-[4/4.6] w-[85%] overflow-hidden rounded-[2rem] bg-slate-200 dark:bg-slate-800">
                     <Image
                       src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=900"
@@ -264,14 +307,18 @@ export default function AboutPage() {
                   </div>
                   <div className="absolute -bottom-6 right-0 rounded-3xl bg-[#3F56F1] px-7 py-6 text-white shadow-xl dark:bg-[#a3ff12] dark:text-slate-950">
                     <p className="text-5xl font-black leading-none">10+</p>
-                    <p className="mt-2 text-sm font-semibold">Years of digital excellence</p>
+                    <p className="mt-2 text-sm font-semibold">
+                      Years of digital excellence
+                    </p>
                   </div>
                 </div>
               </Reveal>
 
               <Reveal delay={0.1}>
                 <div>
-                  <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">Who we are</p>
+                  <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                    Who we are
+                  </p>
                   <h2 className="mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
                     Your one-stop destination for digital excellence.
                   </h2>
@@ -331,11 +378,18 @@ export default function AboutPage() {
                       <span className="grid size-14 place-items-center rounded-2xl bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
                         <s.icon size={26} />
                       </span>
-                      <h3 className="mt-7 text-xl font-bold text-slate-950 dark:text-white">{s.title}</h3>
-                      <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-neutral-400">{s.text}</p>
+                      <h3 className="mt-7 text-xl font-bold text-slate-950 dark:text-white">
+                        {s.title}
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-neutral-400">
+                        {s.text}
+                      </p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12]">
                         Learn more
-                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        />
                       </span>
                     </Link>
                   </Reveal>
@@ -358,9 +412,16 @@ export default function AboutPage() {
             <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
               {pillars.map((p) => (
                 <div key={p.title} className="bg-white p-8 dark:bg-[#0a0a0f]">
-                  <p.icon size={28} className="text-[#3F56F1] dark:text-[#a3ff12]" />
-                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-neutral-400">{p.text}</p>
+                  <p.icon
+                    size={28}
+                    className="text-[#3F56F1] dark:text-[#a3ff12]"
+                  />
+                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-neutral-400">
+                    {p.text}
+                  </p>
                 </div>
               ))}
             </div>
@@ -371,24 +432,35 @@ export default function AboutPage() {
             6. VISION — dark block with quote
         ===================================================== */}
         <Section className="relative isolate mx-3 overflow-hidden rounded-[2rem] bg-[#0b1220] py-24 text-white sm:mx-5">
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/20 blur-[120px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/20 blur-[120px]"
+          />
           <Container>
             <div className="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
               <div>
-                <p className="text-sm font-semibold text-[#a3ff12]">Our vision</p>
+                <p className="text-sm font-semibold text-[#a3ff12]">
+                  Our vision
+                </p>
                 <h2 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                   Make meaningful progress feel possible.
                 </h2>
                 <ul className="mt-8 flex flex-wrap gap-3">
                   {["Simpler", "Relevant", "Transformative"].map((tag) => (
-                    <li key={tag} className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-slate-200">
+                    <li
+                      key={tag}
+                      className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-slate-200"
+                    >
                       {tag}
                     </li>
                   ))}
                 </ul>
               </div>
               <figure className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-12">
-                <Quote className="h-10 w-10 text-[#a3ff12]" aria-hidden="true" />
+                <Quote
+                  className="h-10 w-10 text-[#a3ff12]"
+                  aria-hidden="true"
+                />
                 <blockquote className="mt-5 text-lg leading-relaxed text-slate-200 sm:text-xl">
                   In the ever-changing digital landscape, we envision and
                   deliver solutions that simplify challenges for the user and
@@ -403,7 +475,7 @@ export default function AboutPage() {
         {/* =====================================================
             7. TEAM — photo cards with hover contact bar
         ===================================================== */}
-        <Section className="py-24 sm:py-32">
+        {/* <Section className="py-24 sm:py-32">
           <Container>
             <SectionHeading
               eyebrow="The people behind the progress"
@@ -440,7 +512,7 @@ export default function AboutPage() {
               ))}
             </div>
           </Container>
-        </Section>
+        </Section> */}
 
         {/* =====================================================
             8. TESTIMONIALS + CLIENT STRIP
@@ -457,9 +529,17 @@ export default function AboutPage() {
                 {testimonials.map((t, i) => (
                   <Reveal key={t.name} delay={i * 0.08}>
                     <figure className="h-full rounded-3xl border border-black/5 bg-white p-8 dark:border-white/10 dark:bg-[#11111a] sm:p-10">
-                      <div className="flex gap-0.5 text-[#d4af37]" aria-label="5 out of 5 stars">
+                      <div
+                        className="flex gap-0.5 text-[#d4af37]"
+                        aria-label="5 out of 5 stars"
+                      >
                         {[...Array(5)].map((_, k) => (
-                          <Star key={k} size={16} fill="currentColor" strokeWidth={0} />
+                          <Star
+                            key={k}
+                            size={16}
+                            fill="currentColor"
+                            strokeWidth={0}
+                          />
                         ))}
                       </div>
                       <blockquote className="mt-5 text-lg leading-relaxed text-slate-800 dark:text-slate-200">
@@ -470,8 +550,12 @@ export default function AboutPage() {
                           {t.name[0]}
                         </span>
                         <span>
-                          <span className="block text-sm font-bold text-slate-950 dark:text-white">{t.name}</span>
-                          <span className="block text-xs text-slate-500 dark:text-neutral-400">{t.role}</span>
+                          <span className="block text-sm font-bold text-slate-950 dark:text-white">
+                            {t.name}
+                          </span>
+                          <span className="block text-xs text-slate-500 dark:text-neutral-400">
+                            {t.role}
+                          </span>
                         </span>
                       </figcaption>
                     </figure>
@@ -479,13 +563,13 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <ul className="mt-14 grid grid-cols-2 items-center gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
+              {/* <ul className="mt-14 grid grid-cols-2 items-center gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
                 {clients.map((c) => (
                   <li key={c} className="text-lg font-bold tracking-tight text-slate-400 dark:text-neutral-600">
                     {c}
                   </li>
                 ))}
-              </ul>
+              </ul> */}
             </Container>
           </div>
         </Section>
@@ -496,7 +580,10 @@ export default function AboutPage() {
         <Section className="px-3 pb-8 pt-6 sm:px-5">
           <Container>
             <div className="relative overflow-hidden rounded-[2rem] bg-[#3F56F1] px-6 py-16 text-white sm:px-12 sm:py-20 lg:px-20 dark:bg-[#0b1220]">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/10" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/10"
+              />
               <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
                 <div>
                   <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">

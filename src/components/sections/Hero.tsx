@@ -150,7 +150,7 @@ export default function Hero() {
           >
             <Link
               href="#services"
-              className={`group inline-flex h-14 items-center gap-3 rounded-full bg-[#a3ff12] py-1 pl-8 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] ${focusRing}`}
+              className={`group inline-flex h-14 items-center gap-3 rounded-full bg-[#a3ff12] py-1 pl-8 pr-1 text-sm font-bold dark:text-slate-950 transition-colors hover:bg-[#b7ff45] ${focusRing}`}
             >
               Explore our services
               <span className="flex size-12 items-center justify-center rounded-full bg-slate-950 text-white transition-transform duration-300 group-hover:rotate-45">

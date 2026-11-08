@@ -39,36 +39,6 @@ import { useReducedMotion, type Variants } from "framer-motion";
 const brands = [
   { name: "Zoho", src: "/assets/img/zoho.svg" },
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
-  { name: "Zoho", src: "/assets/img/zoho.svg" },
-  { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
 ];
 const EASE = [0.22, 1, 0.36, 1] as const;
  
@@ -100,8 +70,7 @@ function LogoCard({ brand }: { brand: { name: string; src: string } }) {
     </li>
   );
 }
- 
-function MarqueeRow({
+ function MarqueeRow({
   items,
   reverse = false,
   duration = 45,
@@ -110,6 +79,9 @@ function MarqueeRow({
   reverse?: boolean;
   duration?: number;
 }) {
+  // Duplicate the list so -50% translate loops seamlessly
+  const loopItems = [...items, ...items,...items,...items,...items,...items,...items];
+
   return (
     <div
       className="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
@@ -121,15 +93,14 @@ function MarqueeRow({
         }`}
       >
         <ul className="flex items-center gap-5">
-          {items.map((b) => (
-            <LogoCard key={b.name} brand={b} />
+          {loopItems.map((b, i) => (
+            <LogoCard key={`${b.name}-${i}`} brand={b} />
           ))}
         </ul>
       </div>
     </div>
   );
 }
- 
 export function BrandCarousel() {
   const reduce = useReducedMotion();
   const safe = (v: Variants): Variants =>
@@ -159,8 +130,8 @@ export function BrandCarousel() {
           className="mx-auto mb-14 flex max-w-2xl flex-col items-center text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-sm font-semibold text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12]">
-            <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
-            {brands.length > 0 ? `${brands.length}+ partners` : "Our partners"}
+            <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12] font-uppercase" />
+         Our partners
           </span>
  
           <h2

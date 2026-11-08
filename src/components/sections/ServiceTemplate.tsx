@@ -26,6 +26,8 @@ export function ServiceTemplate({
 }) {
   const { stats, tools, faqs, related } = service;
 
+  const n = service.process.length;
+
   return (
     <div className="relative isolate mx-auto w-full max-w-560 overflow-hidden">
       {/* =========================================================
@@ -48,12 +50,20 @@ export function ServiceTemplate({
 
         <div className="relative z-10 mx-auto grid max-w-[1600px] items-end gap-12 px-4 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-24 lg:px-12">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-slate-300">
-              <Link href="/" className={`rounded-full transition-colors hover:text-white ${focusRing}`}>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-8 flex items-center gap-2 text-sm text-slate-300"
+            >
+              <Link
+                href="/"
+                className={`rounded-full transition-colors hover:text-white ${focusRing}`}
+              >
                 SRG Digi World
               </Link>
               <span className="opacity-40">/</span>
-              <span className="font-semibold text-white">{service.category}</span>
+              <span className="font-semibold text-white">
+                {service.category}
+              </span>
             </nav>
 
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-[72px]">
@@ -92,7 +102,10 @@ export function ServiceTemplate({
               <h2 className="text-lg font-bold">What you get</h2>
               <ul className="mt-5 space-y-3">
                 {service.benefits.slice(0, 4).map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-sm leading-6 text-slate-100">
+                  <li
+                    key={b}
+                    className="flex items-start gap-3 text-sm leading-6 text-slate-100"
+                  >
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#a3ff12] text-slate-950">
                       <Check size={12} strokeWidth={3} />
                     </span>
@@ -101,8 +114,12 @@ export function ServiceTemplate({
                 ))}
               </ul>
               <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-5 text-sm">
-                <span className="text-slate-300">{service.features.length} core capabilities</span>
-                <span className="text-slate-300">{service.process.length}-step process</span>
+                <span className="text-slate-300">
+                  {service.features.length} core capabilities
+                </span>
+                <span className="text-slate-300">
+                  {service.process.length}-step process
+                </span>
               </div>
             </aside>
           </Reveal>
@@ -116,11 +133,16 @@ export function ServiceTemplate({
         <div className="px-2 pt-6 sm:px-8">
           <dl className="mx-auto grid max-w-[1600px] grid-cols-2 gap-px overflow-hidden rounded-3xl border border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/10 lg:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="bg-white px-6 py-8 text-center dark:bg-[#0a0a0f] sm:py-10">
+              <div
+                key={s.label}
+                className="bg-white px-6 py-8 text-center dark:bg-[#0a0a0f] sm:py-10"
+              >
                 <dd className="text-4xl font-bold tracking-tight text-[#1a1a1a] dark:text-white sm:text-5xl">
                   {s.value}
                 </dd>
-                <dt className="mt-2 text-sm text-slate-500 dark:text-neutral-400">{s.label}</dt>
+                <dt className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
+                  {s.label}
+                </dt>
               </div>
             ))}
           </dl>
@@ -159,45 +181,49 @@ export function ServiceTemplate({
                 const FeatureIcon = feature.icon;
                 // First card spans wider to create a bento rhythm
                 const span =
-                  i === 0 ? "lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-2";
+                  i === 0
+                    ? "lg:col-span-3"
+                    : i === 1
+                      ? "lg:col-span-3"
+                      : "lg:col-span-2";
                 const featured = i === 0;
                 return (
                   <div key={feature.title} className={span}>
-                  <Reveal delay={i * 0.06}>
-                    <div
-                      className={`group h-full rounded-3xl border p-6 transition-colors duration-300 sm:p-8 ${
-                        featured
-                          ? "border-transparent bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950"
-                          : "border-black/5 bg-[#f7f6f2] hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40"
-                      }`}
-                    >
+                    <Reveal delay={i * 0.06}>
                       <div
-                        className={`grid size-12 place-items-center rounded-2xl ${
+                        className={`group h-full rounded-3xl border p-6 transition-colors duration-300 sm:p-8 ${
                           featured
-                            ? "bg-white/20 text-white dark:bg-black/10 dark:text-slate-950"
-                            : "bg-white text-[#3F56F1] shadow-sm dark:bg-white/5 dark:text-[#a3ff12]"
+                            ? "border-transparent bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950"
+                            : "border-black/5 bg-[#f7f6f2] hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40"
                         }`}
                       >
-                        <FeatureIcon size={22} />
+                        <div
+                          className={`grid size-12 place-items-center rounded-2xl ${
+                            featured
+                              ? "bg-white/20 text-white dark:bg-black/10 dark:text-slate-950"
+                              : "bg-white text-[#3F56F1] shadow-sm dark:bg-white/5 dark:text-[#a3ff12]"
+                          }`}
+                        >
+                          <FeatureIcon size={22} />
+                        </div>
+                        <h3
+                          className={`mt-8 text-xl font-bold sm:text-2xl ${
+                            featured ? "" : "text-[#1a1a1a] dark:text-white"
+                          }`}
+                        >
+                          {feature.title}
+                        </h3>
+                        <p
+                          className={`mt-3 text-sm leading-7 sm:text-base ${
+                            featured
+                              ? "text-white/85 dark:text-slate-800"
+                              : "text-slate-600 dark:text-neutral-400"
+                          }`}
+                        >
+                          {feature.text}
+                        </p>
                       </div>
-                      <h3
-                        className={`mt-8 text-xl font-bold sm:text-2xl ${
-                          featured ? "" : "text-[#1a1a1a] dark:text-white"
-                        }`}
-                      >
-                        {feature.title}
-                      </h3>
-                      <p
-                        className={`mt-3 text-sm leading-7 sm:text-base ${
-                          featured
-                            ? "text-white/85 dark:text-slate-800"
-                            : "text-slate-600 dark:text-neutral-400"
-                        }`}
-                      >
-                        {feature.text}
-                      </p>
-                    </div>
-                  </Reveal>
+                    </Reveal>
                   </div>
                 );
               })}
@@ -222,7 +248,8 @@ export function ServiceTemplate({
                     Progress should feel tangible.
                   </h2>
                   <p className="mt-5 max-w-md text-sm leading-7 text-slate-400 sm:mt-6 sm:text-base sm:leading-8">
-                    We keep the work close to the outcomes your team and customers can actually feel.
+                    We keep the work close to the outcomes your team and
+                    customers can actually feel.
                   </p>
                   <Link
                     href="/contact"
@@ -254,39 +281,130 @@ export function ServiceTemplate({
           6. PROCESS — sticky heading + vertical stepper
       ========================================================= */}
       <div id="process" className="scroll-mt-28 px-2 py-2 sm:px-4">
-        <section className="rounded-3xl bg-white py-16 dark:bg-[#0a0a0f] sm:py-20 lg:py-24">
-          <div className="mx-auto grid max-w-[1600px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-24 lg:px-12">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionHeading
-                eyebrow="How we work together"
-                title="A process built for momentum."
-              />
+        <section
+          aria-labelledby="process-heading"
+          className="relative isolate overflow-hidden rounded-3xl bg-[#f7f6f2] py-16 text-[#0a1020] sm:py-20 lg:py-24 dark:bg-[#0b1220] dark:text-white"
+        >
+          {/* Faint circuit-board grid — light: soft ink, dark: white */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 opacity-[0.06] dark:opacity-[0.14]"
+            style={{
+              backgroundImage:
+                "linear-gradient(#0a1020 1px, transparent 1px), linear-gradient(90deg, #0a1020 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage:
+                "radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%)",
+            }}
+          />
+          {/* In dark mode the grid lines should be white — override via a second layer */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 hidden opacity-[0.14] dark:block"
+            style={{
+              backgroundImage:
+                "linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage:
+                "radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%)",
+            }}
+          />
+
+          {/* Brand glow — softer in light mode */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[24rem] w-[40rem] -translate-x-1/2 rounded-full bg-[#3F56F1]/15 blur-[120px] dark:bg-[#3F56F1]/25"
+          />
+
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                How we work together
+              </p>
+              <h2
+                id="process-heading"
+                className="mt-4 text-3xl font-bold tracking-[-0.03em] text-slate-950 sm:text-4xl lg:text-5xl dark:text-white"
+              >
+                A process built for momentum.
+              </h2>
             </div>
 
-            <ol className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute bottom-6 left-6 top-6 w-px bg-slate-200 dark:bg-white/10"
-              />
-              {service.process.map((step, i) => (
-                <Reveal key={step.title} delay={i * 0.08}>
-                  <li className="group relative flex gap-5 pb-8 last:pb-0 sm:gap-7">
-                    <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-sm font-bold text-[#3F56F1] transition-colors duration-300 group-hover:border-[#3F56F1] group-hover:bg-[#3F56F1] group-hover:text-white dark:border-white/10 dark:bg-[#0a0a0f] dark:text-[#a3ff12] dark:group-hover:border-[#a3ff12] dark:group-hover:bg-[#a3ff12] dark:group-hover:text-[#0a0a0f]">
+            <Reveal>
+              <ol
+                className="relative mt-14 flex flex-col gap-8 lg:mt-20 lg:grid lg:gap-6"
+                style={{
+                  gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
+                  ["--edge" as string]: `${50 / n}%`,
+                }}
+              >
+                {/* Main trace */}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-[#3F56F1] via-[#3F56F1]/50 to-[#3F56F1]/10 lg:bottom-auto lg:left-[var(--edge)] lg:right-[var(--edge)] lg:top-6 lg:h-px lg:w-auto lg:bg-gradient-to-r"
+                />
+
+                {/* Current pulse */}
+                <span
+                  aria-hidden="true"
+                  className="circuit-pulse absolute left-6 top-6 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3F56F1] shadow-[0_0_12px_3px_rgba(63,86,241,0.35)] dark:bg-[#a3ff12] dark:shadow-[0_0_12px_3px_rgba(163,255,18,0.6)] lg:left-[var(--edge)]"
+                />
+
+                {service.process.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="group relative flex lg:flex-col"
+                  >
+                    {/* Node */}
+                    <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-xl border border-[#3F56F1]/40 bg-white font-mono text-sm font-bold text-[#3F56F1] shadow-[0_0_0_4px_#f7f6f2] transition-all duration-300 group-hover:border-[#3F56F1] group-hover:bg-[#3F56F1] group-hover:text-white group-hover:shadow-[0_0_0_4px_#f7f6f2,0_0_24px_rgba(63,86,241,0.25)] lg:self-center dark:border-[#3F56F1]/60 dark:bg-[#0b1220] dark:text-[#a3ff12] dark:shadow-[0_0_0_4px_#0b1220] dark:group-hover:border-[#a3ff12] dark:group-hover:bg-[#a3ff12] dark:group-hover:text-[#0b1220] dark:group-hover:shadow-[0_0_0_4px_#0b1220,0_0_24px_rgba(163,255,18,0.45)]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <div className="flex-1 rounded-2xl bg-[#f7f6f2] p-5 transition-colors duration-300 dark:bg-[#11111a] sm:p-6">
-                      <h3 className="text-lg font-bold text-[#1a1a1a] dark:text-white sm:text-xl">
+
+                    {/* Stem */}
+                    <span
+                      aria-hidden="true"
+                      className="mt-[1.4rem] h-px w-5 shrink-0 bg-[#3F56F1]/40 transition-colors duration-300 group-hover:bg-[#3F56F1] lg:mt-0 lg:h-10 lg:w-px lg:self-center dark:bg-[#3F56F1]/60 dark:group-hover:bg-[#a3ff12]"
+                    />
+
+                    {/* Card */}
+                    <div className="relative flex-1 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_10px_30px_-16px_rgba(15,23,42,0.10)] transition-all duration-300 group-hover:border-[#3F56F1]/40 group-hover:shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_40px_-16px_rgba(63,86,241,0.18)] sm:p-6 dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none dark:group-hover:border-[#a3ff12]/40 dark:group-hover:bg-white/[0.07]">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-1 top-5 size-2 rounded-full bg-[#3F56F1] lg:-top-1 lg:left-1/2 lg:-translate-x-1/2 dark:bg-[#a3ff12]"
+                      />
+                      <h3 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
                         {step.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-neutral-400 md:text-base">
+                      <p className="mt-2 text-sm leading-7 text-slate-600 md:text-base dark:text-slate-300">
                         {step.text}
                       </p>
                     </div>
                   </li>
-                </Reveal>
-              ))}
-            </ol>
+                ))}
+              </ol>
+            </Reveal>
           </div>
+
+          <style>{`
+      @keyframes circuit-pulse-y {
+        from { top: 1.5rem; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        to   { top: calc(100% - 1.5rem); opacity: 0; }
+      }
+      @keyframes circuit-pulse-x {
+        from { left: var(--edge); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        to   { left: calc(100% - var(--edge)); opacity: 0; }
+      }
+      .circuit-pulse { animation: circuit-pulse-y 5s ease-in-out infinite; }
+      @media (min-width: 1024px) { .circuit-pulse { animation-name: circuit-pulse-x; } }
+      @media (prefers-reduced-motion: reduce) { .circuit-pulse { display: none; } }
+    `}</style>
         </section>
       </div>
 
