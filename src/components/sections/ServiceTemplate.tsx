@@ -12,7 +12,6 @@ import FinalCta from "./FinalCTA";
 type ServiceExtras = {
   stats?: { value: string; label: string }[];
   tools?: string[];
-  faqs?: { q: string; a: string }[];
   related?: { title: string; href: string }[];
 };
 
@@ -24,7 +23,7 @@ export function ServiceTemplate({
 }: {
   service: Service & ServiceExtras;
 }) {
-  const { stats, tools, faqs, related } = service;
+  const { stats, tools, related } = service;
 
   const n = service.process.length;
 
