@@ -4,14 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { Logo } from "./Logo";
 import {
   motion,
@@ -51,12 +44,20 @@ const NAV: NavEntry[] = [
   {
     id: "zoho",
     label: "Zoho",
-    menu: { title: "Zoho ecosystem", description: "Connected business solutions", links: zohoLinks },
+    menu: {
+      title: "Zoho ecosystem",
+      description: "Connected business solutions",
+      links: zohoLinks,
+    },
   },
   {
     id: "salesforce",
     label: "Salesforce",
-    menu: { title: "Salesforce cloud", description: "Solutions built around your business", links: salesforceLinks },
+    menu: {
+      title: "Salesforce cloud",
+      description: "Solutions built around your business",
+      links: salesforceLinks,
+    },
   },
   { id: "web", label: "Web Dev", href: "/website-development" },
   { id: "custom", label: "Custom", href: "/digital-marketing" },
@@ -77,7 +78,11 @@ const focusRing =
 /* ---------------- Hooks ---------------- */
 const emptySubscribe = () => () => {};
 function useIsClient() {
-  return useSyncExternalStore(emptySubscribe, () => true, () => false);
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 }
 
 /* ---------------- Shared variants ---------------- */
@@ -111,6 +116,15 @@ export function Navbar() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
+  /* Close menus on route change — render-time state adjustment
+     (no setState-in-effect cascade). */
+  const [stateRoute, setStateRoute] = useState(pathname);
+  if (stateRoute !== pathname) {
+    setStateRoute(pathname);
+    setOpen(false);
+    setMega(null);
+  }
+
   /* Outside click + Escape */
   useEffect(() => {
     const onPointerDown = (e: PointerEvent) => {
@@ -138,12 +152,6 @@ export function Navbar() {
     };
   }, [open]);
 
-  /* Close menus on route change */
-  useEffect(() => {
-    setMega(null);
-    setOpen(false);
-  }, [pathname]);
-
   const isActive = (entry: NavEntry) =>
     "href" in entry
       ? pathname === entry.href || pathname.startsWith(entry.href + "/")
@@ -160,12 +168,23 @@ export function Navbar() {
         className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
       >
         <div
-          className={`mx-auto flex max-w-[1400px] items-center justify-between gap-4 rounded-full border px-3 backdrop-blur-xl transition-all duration-300 sm:px-4 ${
+          className={`relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 overflow-hidden rounded-full border px-3 backdrop-blur-2xl transition-all duration-500 ease-out sm:px-4 ${
             scrolled
-              ? "h-16 border-slate-200 bg-white/85 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-[#0c1022]/85"
-              : "h-[72px] border-slate-200/60 bg-white/60 dark:border-white/10 dark:bg-[#0c1022]/50"
+              ? "h-16 border-slate-200/80 bg-white/90 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.18)] dark:border-white/[0.08] dark:bg-[#0c1022]/90 dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.7)]"
+              : "h-[72px] border-slate-200/60 bg-white shadow-[0_4px_24px_-16px_rgba(15,23,42,0.12)] dark:border-white/[0.06] dark:bg-[#0c1022]/40 dark:shadow-[0_4px_24px_-16px_rgba(0,0,0,0.5)]"
           }`}
         >
+
+          <span
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/20"
+  />
+
+  {/* Subtle brand glow behind the pill */}
+  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute -left-16 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl dark:bg-[#a3ff12]/[0.08]"
+  />
           {/* Logo */}
           <div className="shrink-0 pl-2 sm:pl-3">
             <Logo />
@@ -209,7 +228,9 @@ export function Navbar() {
                       aria-hidden="true"
                       className="absolute inset-0 rounded-full bg-slate-100 dark:bg-white/[0.07]"
                       transition={
-                        reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }
+                        reduce
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 34 }
                       }
                     />
                   )}
@@ -233,6 +254,10 @@ export function Navbar() {
                       href={entry.href}
                       className={itemClasses}
                       aria-current={active ? "page" : undefined}
+                      onClick={() => {
+                        setMega(null);
+                        setHovered(null);
+                      }}
                     >
                       {entry.label}
                     </Link>
@@ -430,7 +455,9 @@ function MegaMenu({
     >
       <div className="w-[320px] rounded-3xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#141827] dark:shadow-black/40">
         <div className="rounded-2xl bg-blue-50 px-4 py-4 dark:bg-white/[0.05]">
-          <p className="text-sm font-bold text-slate-900 dark:text-white">{title}</p>
+          <p className="text-sm font-bold text-slate-900 dark:text-white">
+            {title}
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             {description}
           </p>
