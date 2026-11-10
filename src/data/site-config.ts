@@ -27,7 +27,7 @@ export const siteConfig = {
   },
   navigation: [
     { label: "About", href: "/about" },
-    { label: "Services", href: "/website-development" },
+    { label: "Services", href: "/services" },
     { label: "Careers", href: "/careers" },
   ],
   stats: [

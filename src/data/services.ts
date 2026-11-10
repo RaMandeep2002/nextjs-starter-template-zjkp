@@ -7,7 +7,6 @@ import {
   Layers3,
   Megaphone,
   Palette,
-  Search,
   ShieldCheck,
   ShoppingCart,
   Sparkles,

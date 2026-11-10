@@ -10,6 +10,8 @@ export function SplashScreen() {
     // Start fading out after 1.8 seconds
     const fadeTimer = setTimeout(() => {
       setIsFading(true);
+      (window as Window & { __splashDone?: boolean }).__splashDone = true;
+      window.dispatchEvent(new Event("splash:done"));
     }, 1800);
 
     // Completely remove from DOM after fade completes (0.8s duration)

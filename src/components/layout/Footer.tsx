@@ -1,344 +1,284 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { siteConfig } from "@/data/site-config";
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+import type { ReactNode } from "react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { siteConfig } from "@/data/site-config";
+import { openCookieSettings } from "@/components/ui/CookieConsent";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* ---- Reusable variants ---- */
-const headingVariant: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease: EASE },
-  },
-};
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]";
 
-const linkListVariant: Variants = {
+/* ---------------- Data ---------------- */
+const exploreLinks = [
+  { label: "About us", href: "/about" },
+  // { label: "Our work", href: "/website-development" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy policy", href: "/privacy-policy" },
+];
+
+const capabilityLinks = [
+  { label: "Zoho ecosystem", href: "/zoho/zoho-one" },
+  { label: "Salesforce", href: "/salesforce/sales-cloud" },
+  { label: "Web development", href: "/website-development" },
+  { label: "Custom development", href: "/custom-development" },
+];
+
+const locations = ["Chandigarh, India", "Los Angeles, USA"];
+
+/* ---------------- Variants ---------------- */
+const groupVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 };
 
-const linkItemVariant: Variants = {
-  hidden: { opacity: 0, x: -14 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE } },
-};
-
-const contactItemVariant: Variants = {
-  hidden: { opacity: 0, x: 20 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } },
+const columnVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
 export function Footer() {
   const reduce = useReducedMotion();
-  const safe = (v: Variants): Variants =>
-    reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : v;
+
+  const scrollToTop = () =>
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 
   return (
-    <motion.footer
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.9, ease: EASE }}
-      className="relative overflow-hidden rounded-3xl bg-[#020001] m-4 pt-24 text-white dark:from-[#060914] dark:via-[#0b1024] dark:to-[#15102e]"
-    >
-      {/* subtle overlay */}
-      <div
-        className="absolute inset-0 -z-10 bg-white/50 dark:bg-[#08101d]/50"
-        aria-hidden="true"
-      />
+    <footer className="p-3 sm:p-5 bg-transparent">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b1220] pt-20 text-white sm:pt-24">
+        {/* Ambient glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/25 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#a3ff12]/10 blur-[120px]"
+        />
 
-      {/* -------- Top-left grid cluster (drifts on entry) -------- */}
-      <motion.div
-        aria-hidden="true"
-        initial={
-          reduce ? { opacity: 0.2 } : { opacity: 0, x: -80, y: -80, rotate: 20 }
-        }
-        whileInView={{ opacity: 0.2, x: 0, y: 0, rotate: 45 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 1.4, ease: EASE }}
-        className="pointer-events-none absolute -left-20 -top-20 h-96 w-96"
-      >
-        <div className="grid grid-cols-4 gap-2">
-          {[...Array(16)].map((_, i) => (
-            <div
-              key={i}
-              className="h-16 w-16 rounded-md border border-slate-300 bg-slate-300"
-            />
-          ))}
-        </div>
-      </motion.div>
+        {/* Fine grid that fades out downwards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage: "linear-gradient(to bottom, black, transparent 70%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, black, transparent 70%)",
+          }}
+        />
 
-      {/* -------- Bottom-right grid cluster (mirrored drift) -------- */}
-      <motion.div
-        aria-hidden="true"
-        initial={
-          reduce ? { opacity: 0.2 } : { opacity: 0, x: 80, y: 80, rotate: 20 }
-        }
-        whileInView={{ opacity: 0.2, x: 0, y: 0, rotate: 45 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 1.4, ease: EASE, delay: 0.1 }}
-        className="pointer-events-none absolute -bottom-20 -right-20 h-96 w-96"
-      >
-        <div className="grid grid-cols-4 gap-2">
-          {[...Array(16)].map((_, i) => (
-            <div
-              key={i}
-              className="h-16 w-16 rounded-md border border-slate-300 bg-slate-300"
-            />
-          ))}
-        </div>
-      </motion.div>
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          {/* ---------- Main columns ---------- */}
+          <motion.div
+            variants={groupVariants}
+            initial={reduce ? "show" : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-12"
+          >
+            {/* Brand */}
+            <motion.div variants={columnVariants}>
+              <Link
+                href="/"
+                aria-label="SRG Digi World home"
+                className={`inline-block rounded-lg ${focusRing}`}
+              >
+                <Image
+                  src="https://personal1234-development.zohostratus.in/logo%20%281%29.png"
+                  alt="SRG Digi World"
+                  width={244}
+                  height={62}
+                  className="h-14 w-auto"
+                  priority
+                />
+              </Link>
 
-      {/* -------- Ambient grid pattern (fades in slowly) -------- */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 0.2 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
-        className="pointer-events-none absolute inset-0 z-0 rounded-3xl"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          maskImage: "linear-gradient(to bottom, black 0%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 0%, transparent 100%)",
-        }}
-      />
+              <p className="mt-6 max-w-xs text-base leading-relaxed text-slate-300">
+                Making technology simple, and digital progress feel practical
+                for ambitious teams.
+              </p>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <motion.div
-          variants={safe(linkListVariant)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]"
-        >
-          {/* ---------- Brand Column ---------- */}
-          <motion.div variants={safe(linkItemVariant)}>
-            <motion.div
-              whileHover={reduce ? {} : { scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="inline-block"
-            >
-              <Image
-                src="https://personal1234-development.zohostratus.in/logo%20%281%29.png"
-                alt="SRG Digi World"
-                width={244}
-                height={62}
-                className="h-16 w-auto"
-                priority
-              />
+              <div className="mt-8 flex gap-3">
+                <SocialLink
+                  href={siteConfig.socials?.linkedin}
+                  icon={<FaLinkedinIn size={16} />}
+                  label="LinkedIn"
+                />
+                <SocialLink
+                  href={siteConfig.socials?.instagram}
+                  icon={<FaInstagram size={16} />}
+                  label="Instagram"
+                />
+                <SocialLink
+                  href={siteConfig.socials?.facebook}
+                  icon={<FaFacebookF size={15} />}
+                  label="Facebook"
+                />
+              </div>
             </motion.div>
 
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-gray-200">
-              Making technology simple, and digital progress feel practical for
-              ambitious teams.
+            {/* Explore */}
+            <motion.nav variants={columnVariants} aria-label="Explore">
+              <h2 className="text-lg font-semibold text-slate-400">Explore</h2>
+              <ul className="mt-6 grid gap-4">
+                {exploreLinks.map((l) => (
+                  <li key={l.href}>
+                    <FooterLink {...l} />
+                  </li>
+                ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={openCookieSettings}
+                    className={`group inline-flex items-center gap-1.5 rounded-md text-md font-medium text-slate-200 transition-colors hover:text-white cursor-pointer ${focusRing}`}
+                  >
+                    Cookie preferences
+                  </button>
+                </li>
+              </ul>
+            </motion.nav>
+
+            {/* Capabilities */}
+            <motion.nav variants={columnVariants} aria-label="Capabilities">
+              <h2 className="text-lg font-semibold text-slate-400">
+                Capabilities
+              </h2>
+              <ul className="mt-6 grid gap-4">
+                {capabilityLinks.map((l) => (
+                  <li key={l.href}>
+                    <FooterLink {...l} />
+                  </li>
+                ))}
+              </ul>
+            </motion.nav>
+
+            {/* Contact */}
+            <motion.div variants={columnVariants}>
+              <h2 className="text-lg font-semibold text-slate-400">
+                Let&apos;s connect
+              </h2>
+              <ul className="mt-6 grid gap-4 text-md text-slate-200">
+                {locations.map((place) => (
+                  <li key={place} className="flex items-center gap-3">
+                    <IconChip>
+                      <MapPin size={16} />
+                    </IconChip>
+                    {place}
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className={`group flex items-center gap-3 rounded-xl ${focusRing}`}
+                  >
+                    <IconChip>
+                      <Mail size={16} />
+                    </IconChip>
+                    <span className="transition-colors group-hover:text-[#a3ff12]">
+                      {siteConfig.email}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${siteConfig.phoneIndia}`}
+                    className={`group flex items-center gap-3 rounded-xl ${focusRing}`}
+                  >
+                    <IconChip>
+                      <Phone size={16} />
+                    </IconChip>
+                    <span className="transition-colors group-hover:text-[#a3ff12]">
+                      {siteConfig.phoneIndia}
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </motion.div>
+          </motion.div>
+
+          {/* ---------- Bottom bar ---------- */}
+          <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-white/10 py-8 text-sm text-slate-400 sm:flex-row">
+            <p>
+              © {new Date().getFullYear()} SRG Digi World. All rights reserved.
             </p>
 
-            <div className="mt-8 flex gap-3">
-              <SocialLink
-                href={siteConfig.socials?.linkedin}
-                icon={<FaLinkedinIn size={15} />}
-                label="LinkedIn"
-                delay={0.4}
-              />
-              <SocialLink
-                href={siteConfig.socials?.instagram}
-                icon={<FaInstagram size={15} />}
-                label="Instagram"
-                delay={0.5}
-              />
-              <SocialLink
-                href={siteConfig.socials?.facebook}
-                icon={<FaFacebookF size={14} />}
-                label="Facebook"
-                delay={0.6}
-              />
+            <div className="flex items-center gap-5">
+              <p>Digital systems for better business.</p>
+              <motion.button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Back to top"
+                whileHover={reduce ? undefined : { y: -3 }}
+                whileTap={reduce ? undefined : { scale: 0.92 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className={`grid size-11 place-items-center rounded-full bg-[#a3ff12]  dark:text-slate-950 transition-colors hover:bg-[#b7ff45] ${focusRing}`}
+              >
+                <ArrowUp size={18} />
+              </motion.button>
             </div>
-          </motion.div>
-
-          {/* ---------- Explore Links ---------- */}
-          <div>
-            <motion.p
-              variants={safe(headingVariant)}
-              className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white"
-            >
-              Explore
-            </motion.p>
-
-            <motion.div
-              variants={safe(linkListVariant)}
-              className="grid gap-4"
-            >
-              {[
-                ["About us", "/about"],
-                ["Our work", "/website-development"],
-                ["Careers", "/careers"],
-                ["Contact", "/contact"],
-                ["Privacy policy", "/privacy-policy"],
-              ].map(([label, href]) => (
-                <FooterLink key={href} href={href} label={label} />
-              ))}
-            </motion.div>
           </div>
+        </div>
 
-          {/* ---------- Capabilities Links ---------- */}
-          <div>
-            <motion.p
-              variants={safe(headingVariant)}
-              className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white"
-            >
-              Capabilities
-            </motion.p>
-
-            <motion.div
-              variants={safe(linkListVariant)}
-              className="grid gap-4"
-            >
-              {[
-                ["Zoho Ecosystem", "/zoho/zoho-one"],
-                ["Salesforce", "/salesforce/sales-cloud"],
-                ["Web Development", "/website-development"],
-                ["Digital Marketing", "/digital-marketing"],
-              ].map(([label, href]) => (
-                <FooterLink key={href} href={href} label={label} />
-              ))}
-            </motion.div>
-          </div>
-
-          {/* ---------- Contact Column ---------- */}
-          <motion.div variants={safe(linkItemVariant)}>
-            <motion.p
-              variants={safe(headingVariant)}
-              className="mb-6 text-md font-bold uppercase tracking-[0.2em] text-white"
-            >
-              Let&apos;s connect
-            </motion.p>
-
-            <motion.div
-              variants={safe(linkListVariant)}
-              className="grid gap-5 text-sm text-blue-100"
-            >
-              {/* Location 1 */}
-              <motion.div
-                variants={safe(contactItemVariant)}
-                className="flex gap-3"
-              >
-                <motion.span
-                  whileHover={reduce ? {} : { scale: 1.2, rotate: -8 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="mt-0.5 shrink-0"
-                >
-                  <MapPin size={18} className="text-blue-600" />
-                </motion.span>
-                <p className="leading-relaxed">Chandigarh, India</p>
-              </motion.div>
-
-              {/* Location 2 */}
-              <motion.div
-                variants={safe(contactItemVariant)}
-                className="flex gap-3"
-              >
-                <motion.span
-                  whileHover={reduce ? {} : { scale: 1.2, rotate: -8 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="mt-0.5 shrink-0"
-                >
-                  <MapPin size={18} className="text-blue-600" />
-                </motion.span>
-                <p className="leading-relaxed">Los Angeles, USA</p>
-              </motion.div>
-
-              {/* Email */}
-              <motion.a
-                variants={safe(contactItemVariant)}
-                href={`mailto:${siteConfig.email}`}
-                className="group flex items-center gap-3 transition-colors hover:text-white"
-              >
-                <motion.span
-                  whileHover={reduce ? {} : { scale: 1.2, rotate: 8 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="text-blue-600"
-                >
-                  <Mail size={16} />
-                </motion.span>
-                <span className="border-b border-transparent transition-colors group-hover:border-white">
-                  {siteConfig.email}
-                </span>
-              </motion.a>
-
-              {/* Phone */}
-              <motion.a
-                variants={safe(contactItemVariant)}
-                href={`tel:${siteConfig.phoneIndia}`}
-                className="group flex items-center gap-3 transition-colors hover:text-white"
-              >
-                <motion.span
-                  whileHover={reduce ? {} : { scale: 1.2, rotate: -8 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="text-blue-600"
-                >
-                  <Phone size={16} />
-                </motion.span>
-                <span className="border-b border-transparent transition-colors group-hover:border-white">
-                  {siteConfig.phoneIndia}
-                </span>
-              </motion.a>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* ---------- Bottom Bar ---------- */}
-        <motion.div
-          initial={reduce ? { opacity: 1 } : { opacity: 0, y: 16 }}
+        {/* ---------- Oversized wordmark (the one bold moment) ---------- */}
+        <motion.p
+          aria-hidden="true"
+          initial={reduce ? { opacity: 1 } : { opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
-          className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/20 py-8 text-md text-gray-200 sm:flex-row"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.1, ease: EASE }}
+          className="pointer-events-none -mb-[0.18em] select-none whitespace-nowrap bg-gradient-to-b from-white/25 to-transparent bg-clip-text text-center text-[clamp(3rem,13.5vw,14rem)] font-bold leading-[0.9] tracking-[-0.06em] text-transparent"
         >
-          <p>
-            © {new Date().getFullYear()} SRG Digi World. All rights reserved.
-          </p>
-          <p className="flex items-center gap-1">
-            Digital systems for better business
-            <motion.span
-              animate={reduce ? {} : { opacity: [1, 0.3, 1] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              className="text-lg font-bold leading-none text-blue-600"
-            >
-              .
-            </motion.span>
-          </p>
-        </motion.div>
+          SRG DiGi World
+        </motion.p>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
 
-/* ---------- Social Link (spring pop-in) ---------- */
+/* ---------------- Pieces ---------------- */
+function IconChip({ children }: { children: ReactNode }) {
+  return (
+    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[#a3ff12]">
+      {children}
+    </span>
+  );
+}
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex items-center gap-1.5 rounded-md text-md font-medium text-slate-200 transition-colors hover:text-white ${focusRing}`}
+    >
+      <span className="relative">
+        {label}
+        <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-[#a3ff12] transition-transform duration-300 ease-out group-hover:scale-x-100" />
+      </span>
+      <ArrowUpRight
+        size={14}
+        className="-translate-x-1 translate-y-1 text-[#a3ff12] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
+      />
+    </Link>
+  );
+}
+
 function SocialLink({
   href,
   icon,
   label,
-  delay = 0,
 }: {
   href?: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
-  delay?: number;
 }) {
   const reduce = useReducedMotion();
   if (!href) return null;
@@ -349,50 +289,12 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.6, y: 8 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18, delay }}
-      whileHover={reduce ? {} : { y: -6, scale: 1.08, rotate: -4 }}
-      whileTap={reduce ? {} : { scale: 0.94 }}
-      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-blue-100 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:bg-white/15 hover:text-white hover:shadow-[0_4px_20px_rgba(255,255,255,0.15)]"
+      whileHover={reduce ? undefined : { y: -4 }}
+      whileTap={reduce ? undefined : { scale: 0.94 }}
+      transition={{ type: "spring", stiffness: 350, damping: 18 }}
+      className={`grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#a3ff12] hover:bg-[#a3ff12] hover:text-slate-950 ${focusRing}`}
     >
       {icon}
     </motion.a>
-  );
-}
-
-/* ---------- Footer Link (slide-in + underline sweep) ---------- */
-function FooterLink({ href, label }: { href: string; label: string }) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.div variants={reduce ? undefined : linkItemVariant}>
-      <Link
-        href={href}
-        className="group flex w-fit items-center gap-2 text-sm font-medium text-blue-100/80 transition-colors hover:text-white"
-      >
-        <span className="relative">
-          {label}
-          <motion.span
-            className="absolute -bottom-1 left-0 h-px bg-[#F5C518]"
-            initial={{ width: "0%" }}
-            whileHover={{ width: "100%" }}
-            transition={{ duration: 0.35, ease: EASE }}
-          />
-        </span>
-        <motion.span
-          className="inline-flex text-blue-600"
-          initial={false}
-          variants={{
-            rest: { opacity: 0, x: 0, y: 0 },
-            hover: { opacity: 1, x: 2, y: -2 },
-          }}
-          transition={{ duration: 0.25, ease: EASE }}
-        >
-          <ArrowUpRight size={14} />
-        </motion.span>
-      </Link>
-    </motion.div>
   );
 }

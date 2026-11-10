@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Service } from "@/data/services";

@@ -77,6 +77,11 @@ export default function ContactPage() {
             1. HERO: headline + quick contact channels
         ===================================================== */}
         <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#3F56F1] pb-40 pt-36 text-white sm:pb-48 sm:pt-44">
+          <div
+            className="absolute inset-0 -z-20 bg-cover bg-center opacity-25"
+            style={{ backgroundImage: "url('/images/hero-1.jpg')" }}
+            aria-hidden="true"
+          />
           {/* Soft glows */}
           <div
             aria-hidden="true"

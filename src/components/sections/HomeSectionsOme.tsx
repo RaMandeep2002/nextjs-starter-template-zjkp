@@ -1,11 +1,16 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { SectionHeading } from "../ui/SectionHeading";
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
+import { SectionHeading } from "../ui/SectionHeading";
 import { ServicesCarousel } from "../ui/ServicesCarousel";
 import Hero from "./Hero";
 import AboutSection from "./About";
@@ -15,11 +20,19 @@ import { Container } from "../layout/layoutsection";
 import FinalCta from "./FinalCTA";
 import TextMarquee from "./TextMarquee";
 import StatsSection from "./StatsSection";
+import { ScrollProgress, StaggerGroup, StaggerItem } from "../Motions";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
+
+/* =====================================================================
+   TRUST STRIP
+===================================================================== */
 export function TrustStrip() {
   return (
     <Container className="relative">
-      {" "}
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-slate-200 py-7 text-sm dark:border-slate-800">
         <span className="font-semibold text-slate-500">
           Trusted by teams building what’s next
@@ -34,28 +47,29 @@ export function TrustStrip() {
     </Container>
   );
 }
-import { useReducedMotion, type Variants } from "framer-motion";
 
+/* =====================================================================
+   BRAND CAROUSEL (infinite marquee)
+===================================================================== */
 const brands = [
   { name: "Zoho", src: "/assets/img/zoho.svg" },
   { name: "Salesforce", src: "/assets/img/salesforce-original.svg" },
 ];
-const EASE = [0.22, 1, 0.36, 1] as const;
- 
+
 const headingVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
- 
+
 const trackVariants: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.9, delay: 0.2, ease: EASE } },
 };
- 
+
 function LogoCard({ brand }: { brand: { name: string; src: string } }) {
   return (
-    <li className="group/tile flex h-28 w-52 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#3F56F1]/40 hover:shadow-xl hover:shadow-[#3F56F1]/10 dark:border-white/10 dark:hover:border-[#a3ff12]/50 dark:hover:shadow-[#a3ff12]/10">
-      <div className="relative flex h-12 w-full items-center justify-center opacity-60 grayscale transition-[opacity,filter] duration-300 group-hover/tile:opacity-100 group-hover/tile:grayscale-0">
+    <li className="group/tile flex h-28 w-52 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3F56F1]/40 hover:shadow-xl hover:shadow-[#3F56F1]/10 dark:border-white/10 dark:bg-white/95 dark:hover:border-[#a3ff12]/50 dark:hover:shadow-[#a3ff12]/10">
+      <div className="relative flex h-12 w-full items-center justify-center opacity-60 grayscale transition-[opacity,filter,transform] duration-300 group-hover/tile:scale-105 group-hover/tile:opacity-100 group-hover/tile:grayscale-0">
         <Image
           src={brand.src}
           alt={brand.name}
@@ -70,7 +84,13 @@ function LogoCard({ brand }: { brand: { name: string; src: string } }) {
     </li>
   );
 }
- function MarqueeRow({
+
+/**
+ * Seamless loop: two identical groups side by side, track moves -50%.
+ * (The old version used an odd number of copies, so the -50% jump landed
+ *  mid-pattern and the loop visibly snapped.)
+ */
+function MarqueeRow({
   items,
   reverse = false,
   duration = 45,
@@ -79,263 +99,282 @@ function LogoCard({ brand }: { brand: { name: string; src: string } }) {
   reverse?: boolean;
   duration?: number;
 }) {
-  // Duplicate the list so -50% translate loops seamlessly
-  const loopItems = [...items, ...items,...items,...items,...items,...items,...items];
+  const group = Array.from({ length: 6 }).flatMap(() => items);
 
   return (
     <div
-      className="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+      className="relative flex overflow-hidden"
       style={{ ["--marquee-duration" as string]: `${duration}s` }}
     >
       <div
-        className={`marquee-track flex w-max items-center gap-5 pr-5 group-hover:[animation-play-state:paused] ${
-          reverse ? "marquee-reverse" : ""
-        }`}
+        className={`marquee-track flex w-max ${reverse ? "marquee-reverse" : ""}`}
       >
-        <ul className="flex items-center gap-5">
-          {loopItems.map((b, i) => (
-            <LogoCard key={`${b.name}-${i}`} brand={b} />
-          ))}
-        </ul>
+        {[0, 1].map((g) => (
+          <ul
+            key={g}
+            aria-hidden={g === 1}
+            className="flex shrink-0 items-center gap-5 pr-5"
+          >
+            {group.map((b, i) => (
+              <LogoCard key={`${g}-${b.name}-${i}`} brand={b} />
+            ))}
+          </ul>
+        ))}
       </div>
     </div>
   );
 }
+
 export function BrandCarousel() {
   const reduce = useReducedMotion();
   const safe = (v: Variants): Variants =>
     reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : v;
- 
-  // Two rows moving in opposite directions; split the list so they differ.
-  const half = Math.ceil(brands.length / 2);
-  const rowOne = brands.length > 6 ? brands.slice(0, half) : brands;
- 
+
   return (
-    <section
-      aria-labelledby="partners-heading"
-      className="relative isolate mt-8 w-full overflow-hidden bg-slate-50 py-16 dark:bg-[#070a14] sm:py-24"
-    >
-      {/* Soft background glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[48rem] -translate-x-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#3F56F1]/15"
-      />
- 
-      <div className="mx-auto max-w-7xl px-6">
+    <section aria-labelledby="partners-heading" className="px-3 py-4 sm:px-5">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:py-24">
         <motion.div
-          variants={safe(headingVariants)}
+          aria-hidden="true"
+          animate={reduce ? undefined : { x: [0, 40, -30, 0] }}
+          transition={{ duration: 20, ease: "easeInOut", repeat: Infinity }}
+          className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-[48rem] -translate-x-1/2 rounded-full bg-[#3F56F1]/15 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 right-0 -z-10 h-64 w-96 rounded-full bg-[#a3ff12]/10 blur-[120px] dark:bg-[#a3ff12]/5"
+        />
+
+        <div className="mx-auto max-w-7xl px-6">
+          <motion.div
+            variants={safe(headingVariants)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="mb-14"
+          >
+            <SectionHeading
+              eyebrow="Our partners"
+              title="Trusted by the brands and platforms we build with."
+              text="The teams we partner with, and the results we create together."
+              align="center"
+            />
+          </motion.div>
+        </div>
+
+        <motion.div
+          variants={safe(trackVariants)}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="mx-auto mb-14 flex max-w-2xl flex-col items-center text-center"
+          viewport={{ once: true, amount: 0.2 }}
+          className="marquee-fade marquee-pause"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-sm font-semibold text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-[#a3ff12]">
-            <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12] font-uppercase" />
-         Our partners
-          </span>
- 
-          <h2
-            id="partners-heading"
-            className="mt-6 text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl lg:text-5xl"
-          >
-            Trusted by the brands and platforms we build with.
-          </h2>
- 
-          <p className="mt-5 text-base leading-7 text-slate-600 dark:text-neutral-400 sm:text-lg">
-            The teams we partner with, and the results we create together.
-          </p>
+          <MarqueeRow items={brands} duration={45} />
         </motion.div>
-      </div>
- 
-      <motion.div
-        variants={safe(trackVariants)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="space-y-5"
-      >
-        <MarqueeRow items={rowOne} duration={45} />
-        {/* <MarqueeRow items={rowTwo} reverse duration={55} /> */}
-      </motion.div>
- 
-      <style jsx global>{`
-        @keyframes marquee-left {
-          from {
-            transform: translateX(0);
+
+        <style jsx global>{`
+          @keyframes marquee-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
           }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-        .marquee-track {
-          animation: marquee-left var(--marquee-duration, 45s) linear infinite;
-          will-change: transform;
-        }
-        .marquee-reverse {
-          animation-direction: reverse;
-        }
-        @media (prefers-reduced-motion: reduce) {
           .marquee-track {
-            animation: none;
+            animation: marquee-left var(--marquee-duration, 45s) linear infinite;
+            will-change: transform;
           }
-        }
-      `}</style>
+          .marquee-reverse {
+            animation-direction: reverse;
+          }
+          .marquee-pause:hover .marquee-track {
+            animation-play-state: paused;
+          }
+          .marquee-fade {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .marquee-track { animation: none; }
+          }
+        `}</style>
+      </div>
+
+      <span id="partners-heading" className="sr-only">
+        Our partners
+      </span>
     </section>
   );
 }
- 
+
+/* =====================================================================
+   FAQ (animated accordion)
+===================================================================== */
+const faqs = [
+  {
+    q: "How quickly can SRG Digi World begin our implementation or custom build?",
+    a: "Typically within 5 to 7 business days following our initial discovery call and scope alignment. We dedicate a senior architect and engineering pod from day one so there is no handoff lag.",
+  },
+  {
+    q: "We have messy legacy data in spreadsheets or old CRMs. Can you clean and migrate it?",
+    a: "Yes. Data hygiene and migration are core to our service. We build custom extraction, deduplication, and transformation scripts to ensure clean, structured imports into Zoho or Salesforce with zero data loss.",
+  },
+  {
+    q: "Are your developers certified in Zoho and Salesforce?",
+    a: "Yes, our team holds active certifications in Salesforce (Administrator, Platform Developer I & II, CPQ Specialist) and Zoho (Advanced Partner & Implementation Specialist), ensuring compliance with official best practices.",
+  },
+  {
+    q: "What happens after our project launches? Do you provide ongoing maintenance?",
+    a: "We offer tailored SLA support packages including 24/7 emergency error monitoring, ongoing feature additions, periodic schema optimizations, and quarterly workflow audits.",
+  },
+  {
+    q: "Can you build custom web applications that integrate bi-directionally with our CRM?",
+    a: "Absolutely. We specialize in building Next.js web applications, client portals, and e-commerce storefronts that communicate in real-time with your CRM and backend databases via secure REST APIs and webhooks.",
+  },
+];
 
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const reduce = useReducedMotion();
 
-  const faqs = [
-    {
-      q: "How quickly can SRG Digi World begin our implementation or custom build?",
-      a: "Typically within 5 to 7 business days following our initial discovery call and scope alignment. We dedicate a senior architect and engineering pod from day one so there is no handoff lag.",
-    },
-    {
-      q: "We have messy legacy data in spreadsheets or old CRMs. Can you clean and migrate it?",
-      a: "Yes. Data hygiene and migration are core to our service. We build custom extraction, deduplication, and transformation scripts to ensure clean, structured imports into Zoho or Salesforce with zero data loss.",
-    },
-    {
-      q: "Are your developers certified in Zoho and Salesforce?",
-      a: "Yes, our team holds active certifications in Salesforce (Administrator, Platform Developer I & II, CPQ Specialist) and Zoho (Advanced Partner & Implementation Specialist), ensuring compliance with official best practices.",
-    },
-    {
-      q: "What happens after our project launches? Do you provide ongoing maintenance?",
-      a: "We offer tailored SLA support packages including 24/7 emergency error monitoring, ongoing feature additions, periodic schema optimizations, and quarterly workflow audits.",
-    },
-    {
-      q: "Can you build custom web applications that integrate bi-directionally with our CRM?",
-      a: "Absolutely. We specialize in building Next.js web applications, client portals, and e-commerce storefronts that communicate in real-time with your CRM and backend databases via secure REST APIs and webhooks.",
-    },
-  ];
-
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  // Track whether we're on a mobile viewport.
-  // Starts as `null` so we can distinguish "not yet measured"
-  // from "measured and it's mobile".
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-
-    const update = () => setIsMobile(mq.matches);
-    update(); // set on first render
-
-    // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  // Hooks must run unconditionally, so always call them.
-  // But we neutralize the values when on mobile.
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.4,
-  });
-
-  // On mobile → constant 1 (no scaling). Otherwise → the animated values.
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
-  );
-
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
-  );
-
-  const borderRadius = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
-  );
-
-  // While we don't yet know the viewport (SSR / first paint),
-  // render with no animation to avoid a flash on mobile.
-  const shouldAnimate = isMobile === false;
   return (
-    <div ref={sectionRef} className="relative">
-      <motion.section
-        style={
-          shouldAnimate
-            ? { scale, opacity, borderRadius }
-            : { borderRadius: "2.5rem" }
-        }
-        className="relative overflow-hidden bg-slate-50/70 py-24 dark:bg-[#080b16]"
-      >
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <SectionHeading
-              // centered
-              eyebrow="Frequently Asked Questions"
-              title="Everything you need to know about partnering with us."
-              text="Have a specific challenge? Here are answers to the most common questions leaders ask before kicking off an engagement."
-            />
+    <section aria-label="Frequently asked questions" className="px-3 py-4 sm:px-5">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:py-24 lg:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#3F56F1]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-[#a3ff12]/10 blur-[120px] dark:bg-[#a3ff12]/5"
+        />
 
-            <div className="mt-12 space-y-3.5">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+            {/* Left: sticky heading */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="lg:sticky lg:top-28 lg:self-start"
+            >
+              <SectionHeading
+                eyebrow="Frequently Asked Questions"
+                title="Everything you need to know about partnering with us."
+                text="Have a specific challenge? Here are answers to the most common questions leaders ask before kicking off an engagement."
+              />
+
+              <Link
+                href="/contact"
+                className={`group mt-8 inline-flex items-center gap-2 rounded-full text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12] ${focusRing}`}
+              >
+                Still have questions? Talk to us
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                />
+              </Link>
+            </motion.div>
+
+            {/* Right: accordion */}
+            <StaggerGroup className="space-y-3.5">
               {faqs.map((faq, idx) => {
                 const isOpen = openIdx === idx;
-                return (
-                  <div
-                    key={faq.q}
-                    className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm transition-all dark:border-white/[0.08] dark:bg-[#0c1022]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between p-5 text-left text-sm font-bold text-neutral-900 transition hover:text-[#16068f] dark:text-neutral-100 dark:hover:text-[#a3ff12] sm:text-base"
-                      aria-expanded={isOpen}
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`ml-4 shrink-0 transition-transform duration-300 ${
-                          isOpen
-                            ? "rotate-180 text-[#16068f] dark:text-[#a3ff12]"
-                            : "text-neutral-400"
-                        }`}
-                      />
-                    </button>
+                const buttonId = `faq-button-${idx}`;
+                const panelId = `faq-panel-${idx}`;
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
+                return (
+                  <StaggerItem key={faq.q}>
+                    <div
+                      className={`overflow-hidden rounded-3xl border transition-all duration-300 ${
+                        isOpen
+                          ? "border-[#3F56F1]/40 bg-white shadow-xl shadow-[#3F56F1]/5 dark:border-[#a3ff12]/40 dark:bg-[#0c1022] dark:shadow-none"
+                          : "border-black/5 bg-white/70 hover:border-black/10 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20"
+                      }`}
+                    >
+                      <h3>
+                        <button
+                          id={buttonId}
+                          type="button"
+                          onClick={() => setOpenIdx(isOpen ? null : idx)}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className={`group flex w-full items-center gap-4 p-5 text-left sm:gap-6 sm:p-6 ${focusRing}`}
                         >
-                          <div className="border-t border-black/[0.05] p-5 pt-3 text-xs leading-relaxed text-neutral-600 dark:border-white/[0.06] dark:text-neutral-400 sm:text-sm">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                          <span
+                            className={`text-sm font-bold tabular-nums transition-colors duration-300 ${
+                              isOpen
+                                ? "text-[#3F56F1] dark:text-[#a3ff12]"
+                                : "text-slate-400"
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+
+                          <span className="flex-1 text-base font-bold text-slate-950 transition-transform duration-300 group-hover:translate-x-1 dark:text-white sm:text-lg">
+                            {faq.q}
+                          </span>
+
+                          <motion.span
+                            animate={{ rotate: isOpen ? 45 : 0 }}
+                            transition={
+                              reduce
+                                ? { duration: 0 }
+                                : { type: "spring", stiffness: 300, damping: 20 }
+                            }
+                            className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-300 ${
+                              isOpen
+                                ? "border-transparent bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950"
+                                : "border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400"
+                            }`}
+                          >
+                            <Plus size={18} />
+                          </motion.span>
+                        </button>
+                      </h3>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            id={panelId}
+                            role="region"
+                            aria-labelledby={buttonId}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{
+                              duration: reduce ? 0 : 0.4,
+                              ease: EASE,
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <motion.p
+                              initial={reduce ? false : { y: -8 }}
+                              animate={{ y: 0 }}
+                              transition={{ duration: 0.4, ease: EASE, delay: 0.05 }}
+                              className="border-t border-black/5 px-5 pb-6 pt-4 text-sm leading-relaxed text-slate-600 dark:border-white/10 dark:text-neutral-400 sm:px-6 sm:pl-[4.5rem] sm:pr-20 sm:text-base"
+                            >
+                              {faq.a}
+                            </motion.p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </Container>
-      </motion.section>
-    </div>
+      </div>
+    </section>
   );
 }
 
+/* =====================================================================
+   PAGE
+===================================================================== */
 export default function HomePage() {
   return (
     <main className="overflow-hidden bg-white dark:bg-[#08101d]">
+      <ScrollProgress />
       <Hero />
       <BrandCarousel />
       <AboutSection />

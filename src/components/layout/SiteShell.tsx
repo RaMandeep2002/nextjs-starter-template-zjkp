@@ -5,6 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { CookieConsent } from "@/components/ui/CookieConsent";
+import { ScrollProgress } from "../Motions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,7 +15,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf9f6] text-slate-900 antialiased dark:bg-[#080b16] dark:text-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf9f6] text-slate-900 antialiased dark:bg-[#111C2E] dark:text-white">
+        <ScrollProgress />
       {/* Ambient background glows — very subtle, behind everything */}
       <div
         aria-hidden="true"
@@ -24,12 +27,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main shell — full width on mobile, capped + centered on desktop */}
-      <div className="mx-auto flex w-full max-w-560 grow flex-col">
+      <div className="mx-auto flex w-full  grow flex-col">
         <Navbar />
 
         <motion.main
           key={pathname}
-          initial={
+          initial={ 
             reduce ? { opacity: 1 } : { opacity: 0, y: 16, filter: "blur(6px)" }
           }
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -43,6 +46,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <WhatsAppButton />
+      <CookieConsent />
     </div>
   );
 }
