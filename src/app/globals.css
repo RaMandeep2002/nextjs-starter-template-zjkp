@@ -86,6 +86,7 @@ h4 {
   }
 }
 
+
 .nav-link {
   color: #64748b;
   font-size: .78rem;
@@ -316,8 +317,8 @@ h4 {
   inset: 0 0 auto;
   z-index: 70;
   height: 3px;
-  background: linear-gradient(90deg, #a3ff12, #71d7ff 55%, #b783ff);
-  box-shadow: 0 0 18px rgba(163, 255, 18, .55);
+  background: linear-gradient(90deg, #00e5ff, #71d7ff 55%, #b783ff);
+  box-shadow: 0 0 18px rgba(0, 229, 255, .55);
   pointer-events: none;
 }
 
@@ -343,7 +344,7 @@ h4 {
   left: 2%;
   width: min(32vw, 420px);
   height: min(32vw, 420px);
-  background: radial-gradient(circle at 60% 40%, rgba(163, 255, 18, .16), transparent 68%);
+  background: radial-gradient(circle at 60% 40%, rgba(0, 229, 255, .16), transparent 68%);
   filter: blur(18px);
   animation: home-drift-reverse 18s ease-in-out infinite;
 }
@@ -391,7 +392,7 @@ h4 {
   height: 20vw;
   max-width: 300px;
   max-height: 300px;
-  border-color: rgba(163, 255, 18, .12);
+  border-color: rgba(0, 229, 255, .12);
   animation: home-pulse-ring 8s 1.5s ease-in-out infinite reverse;
 }
 
@@ -424,7 +425,7 @@ h4 {
   display: block;
   width: 1px;
   height: 34px;
-  background: linear-gradient(#a3ff12, transparent);
+  background: linear-gradient(#00e5ff, transparent);
   animation: home-cue 2s ease-in-out infinite;
 }
 
@@ -2054,7 +2055,7 @@ body:has(.home-page) header button {
 
 /* Homepage dark mode: keep the same hierarchy while shifting the canvas and surfaces. */
 html.dark body:has(.home-page) {
-  background: #080f1d;  
+  background: #080f1d;
 }
 
 html.dark body:has(.home-page) header>div {
@@ -2286,6 +2287,80 @@ html.dark body:has(.home-page) header button:hover {
   }
 }
 
+/* ============================================================
+   Scrollbar — accent-aware, floating pill thumb
+   Consolidated: vars live on :root and .dark only.
+   ============================================================ */
+:root {
+  --sb-track: transparent;
+  --sb-thumb: #c7c9d1;
+  --sb-thumb-hover: #00e5ff;
+  --sb-thumb-active: #00c4db;
+  --sb-size: 12px;
+  --sb-radius: 9999px;
+}
+
+html.dark {
+  --sb-track: transparent;
+  --sb-thumb: #2a2f3a;
+  --sb-thumb-hover: #00e5ff;
+  --sb-thumb-active: #00c4db;
+}
+
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Prevent layout shift */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* WebKit */
+::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size);
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--sb-track);
+}
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 3px solid transparent;
+  border-radius: var(--sb-radius);
+  background: var(--sb-thumb);
+  background-clip: padding-box;
+  transition: background-color .2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--sb-thumb-active);
+  background-clip: padding-box;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #c7c9d1 transparent;
+  }
+  html.dark {
+    scrollbar-color: #00e5ff transparent;
+  }
+}
+
+/* ============================================================
+   shadcn / theme tokens
+   ============================================================ */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -2369,15 +2444,9 @@ html.dark body:has(.home-page) header button:hover {
   }
 }
 
-
-html {
-  color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
-}
-
+/* ============================================================
+   Dark-mode utility overrides
+   ============================================================ */
 .dark body {
   background: #0b1220;
   color: #e2e8f0;
@@ -2466,31 +2535,6 @@ html.dark {
 }
 
 
-/* 1. First define the overall scrollbar width/height */
-::-webkit-scrollbar {
-  width: 10px;  /* Vertical scrollbar width */
-  height: 10px; /* Horizontal scrollbar height */
-}
-
-/* 2. Define the track (optional) */
-::-webkit-scrollbar-track {
-  background: #f1f1f1; 
-  border-radius: 5px;
-}
-
-/* 3. Core: Customize the thumb */
-::-webkit-scrollbar-thumb {
-  background-color: #888; /* Thumb color */
-  border-radius: 5px;     /* Rounded corners */
-  border: 2px solid transparent; /* Can be used with background-clip to create a spacing effect */
-  background-clip: padding-box;
-}
-
-/* 4. Thumb hover state */
-::-webkit-scrollbar-thumb:hover {
-  background-color: #555; 
-}
-
 @media (pointer: fine) {
   body, 
   a, 
@@ -2527,7 +2571,7 @@ html.dark {
 }
 
 .dark .services-pagination .swiper-pagination-bullet-active {
-  background: #a3ff12;
+  background: #00e5ff;
 }
 
 .services-swiper .swiper {
@@ -2536,4 +2580,4 @@ html.dark {
 
 .services-swiper .swiper-wrapper {
   align-items: stretch;
-}
+} 

@@ -15,7 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf9f6] text-slate-900 antialiased dark:bg-[#111C2E] dark:text-white">
+    <div className="scrollbar-thumb-sky-700 scrollbar-track-sky-100 relative flex min-h-screen flex-col overflow-x-clip  text-slate-900 antialiased dark:bg-[#111C2E] dark:text-white">
         <ScrollProgress />
       {/* Ambient background glows — very subtle, behind everything */}
       <div
@@ -27,7 +27,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main shell — full width on mobile, capped + centered on desktop */}
-      <div className="mx-auto flex w-full  grow flex-col">
+      <div className="mx-auto flex w-full max-w-550 grow flex-col">
         <Navbar />
 
         <motion.main

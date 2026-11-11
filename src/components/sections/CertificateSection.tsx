@@ -1,89 +1,128 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
+import { BadgeCheck, ShieldCheck } from "lucide-react";
 import { Container } from "../layout/layoutsection";
 import Image from "next/image";
-import { useEffect, useRef, useState, MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
+  AnimatePresence,
   motion,
+  useReducedMotion,
   useScroll,
-  useTransform,
   useSpring,
   useMotionValue,
-  useReducedMotion,
+  useTransform,
 } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const certs = [
+type Brand = "zoho" | "salesforce";
+
+const certs: {
+  title: string;
+  subtitle: string;
+  image: string;
+  brand: Brand;
+}[] = [
   {
     title: "Zoho",
     subtitle: "Advanced Partner",
-    image: "https://personal1234-development.zohostratus.in/zoho.png",
+    image: "https://personal1234-development.zohostratus.in/advancedpartner.png",
+    brand: "zoho",
+  },
+    {
+    title: "Zoho",
+    subtitle: "AI Enabled Partner",
+    image:
+      "https://personal1234-development.zohostratus.in/zoho-ai-enabled-partner-badge.png",
     brand: "zoho",
   },
   {
     title: "Salesforce",
-    subtitle: "Administrator",
-    image:
-      "https://personal1234-development.zohostratus.in/salesforce-original.png",
+    subtitle: "Platform Administrator",
+    image: "https://personal1234-development.zohostratus.in/pa%20%281%29.png",
     brand: "salesforce",
   },
   {
     title: "Zoho CRM",
     subtitle: "Certified Administrator",
-    image: "https://personal1234-development.zohostratus.in/zoho.png",
+    image:
+      "https://personal1234-development.zohostratus.in/crm-removebg-preview%20%281%29.png",
     brand: "zoho",
   },
   {
     title: "Salesforce",
     subtitle: "Platform Dev I",
     image:
-      "https://personal1234-development.zohostratus.in/salesforce-original.png",
+      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%201.png",
     brand: "salesforce",
   },
   {
     title: "Zoho Creator",
     subtitle: "Certified Developer",
-    image: "https://personal1234-development.zohostratus.in/zoho.png",
+    image:
+      "https://personal1234-development.zohostratus.in/certified-associate-user-medal.png",
     brand: "zoho",
   },
   {
     title: "Salesforce",
     subtitle: "Platform Dev II",
     image:
-      "https://personal1234-development.zohostratus.in/salesforce-original.png",
+      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%202.png",
+    brand: "salesforce",
+  },
+  {
+    title: "Salesforce",
+    subtitle: "Advanced Administrator",
+    image:
+      "https://personal1234-development.zohostratus.in/image_1_-removebg-preview.png",
     brand: "salesforce",
   },
 ];
 
-/* ---------------- 3D Tilt Card Component ---------------- */
-function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
+const brandMeta: Record<Brand, { label: string; dot: string; glow: string }> = {
+  zoho: { label: "Zoho", dot: "#E42527", glow: "rgba(228,37,39,0.20)" },
+  salesforce: { label: "Salesforce", dot: "#00A1E0", glow: "rgba(0,161,224,0.24)" },
+};
+
+type Filter = "all" | Brand;
+
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "zoho", label: "Zoho" },
+  { id: "salesforce", label: "Salesforce" },
+];
+
+/* ---------------- Tilt + spotlight card ---------------- */
+function TiltCard({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  
-  // Motion values for rotation
+
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
-  // Springs for smooth movement
   const rotateX = useSpring(x, { stiffness: 150, damping: 20 });
   const rotateY = useSpring(y, { stiffness: 150, damping: 20 });
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (!ref.current || reduce) return;
-    const rect = ref.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    // Calculate rotation (-10 to 10 degrees)
-    const xPct = (mouseX / width - 0.5) * 20;
-    const yPct = (mouseY / height - 0.5) * -20;
-    
-    rotateX.set(yPct);
-    rotateY.set(xPct);
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    // cursor spotlight position
+    el.style.setProperty("--mx", `${mx}px`);
+    el.style.setProperty("--my", `${my}px`);
+
+    if (reduce) return;
+    rotateY.set((mx / rect.width - 0.5) * 12);
+    rotateX.set((my / rect.height - 0.5) * -12);
   }
 
   function handleMouseLeave() {
@@ -96,14 +135,99 @@ function TiltCard({ children, className }: { children: React.ReactNode; classNam
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
       className={className}
     >
       {children}
+    </motion.div>
+  );
+}
+
+/* ---------------- Single certificate card ---------------- */
+function CertCard({
+  cert,
+  index,
+}: {
+  cert: (typeof certs)[number];
+  index: number;
+}) {
+  const reduce = useReducedMotion();
+  const meta = brandMeta[cert.brand];
+
+  return (
+    <motion.div
+      layout={reduce ? false : "position"}
+      initial={reduce ? false : { opacity: 0, y: 36, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      exit={reduce ? undefined : { opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease: EASE, delay: (index % 4) * 0.08 }}
+    >
+      <TiltCard className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] duration-500 hover:border-slate-300 hover:shadow-[0_30px_60px_-28px_rgba(15,23,42,0.28)] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-white/20 dark:hover:shadow-[0_30px_60px_-28px_rgba(0,0,0,0.8)] sm:p-7">
+        {/* Cursor spotlight */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background: `radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), ${meta.glow}, transparent 65%)`,
+          }}
+        />
+
+        {/* Top row: brand chip + verified */}
+        <div className="relative flex items-center justify-between">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
+            <span
+              className="size-2 rounded-full"
+              style={{ backgroundColor: meta.dot }}
+            />
+            {meta.label}
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-[#a3ff12]">
+            <BadgeCheck size={16} />
+            Active
+          </span>
+        </div>
+
+        {/* Badge image (the hero of the card) */}
+        <div className="relative my-6 grid flex-1 place-items-center">
+          {/* brand-tinted glow */}
+          <div
+            aria-hidden="true"
+            className="absolute size-48 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-125 sm:size-56"
+            style={{
+              background: `radial-gradient(circle, ${meta.glow}, transparent 70%)`,
+            }}
+          />
+          {/* soft ground shadow */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 h-3 w-24 rounded-full bg-slate-900/10 blur-md transition-all duration-500 group-hover:w-16 group-hover:opacity-60 dark:bg-black/50"
+          />
+          <motion.div
+            whileHover={reduce ? undefined : { y: -6, scale: 1.06 }}
+            transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            className="relative size-44 sm:size-48 lg:size-44 xl:size-52"
+          >
+            <Image
+              src={cert.image}
+              alt={`${cert.title} ${cert.subtitle}`}
+              fill
+              sizes="(min-width: 1280px) 208px, (min-width: 640px) 192px, 176px"
+              className="object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.22)]"
+            />
+          </motion.div>
+        </div>
+
+        {/* Title */}
+        <div className="relative border-t border-slate-200/80 pt-5 text-center dark:border-white/[0.08]">
+          <h3 className="text-xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-[1.4rem]">
+            {cert.title}
+          </h3>
+          <p className="mt-1.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+            {cert.subtitle}
+          </p>
+        </div>
+      </TiltCard>
     </motion.div>
   );
 }
@@ -112,7 +236,7 @@ function TiltCard({ children, className }: { children: React.ReactNode; classNam
 export function CertificationSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
-  const reduce = useReducedMotion();
+  const [filter, setFilter] = useState<Filter>("all");
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -126,7 +250,6 @@ export function CertificationSection() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 30,
@@ -136,43 +259,23 @@ export function CertificationSection() {
   const scale = useTransform(
     smoothProgress,
     [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.85, 1, 0.85]
+    isMobile ? [1, 1, 1] : [0.9, 1, 0.9],
   );
-
   const opacity = useTransform(
     smoothProgress,
     [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [1, 1, 1, 0.6]
+    isMobile ? [1, 1, 1, 1] : [1, 1, 1, 0.6],
   );
-
   const borderRadius = useTransform(
     smoothProgress,
     [0, 0.5, 1],
-    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"]
+    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
   );
-
   const shouldAnimate = isMobile === false;
 
-  // Variants for the stagger effect on the grid
-  const gridVariants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
-    show: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { duration: 0.7, ease: EASE },
-    },
-  };
+  const visible = filter === "all" ? certs : certs.filter((c) => c.brand === filter);
+  const countFor = (f: Filter) =>
+    f === "all" ? certs.length : certs.filter((c) => c.brand === f).length;
 
   return (
     <div ref={sectionRef} className="relative">
@@ -182,21 +285,38 @@ export function CertificationSection() {
             ? { scale, opacity, borderRadius }
             : { borderRadius: "2.5rem" }
         }
-        className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24"
+        className="relative isolate mx-auto my-8 overflow-hidden bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
       >
-        {/* Giant Background Watermark Text */}
-        <div className="pointer-events-none absolute -top-10 right-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tight text-black/[0.03] dark:text-white/[0.03] sm:text-[18rem] md:text-[24rem]">
+        {/* Background: fading dot grid + glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,rgba(15,23,42,0.13)_1px,transparent_1.5px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_30%,black,transparent)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.09)_1px,transparent_1.5px)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-[#3F56F1]/10 blur-[110px] dark:bg-[#3F56F1]/25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-[380px] w-[380px] rounded-full bg-[#a3ff12]/10 blur-[110px] dark:bg-[#a3ff12]/[0.07]"
+        />
+
+        {/* Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-6 -z-10 select-none text-center text-[6rem] font-black uppercase leading-none tracking-tighter text-slate-900/[0.035] dark:text-white/[0.03] sm:text-[12rem] lg:text-[17rem]"
+        >
           Certified
         </div>
 
-        <Container>
-          {/* Header Section */}
+        <div className="mx-auto w-full max-w-450">
+          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="mx-auto mb-20 max-w-4xl text-center"
+            className="mx-auto mb-12 max-w-7xl text-center lg:mb-14"
           >
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:border-[#a3ff12]/20 dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
               <ShieldCheck size={16} />
@@ -218,60 +338,62 @@ export function CertificationSection() {
             </p>
           </motion.div>
 
-          {/* Certification Grid — Enhanced Animations */}
+          {/* Filter tabs */}
+          <div className="mb-10 flex justify-center">
+            <div
+              role="group"
+              aria-label="Filter certifications"
+              className="inline-flex rounded-full border border-slate-200 bg-white/70 p-1.5 backdrop-blur dark:border-white/10 dark:bg-white/[0.05]"
+            >
+              {filters.map((f) => {
+                const active = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter(f.id)}
+                    className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12] ${
+                      active
+                        ? "text-white dark:text-slate-950"
+                        : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="cert-filter-pill"
+                        className="absolute inset-0 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative flex items-center gap-2">
+                      {f.label}
+                      <span
+                        className={`text-xs tabular-nums ${
+                          active ? "opacity-80" : "text-slate-400 dark:text-slate-500"
+                        }`}
+                      >
+                        {countFor(f.id)}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Grid */}
           <motion.div
-            variants={gridVariants}
-            initial={reduce ? "show" : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10"
+            layout
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
           >
-            {certs.map((c) => {
-              return (
-                <motion.div key={`${c.title}-${c.subtitle}`} variants={cardVariants}>
-                  <TiltCard className="group relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-sm transition-all duration-500 hover:border-blue-300 hover:shadow-2xl dark:border-white/10 dark:bg-[#0c1022] dark:hover:border-blue-500/50 lg:min-h-[400px] lg:p-12">
-                    
-                    {/* Hover Gradient Background */}
-                    <div className="absolute inset-0 z-0 translate-y-full bg-gradient-to-br from-blue-600 to-indigo-700 transition-transform duration-500 ease-in-out group-hover:translate-y-0 dark:from-blue-700 dark:to-indigo-800" />
-
-                    {/* Subtle Glow behind logo */}
-                    <div className="absolute top-10 z-0 h-40 w-40 rounded-full bg-white/20 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:bg-white/30" />
-
-                    {/* Inner Container for 3D pop effect */}
-                    <div className="relative z-10 flex flex-col items-center" style={{ transform: "translateZ(30px)" }}>
-                      
-                      {/* Logo Image Container — Spring Animation */}
-                      <motion.div
-                        whileHover={reduce ? undefined : { scale: 1.1, rotate: [0, -5, 5, 0] }}
-                        transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                        className="mb-8 flex h-28 w-28 items-center justify-center rounded-3xl bg-white p-4 shadow-lg transition-colors duration-500 group-hover:bg-white/10 dark:bg-white/5 dark:shadow-none sm:h-32 sm:w-32"
-                      >
-                        <Image
-                          src={c.image}
-                          alt={`${c.title} ${c.subtitle}`}
-                          width={100}
-                          height={100}
-                          className="h-full w-full object-contain"
-                        />
-                      </motion.div>
-
-                      {/* Text Content — Slide up on hover */}
-                      <motion.h3 
-                        className="text-2xl font-bold leading-tight tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-white dark:text-white sm:text-3xl"
-                        whileHover={reduce ? undefined : { y: -4 }}
-                      >
-                        {c.title}
-                        <span className="mt-3 block text-base font-semibold text-slate-500 transition-colors duration-300 group-hover:text-blue-100 dark:text-slate-400 sm:text-lg">
-                          {c.subtitle}
-                        </span>
-                      </motion.h3>
-                    </div>
-                  </TiltCard>
-                </motion.div>
-              );
-            })}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visible.map((c, i) => (
+                <CertCard key={`${c.title}-${c.subtitle}`} cert={c} index={i} />
+              ))}
+            </AnimatePresence>
           </motion.div>
-        </Container>
+        </div>
       </motion.section>
     </div>
   );

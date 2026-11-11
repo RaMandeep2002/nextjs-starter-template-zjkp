@@ -53,18 +53,21 @@ export default function Hero() {
         {/* ---------- Background ---------- */}
         <motion.div
           aria-hidden="true"
-          className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity"
-          style={{ backgroundImage: "url('/images/hero-1.jpg')" }}
+          className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat opacity-60"
+          style={{
+            backgroundImage:
+              "url('https://html.rometheme.net/luminex/demos/bitelo/image/img-42.jpg')",
+          }}
           initial={{ scale: reduce ? 1 : 1.15 }}
           animate={{ scale: ready || reduce ? 1 : 1.15 }}
           transition={{ duration: 2.4, ease: EASE }}
         />
         {/* Dark overlay to match the reference image's deep black */}
-        <div
+        {/* <div
           aria-hidden="true"
           className="absolute inset-0 -z-20 bg-gradient-to-b from-[#0b1220]/95 via-[#0b1220]/90 to-[#0b1220]"
-        />
-        <DriftBlob className="pointer-events-none absolute -left-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#3F56F1]/20 blur-[130px]" />
+        /> */}
+        {/* <DriftBlob className="pointer-events-none absolute -left-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#3F56F1]/20 blur-[130px]" /> */}
 
         {/* ---------- Main Content Layout ---------- */}
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-6 pb-20 pt-32 sm:px-10 sm:pt-40 lg:px-16">
@@ -138,7 +141,7 @@ export default function Hero() {
                     className="hidden sm:block"
                   >
                     <Asterisk
-                      className="size-[clamp(2rem,5vw,5rem)] text-[#a3ff12]"
+                      className="size-[clamp(2rem,5vw,5rem)] text-[#00e5ff]"
                       strokeWidth={3}
                     />
                   </motion.span>
@@ -146,7 +149,7 @@ export default function Hero() {
                   {/* Gradient text */}
                   <MaskLine
                     index={1}
-                    className="bg-gradient-to-b from-white via-white to-[#a3ff12] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(163,255,18,0.2)]"
+                    className="bg-gradient-to-b from-white via-white to-[#00e5ff] bg-clip-text text-transparent"
                   >
                     digital advantage.
                   </MaskLine>
@@ -180,14 +183,19 @@ export default function Hero() {
           <Link
             href="#services"
             aria-label="Scroll to services"
-            className={`group flex size-20 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#a3ff12] hover:bg-white/5 sm:size-28 rounded-full lg:size-32 ${focusRing}`}
+            className={`group relative flex size-20 flex-col items-center justify-center gap-1 rounded-full border border-white/20 text-white transition-all duration-300 hover:border-[#00e5ff] hover:bg-white/5 hover:shadow-[0_0_30px_-5px_rgba(0,229,255,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-28 sm:gap-2 lg:size-32 ${focusRing}`}
           >
             <motion.span
-              animate={reduce ? undefined : { y: [0, 10, 0] }}
+              animate={reduce ? undefined : { y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="flex flex-col items-center gap-1"
             >
+              <span className="text-xs font-medium uppercase tracking-widest sm:text-sm">
+                Services
+              </span>
               <ArrowDown
-                className="size-8 text-white/50 transition-colors group-hover:text-[#a3ff12] sm:size-12"
+                aria-hidden="true"
+                className="size-6 text-white/50 transition-colors duration-300 group-hover:text-[#00e5ff] sm:size-8 lg:size-9"
                 strokeWidth={1.5}
               />
             </motion.span>

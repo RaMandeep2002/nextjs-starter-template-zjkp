@@ -1,3 +1,5 @@
+"use client";
+
 import { Quote, Star } from "lucide-react";
 import { Container, Eyebrow } from "../layout/layoutsection";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +12,7 @@ const testimonials = [
       "They made a complicated transformation feel clear, collaborative, and completely manageable.",
     author: "Sarah Jenkins",
     role: "VP of Operations, TechFlow",
+    tag: "Transformation",
   },
   {
     id: 2,
@@ -17,6 +20,7 @@ const testimonials = [
       "The new Zoho architecture saved our sales team 20+ hours a week. The ROI was visible within the first month.",
     author: "Marcus Chen",
     role: "Director of Sales, Apex Dynamics",
+    tag: "Zoho",
   },
   {
     id: 3,
@@ -24,6 +28,7 @@ const testimonials = [
       "Our Next.js storefront loads instantly now. We saw a 34% jump in conversion rate just from the speed improvements alone.",
     author: "Elena Rodriguez",
     role: "Founder, Bloom & Co.",
+    tag: "Web Development",
   },
   {
     id: 4,
@@ -31,6 +36,7 @@ const testimonials = [
       "The custom Salesforce CPQ integration was flawless. No more manual quotes, no more data errors. Just pure efficiency.",
     author: "David Alaba",
     role: "Enterprise Architect, NovaCorp",
+    tag: "Salesforce",
   },
   {
     id: 5,
@@ -38,92 +44,89 @@ const testimonials = [
       "Finding a partner who understands both the technical architecture and the business strategy is rare. SRG delivered on both fronts.",
     author: "Priya Sharma",
     role: "Chief Digital Officer, Horizon Group",
+    tag: "Strategy",
   },
 ];
 
-// Split into two rows for the marquee effect
-const row1 = [
-  ...testimonials.slice(3),
-  ...testimonials.slice(3),
-  ...testimonials.slice(3),
+type Testimonial = (typeof testimonials)[number];
+
+const avatarGradients = [
+  "from-[#3F56F1] to-[#7b8cff]",
+  "from-[#22d3ee] to-[#3F56F1]",
+  "from-[#f472b6] to-[#fb923c]",
+  "from-[#a3ff12] to-[#4ade80]",
+  "from-[#facc15] to-[#f97316]",
 ];
-// const row2 = [
-//   ...testimonials.slice(3),
-//   ...testimonials.slice(3),
-//   ...testimonials.slice(3),
-// ];
+
+/* One "half" is long enough to fill wide screens. The track is the half
+   repeated twice, so translating by -50% loops with no visible jump. */
+const half = [...testimonials, ...testimonials];
+const rowA = [...half, ...half];
+const rowB = [...[...testimonials].reverse(), ...[...testimonials].reverse()];
+const rowBTrack = [...rowB, ...rowB];
 
 export default function TestimonialsMarquee() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  // Track whether we're on a mobile viewport.
-  // Starts as `null` so we can distinguish "not yet measured"
-  // from "measured and it's mobile".
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
-
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
-
     const update = () => setIsMobile(mq.matches);
-    update(); // set on first render
-
-    // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
+    update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Hooks must run unconditionally, so always call them.
-  // But we neutralize the values when on mobile.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 30,
     mass: 0.4,
   });
 
-  // On mobile → constant 1 (no scaling). Otherwise → the animated values.
   const scale = useTransform(
     smoothProgress,
     [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
+    isMobile ? [1, 1, 1] : [0.9, 1, 0.9],
   );
-
   const opacity = useTransform(
     smoothProgress,
     [0, 0.25, 0.75, 1],
     isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
   );
-
   const borderRadius = useTransform(
     smoothProgress,
     [0, 0.5, 1],
     isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
   );
 
-  // While we don't yet know the viewport (SSR / first paint),
-  // render with no animation to avoid a flash on mobile.
   const shouldAnimate = isMobile === false;
+
   return (
     <div ref={sectionRef} className="relative">
-      {" "}
       <motion.section
         style={
           shouldAnimate
             ? { scale, opacity, borderRadius }
             : { borderRadius: "2.5rem" }
         }
-        className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24"
+        className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
       >
         {/* Background decoration */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[600px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.04] blur-3xl dark:bg-blue-500/[0.02]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-[#3F56F1]/10 blur-[110px] dark:bg-[#3F56F1]/25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-[380px] w-[380px] rounded-full bg-[#a3ff12]/10 blur-[110px] dark:bg-[#a3ff12]/[0.07]"
+        />
 
         <Container>
-          {/* Section Header */}
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-14 max-w-3xl text-center lg:mb-16">
             <Eyebrow>Client perspective</Eyebrow>
             <h2 className="mt-4 font-display text-3xl font-black tracking-tight text-slate-950 dark:text-white sm:text-4xl md:text-5xl">
               Trusted by teams who demand{" "}
@@ -131,41 +134,46 @@ export default function TestimonialsMarquee() {
                 excellence.
               </span>
             </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
+              Hover any card to pause the scroll and take your time reading.
+            </p>
           </div>
         </Container>
 
-        {/* Marquee Container */}
-        <div className="relative flex w-full flex-col gap-6 overflow-hidden py-4 p-2">
-          {/* Left/Right linear Fades for the background color */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-[#f7f8fb] to-transparent dark:from-slate-950" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-[#f7f8fb] to-transparent dark:from-slate-950" />
-
-          {/* Top Row - Scrolls Left */}
-          <div className="group flex overflow-hidden">
-            <div className="flex w-max animate-marquee-left gap-6 pr-6 group-hover:[animation-play-state:paused]">
-              {row1.map((testimonial, i) => (
+        {/* Marquee area.
+            Hovering (or keyboard-focusing) any card pauses BOTH rows,
+            the hovered card lifts, and the rest dim slightly. */}
+        <div
+          className="marquee-area group/marquee relative flex w-full flex-col gap-6 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          aria-label="Client testimonials"
+        >
+          {/* Row 1: scrolls left */}
+          <div className="flex overflow-hidden">
+            <div className="animate-marquee-left flex w-max gap-6 pr-6 group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]">
+              {rowA.map((t, i) => (
                 <TestimonialCard
-                  key={`row1-${testimonial.id}-${i}`}
-                  data={testimonial}
+                  key={`a-${t.id}-${i}`}
+                  data={t}
+                  hidden={i >= testimonials.length}
                 />
               ))}
             </div>
           </div>
 
-          {/* Bottom Row - Scrolls Right */}
-          {/* <div className="group flex overflow-hidden">
-            <div className="flex w-max animate-marquee-right gap-6 pr-6 group-hover:[animation-play-state:paused]">
-              {row2.map((testimonial, i) => (
+          {/* Row 2: scrolls right */}
+          <div className="flex overflow-hidden">
+            <div className="animate-marquee-right flex w-max gap-6 pr-6 group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]">
+              {rowBTrack.map((t, i) => (
                 <TestimonialCard
-                  key={`row2-${testimonial.id}-${i}`}
-                  data={testimonial}
+                  key={`b-${t.id}-${i}`}
+                  data={t}
+                  hidden
                 />
               ))}
             </div>
-          </div> */}
+          </div>
         </div>
 
-        {/* Tailwind CSS Keyframes for the Marquee */}
         <style jsx>{`
           @keyframes marquee-left {
             from {
@@ -184,10 +192,19 @@ export default function TestimonialsMarquee() {
             }
           }
           :global(.animate-marquee-left) {
-            animation: marquee-left 40s linear infinite;
+            animation: marquee-left 60s linear infinite;
           }
           :global(.animate-marquee-right) {
-            animation: marquee-right 45s linear infinite;
+            animation: marquee-right 70s linear infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            :global(.animate-marquee-left),
+            :global(.animate-marquee-right) {
+              animation: none;
+            }
+            :global(.marquee-area) {
+              overflow-x: auto;
+            }
           }
         `}</style>
       </motion.section>
@@ -195,35 +212,64 @@ export default function TestimonialsMarquee() {
   );
 }
 
-function TestimonialCard({ data }: { data: (typeof testimonials)[0] }) {
-  return (
-    <div className="relative flex w-[320px] shrink-0 flex-col justify-between rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200/60 transition-all hover:-translate-y-1 hover:shadow-md dark:bg-slate-900 dark:ring-white/10 sm:w-[400px] sm:p-10">
-      <Quote className="absolute right-6 top-6 h-8 w-8 text-slate-100 transition-colors group-hover:text-blue-100 dark:text-white/5 dark:group-hover:text-white/10" />
+function TestimonialCard({
+  data,
+  hidden = false,
+}: {
+  data: Testimonial;
+  hidden?: boolean;
+}) {
+  const gradient = avatarGradients[(data.id - 1) % avatarGradients.length];
 
-      <div>
-        <div className="mb-4 flex gap-1 text-amber-400">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} size={16} fill="currentColor" />
-          ))}
+  return (
+    <article
+      tabIndex={hidden ? -1 : 0}
+      aria-hidden={hidden || undefined}
+      className="group/card relative flex w-[320px] shrink-0 cursor-default flex-col justify-between overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/80 p-7 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#3F56F1]/40 hover:shadow-[0_24px_50px_-20px_rgba(63,86,241,0.35)] focus-visible:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] group-hover/marquee:opacity-50 hover:!opacity-100 dark:border-white/[0.08] dark:bg-white/[0.04] dark:hover:border-[#a3ff12]/40 dark:hover:shadow-[0_24px_50px_-20px_rgba(163,255,18,0.25)] dark:focus-visible:outline-[#a3ff12] sm:w-[400px] sm:p-9"
+    >
+      {/* Hover glow */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[#3F56F1]/0 blur-3xl transition-colors duration-500 group-hover/card:bg-[#3F56F1]/20 dark:group-hover/card:bg-[#a3ff12]/15"
+      />
+
+      <Quote
+        aria-hidden="true"
+        className="absolute right-7 top-7 h-9 w-9 text-slate-200 transition-colors duration-300 group-hover/card:text-[#3F56F1]/30 dark:text-white/[0.07] dark:group-hover/card:text-[#a3ff12]/30"
+      />
+
+      <div className="relative">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
+            ))}
+          </div>
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+            {data.tag}
+          </span>
         </div>
-        <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+
+        <p className="mt-5 text-[17px] leading-relaxed text-slate-800 dark:text-slate-200">
           “{data.quote}”
         </p>
       </div>
 
-      <div className="mt-8 flex items-center gap-3 border-t border-slate-100 pt-6 dark:border-white/5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700 dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+      <div className="relative mt-8 flex items-center gap-3.5 border-t border-slate-200/80 pt-6 dark:border-white/[0.08]">
+        <div
+          className={`flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${gradient} text-base font-bold text-white ring-2 ring-white dark:ring-[#080d1a]`}
+        >
           {data.author.charAt(0)}
         </div>
-        <div>
-          <div className="text-sm font-bold text-slate-900 dark:text-white">
+        <div className="min-w-0">
+          <div className="truncate text-sm font-bold text-slate-900 dark:text-white">
             {data.author}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+          <div className="truncate text-xs text-slate-500 dark:text-slate-400">
             {data.role}
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

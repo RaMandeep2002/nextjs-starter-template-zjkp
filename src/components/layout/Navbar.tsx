@@ -28,7 +28,6 @@ import {
   motion,
   AnimatePresence,
   useScroll,
-  useSpring,
   useMotionValueEvent,
   useReducedMotion,
   type Variants,
@@ -60,57 +59,17 @@ type Menu = {
 };
 
 const zohoLinks: MenuLink[] = [
-  {
-    label: "Zoho One",
-    href: "/zoho/zoho-one",
-    desc: "One suite for every team",
-    icon: Layers,
-  },
-  {
-    label: "Zoho CRM",
-    href: "/zoho/zoho-crm",
-    desc: "Pipelines that keep moving",
-    icon: Users,
-  },
-  {
-    label: "Zoho Creator",
-    href: "/zoho/zoho-creator",
-    desc: "Custom low-code apps",
-    icon: Code2,
-  },
-  {
-    label: "Zoho Analytics",
-    href: "/zoho/zoho-analytics",
-    desc: "Dashboards and reports",
-    icon: BarChart3,
-  },
-  {
-    label: "Zoho Books",
-    href: "/zoho/zoho-books",
-    desc: "Accounting made simple",
-    icon: Calculator,
-  },
+  { label: "Zoho One", href: "/zoho/zoho-one", desc: "One suite for every team", icon: Layers },
+  { label: "Zoho CRM", href: "/zoho/zoho-crm", desc: "Pipelines that keep moving", icon: Users },
+  { label: "Zoho Creator", href: "/zoho/zoho-creator", desc: "Custom low-code apps", icon: Code2 },
+  { label: "Zoho Analytics", href: "/zoho/zoho-analytics", desc: "Dashboards and reports", icon: BarChart3 },
+  { label: "Zoho Books", href: "/zoho/zoho-books", desc: "Accounting made simple", icon: Calculator },
 ];
 
 const salesforceLinks: MenuLink[] = [
-  {
-    label: "Sales Cloud",
-    href: "/salesforce/sales-cloud",
-    desc: "Forecasts and automation",
-    icon: TrendingUp,
-  },
-  {
-    label: "Service Cloud",
-    href: "/salesforce/service-cloud",
-    desc: "Connected customer support",
-    icon: Headphones,
-  },
-  {
-    label: "Marketing Cloud",
-    href: "/salesforce/marketing-cloud",
-    desc: "Journeys and campaigns",
-    icon: Megaphone,
-  },
+  { label: "Sales Cloud", href: "/salesforce/sales-cloud", desc: "Forecasts and automation", icon: TrendingUp },
+  { label: "Service Cloud", href: "/salesforce/service-cloud", desc: "Connected customer support", icon: Headphones },
+  { label: "Marketing Cloud", href: "/salesforce/marketing-cloud", desc: "Journeys and campaigns", icon: Megaphone },
 ];
 
 type NavEntry =
@@ -158,10 +117,10 @@ const NAV: NavEntry[] = [
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const ctaClasses =
-  "group inline-flex h-12 items-center justify-between gap-3 rounded-full bg-[#3F56F1] py-1 pl-6 pr-1 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#3347d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] dark:focus-visible:outline-[#a3ff12]";
+  "group inline-flex h-14 items-center justify-between gap-3 rounded-full bg-[#3F56F1] py-1 pl-7 pr-1.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#3347d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] dark:focus-visible:outline-[#a3ff12]";
 
 const ctaIconClasses =
-  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45 dark:bg-black/10";
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45 dark:bg-black/10";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
@@ -187,14 +146,13 @@ const rise: Variants = {
 };
 
 /* =====================================================
-   NAVBAR
+   NAVBAR  (always visible, blurs on scroll)
    ===================================================== */
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [announceDismissed, setAnnounceDismissed] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
@@ -206,26 +164,16 @@ export function Navbar() {
   const themeReady = isClient && resolvedTheme !== undefined;
   const dark = themeReady && resolvedTheme === "dark";
 
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 28,
-    restDelta: 0.001,
-  });
+  const { scrollY } = useScroll();
 
-  /* Smart header: hide when scrolling down, return when scrolling up */
+  /* Only track "scrolled" state. The header never hides. */
   useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 24);
-    if (y < 120 || y < prev - 4) setHidden(false);
-    else if (y > prev + 4 && y > 240) setHidden(true);
   });
 
-  const shouldHide = hidden && !reduce && !open && mega === null;
   const showAnnouncement = !!ANNOUNCEMENT && !announceDismissed && !scrolled;
 
-  /* Close menus on route change — render-time state adjustment
-     (no setState-in-effect cascade). */
+  /* Close menus on route change (render-time state adjustment). */
   const [stateRoute, setStateRoute] = useState(pathname);
   if (stateRoute !== pathname) {
     setStateRoute(pathname);
@@ -271,10 +219,9 @@ export function Navbar() {
     <>
       <motion.header
         initial={reduce ? false : { y: -24, opacity: 0 }}
-        animate={{ y: shouldHide ? "-130%" : 0, opacity: 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: EASE }}
-        onFocusCapture={() => setHidden(false)}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-10"
       >
         {/* Announcement pill (collapses once the page scrolls) */}
         <AnimatePresence initial={false}>
@@ -286,11 +233,12 @@ export function Navbar() {
           )}
         </AnimatePresence>
 
+        {/* Main bar: taller + wider, and frosted glass once the page scrolls */}
         <div
-          className={`relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 rounded-full border px-3 backdrop-blur-2xl transition-all duration-500 ease-out sm:px-4 ${
+          className={`relative mx-auto flex w-full max-w-[1680px] items-center justify-between gap-6 rounded-full border px-4 transition-all duration-500 ease-out sm:px-6 ${
             scrolled
-              ? "h-16 border-slate-200/80 bg-white/90 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.18)] dark:border-white/[0.08] dark:bg-[#0c1022]/90 dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.7)]"
-              : "h-[72px] border-slate-200/60 bg-white/95 shadow-[0_4px_24px_-16px_rgba(15,23,42,0.12)] dark:border-white/[0.06] dark:bg-[#0c1022]/80 dark:shadow-[0_4px_24px_-16px_rgba(0,0,0,0.5)]"
+              ? "h-[84px] border-slate-200/60 bg-white/55 shadow-[0_12px_40px_-14px_rgba(15,23,42,0.25)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.1] dark:bg-[#0c1022]/50 dark:shadow-[0_12px_40px_-14px_rgba(0,0,0,0.8)]"
+              : "h-[92px] border-slate-200/60 bg-white/90 shadow-[0_4px_24px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-white/[0.06] dark:bg-[#0c1022]/75 dark:shadow-[0_4px_24px_-16px_rgba(0,0,0,0.5)]"
           }`}
         >
           {/* Decorative layer, clipped to the pill only so the mega menu can overflow */}
@@ -298,17 +246,12 @@ export function Navbar() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
           >
-            <span className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/20" />
-            <span className="absolute -left-16 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#a3ff12]/[0.08]" />
-            {/* Scroll progress hairline */}
-            {/* <motion.span
-              style={{ scaleX: progress }}
-              className="absolute inset-x-10 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#3F56F1] to-[#a3ff12]"
-            /> */}
+            <span className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/20" />
+            <span className="absolute -left-16 top-1/2 h-36 w-36 -translate-y-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#a3ff12]/[0.08]" />
           </span>
 
           {/* Logo */}
-          <div className="shrink-0 pl-2 sm:pl-3">
+          <div className="shrink-0 pl-2 sm:pl-4">
             <Logo />
           </div>
 
@@ -324,7 +267,7 @@ export function Navbar() {
               const isMenu = "menu" in entry;
               const menuOpen = mega === entry.id;
 
-              const itemClasses = `relative z-10 inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors duration-200 ${focusRing} ${
+              const itemClasses = `relative z-10 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors duration-200 ${focusRing} ${
                 active || menuOpen
                   ? "text-[#3F56F1] dark:text-[#a3ff12]"
                   : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
@@ -348,7 +291,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-hover"
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-slate-100 dark:bg-white/[0.07]"
+                      className="absolute inset-0 rounded-full bg-slate-900/[0.06] dark:bg-white/[0.08]"
                       transition={
                         reduce
                           ? { duration: 0 }
@@ -370,7 +313,7 @@ export function Navbar() {
                     >
                       {entry.label}
                       <ChevronDown
-                        size={15}
+                        size={16}
                         className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}
                       />
                     </button>
@@ -419,12 +362,12 @@ export function Navbar() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <ThemeToggle dark={dark} ready={themeReady} onClick={toggleTheme} />
             <Link href="/contact" className={ctaClasses}>
               <span>Get a free consultation</span>
               <span className={ctaIconClasses}>
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={20} />
               </span>
             </Link>
           </div>
@@ -437,9 +380,9 @@ export function Navbar() {
               onClick={() => setOpen(true)}
               aria-label="Open navigation"
               aria-expanded={open}
-              className={`flex h-11 w-11 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-colors hover:bg-[#3347d1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] ${focusRing}`}
+              className={`flex h-12 w-12 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-colors hover:bg-[#3347d1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] ${focusRing}`}
             >
-              <Menu size={21} />
+              <Menu size={22} />
             </button>
           </div>
         </div>
@@ -521,7 +464,7 @@ export function Navbar() {
                 >
                   <span>Get a free consultation</span>
                   <span className={ctaIconClasses}>
-                    <ArrowUpRight size={18} />
+                    <ArrowUpRight size={20} />
                   </span>
                 </Link>
 
@@ -623,10 +566,10 @@ function ThemeToggle({
       type="button"
       onClick={onClick}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 ${focusRing}`}
+      className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 ${focusRing}`}
     >
       {!ready ? (
-        <span className="h-[18px] w-[18px]" aria-hidden />
+        <span className="h-5 w-5" aria-hidden />
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -637,7 +580,7 @@ function ThemeToggle({
             transition={{ duration: 0.25, ease: EASE }}
             className="flex"
           >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
           </motion.span>
         </AnimatePresence>
       )}
@@ -664,9 +607,9 @@ function MegaMenu({
       animate={{ opacity: 1, y: 0 }}
       exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
       transition={{ duration: 0.2, ease: EASE }}
-      className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4"
+      className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-5"
     >
-      <div className="grid w-[min(620px,90vw)] grid-cols-[1.4fr_1fr] gap-2 rounded-[2rem] border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#141827] dark:shadow-black/40">
+      <div className="grid w-[min(680px,90vw)] grid-cols-[1.4fr_1fr] gap-2 rounded-[2rem] border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#141827] dark:shadow-black/40">
         {/* Links */}
         <div className="p-2">
           <div className="px-3 pb-2 pt-2">
@@ -739,7 +682,7 @@ function MegaMenu({
           <Link
             href={feature.href}
             onClick={onNavigate}
-            className={`group/cta relative mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-[#a3ff12] pl-5 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]`}
+            className="group/cta relative mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-[#a3ff12] pl-5 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]"
           >
             {feature.cta}
             <span className="grid size-9 place-items-center rounded-full bg-slate-950 text-white transition-transform duration-300 group-hover/cta:rotate-45">

@@ -49,7 +49,12 @@ export default function AboutSection() {
       };
 
   return (
-    <section className="relative isolate m-3 overflow-hidden rounded-[2rem] bg-slate-50 py-20 dark:bg-slate-950 sm:m-5 sm:py-28">
+    <section className="relative isolate m-3 overflow-hidden lg:rounded-[2rem] md:rounded-2xl rounded-none  bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
+      {/* className="relative isolate mx-auto my-8 overflow-hidden lg:rounded-[2rem] md:rounded-2xl rounded-none  bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24" */}
+
+            <div className="pointer-events-none absolute -top-10 left-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tight text-black/[0.03] dark:text-white/[0.03] sm:text-[18rem] md:text-[24rem]">
+            About Us
+          </div>
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial="hidden"
