@@ -3,7 +3,13 @@
 import { BadgeCheck, ShieldCheck } from "lucide-react";
 import { Container } from "../layout/layoutsection";
 import Image from "next/image";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import {
   AnimatePresence,
   motion,
@@ -27,10 +33,11 @@ const certs: {
   {
     title: "Zoho",
     subtitle: "Advanced Partner",
-    image: "https://personal1234-development.zohostratus.in/advancedpartner.png",
+    image:
+      "https://personal1234-development.zohostratus.in/advancedpartner.png",
     brand: "zoho",
   },
-    {
+  {
     title: "Zoho",
     subtitle: "AI Enabled Partner",
     image:
@@ -82,7 +89,11 @@ const certs: {
 
 const brandMeta: Record<Brand, { label: string; dot: string; glow: string }> = {
   zoho: { label: "Zoho", dot: "#E42527", glow: "rgba(228,37,39,0.20)" },
-  salesforce: { label: "Salesforce", dot: "#00A1E0", glow: "rgba(0,161,224,0.24)" },
+  salesforce: {
+    label: "Salesforce",
+    dot: "#00A1E0",
+    glow: "rgba(0,161,224,0.24)",
+  },
 };
 
 type Filter = "all" | Brand;
@@ -159,7 +170,11 @@ function CertCard({
       layout={reduce ? false : "position"}
       initial={reduce ? false : { opacity: 0, y: 36, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      exit={reduce ? undefined : { opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+      exit={
+        reduce
+          ? undefined
+          : { opacity: 0, scale: 0.94, transition: { duration: 0.2 } }
+      }
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, ease: EASE, delay: (index % 4) * 0.08 }}
     >
@@ -273,7 +288,8 @@ export function CertificationSection() {
   );
   const shouldAnimate = isMobile === false;
 
-  const visible = filter === "all" ? certs : certs.filter((c) => c.brand === filter);
+  const visible =
+    filter === "all" ? certs : certs.filter((c) => c.brand === filter);
   const countFor = (f: Filter) =>
     f === "all" ? certs.length : certs.filter((c) => c.brand === f).length;
 
@@ -309,7 +325,7 @@ export function CertificationSection() {
           Certified
         </div>
 
-        <div className="mx-auto w-full max-w-450">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -363,14 +379,20 @@ export function CertificationSection() {
                       <motion.span
                         layoutId="cert-filter-pill"
                         className="absolute inset-0 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
                       />
                     )}
                     <span className="relative flex items-center gap-2">
                       {f.label}
                       <span
                         className={`text-xs tabular-nums ${
-                          active ? "opacity-80" : "text-slate-400 dark:text-slate-500"
+                          active
+                            ? "opacity-80"
+                            : "text-slate-400 dark:text-slate-500"
                         }`}
                       >
                         {countFor(f.id)}
