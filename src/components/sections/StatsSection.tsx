@@ -223,10 +223,12 @@ export default function StatsSection() {
   ];
 
   return (
-    <div ref={sectionRef} className="relative m-3">
+    <div 
+    // ref={sectionRef} 
+    className="relative m-3">
       <motion.section
         aria-labelledby="stats-heading"
-        style={shouldAnimate ? { scale, opacity } : undefined}
+        // style={shouldAnimate ? { scale, opacity } : undefined}
         className="relative isolate overflow-hidden rounded-[2.5rem] bg-[#080d1a] px-6 py-20 text-white sm:px-12 sm:py-28 lg:px-20 lg:py-32"
       >
 

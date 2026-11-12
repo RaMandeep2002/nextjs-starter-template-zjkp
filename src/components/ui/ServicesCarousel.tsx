@@ -242,16 +242,18 @@ export function ServicesCarousel() {
   const shouldAnimate = isMobile === false;
 
   return (
-    <div ref={sectionRef} className="relative">
+    <div 
+    // ref={sectionRef} 
+    className="relative">
       <motion.section
         id="services"
         aria-labelledby="services-heading"
         className="scroll-mt-4 p-3 sm:p-5"
-        style={
-          shouldAnimate
-            ? { scale, opacity, borderRadius }
-            : { borderRadius: "2.5rem" }
-        }
+        // style={
+        //   shouldAnimate
+        //     ? { scale, opacity, borderRadius }
+        //     : { borderRadius: "2.5rem" }
+        // }
       >
         <div className="relative isolate overflow-hidden rounded-[2rem]  bg-[#f7f5f0] py-20 dark:bg-[#090d1c] sm:py-24 lg:py-32">
           <div  aria-hidden="true"

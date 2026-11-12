@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Service } from "@/data/services";
 import FinalCta from "./FinalCTA";
+import { Section } from "../ui/Section";
 
 /**
  * Optional extra content. Add any of these to your Service data and the
@@ -502,15 +503,11 @@ export function ServiceTemplate({
       {/* =========================================================
           10. FINAL CTA
       ========================================================= */}
-      <div className="px-2 pb-4 pt-2 sm:px-4">
-        <section className="rounded-3xl py-16 dark:bg-[#090d18] sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
-            <Reveal>
-              <FinalCta />
-            </Reveal>
-          </div>
-        </section>
-      </div>
+      <Section className="px-3 pb-8 pt-6 sm:px-5">
+        <div>
+          <FinalCta />
+        </div>
+      </Section>
     </div>
   );
 }

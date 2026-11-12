@@ -76,33 +76,26 @@ export default function ContactPage() {
         {/* =====================================================
             1. HERO: headline + quick contact channels
         ===================================================== */}
-        <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#3F56F1] pb-40 pt-36 text-white sm:pb-48 sm:pt-44">
-          <div
-            className="absolute inset-0 -z-20 bg-cover bg-center opacity-25"
-            style={{ backgroundImage: "url('/images/hero-1.jpg')" }}
-            aria-hidden="true"
-          />
+        <section className="relative isolate overflow-hidden rounded-[2rem] pb-40 pt-36 text-white sm:pb-48 sm:pt-44">
+          
           {/* Soft glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#a3ff12]/25 blur-[130px]"
+            className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat opacity-60"
+           style={{
+            backgroundImage:
+              "url('https://html.rometheme.net/luminex/demos/bitelo/image/img-42.jpg')",
+          }}
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#0b1220]/50 blur-[120px]"
-          />
+            {/* <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#a3ff12]/25 blur-[130px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#0b1220]/50 blur-[120px]"
+            /> */}
           {/* Fine grid */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 opacity-[0.1]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-              maskImage: "radial-gradient(ellipse at 20% 20%, black 10%, transparent 70%)",
-              WebkitMaskImage: "radial-gradient(ellipse at 20% 20%, black 10%, transparent 70%)",
-            }}
-          />
 
           <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
             <Reveal>

@@ -293,13 +293,15 @@ export function CertificationSection() {
     f === "all" ? certs.length : certs.filter((c) => c.brand === f).length;
 
   return (
-    <div ref={sectionRef} className="relative">
+    <div 
+    // ref={sectionRef}
+     className="relative">
       <motion.section
-        style={
-          shouldAnimate
-            ? { scale, opacity, borderRadius }
-            : { borderRadius: "2.5rem" }
-        }
+        // style={
+        //   shouldAnimate
+        //     ? { scale, opacity, borderRadius }
+        //     : { borderRadius: "2.5rem" }
+        // }
         className="relative isolate mx-auto my-8 overflow-hidden bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
       >
         {/* Background: fading dot grid + glows */}
