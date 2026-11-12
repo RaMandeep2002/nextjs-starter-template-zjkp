@@ -1,7 +1,6 @@
 "use client";
 
 import { BadgeCheck, ShieldCheck } from "lucide-react";
-import { Container } from "../layout/layoutsection";
 import Image from "next/image";
 import {
   useEffect,
@@ -41,7 +40,7 @@ const certs: {
     title: "Zoho",
     subtitle: "AI Enabled Partner",
     image:
-      "https://personal1234-development.zohostratus.in/zoho-ai-enabled-partner-badge.png",
+      "https://personal1234-development.zohostratus.in/zoho-ai-enabled-partner-badge%20%281%29.png",
     brand: "zoho",
   },
   {
@@ -54,7 +53,7 @@ const certs: {
     title: "Zoho CRM",
     subtitle: "Certified Administrator",
     image:
-      "https://personal1234-development.zohostratus.in/crm-removebg-preview%20%281%29.png",
+      "https://personal1234-development.zohostratus.in/crm%20%281%29.png",
     brand: "zoho",
   },
   {
