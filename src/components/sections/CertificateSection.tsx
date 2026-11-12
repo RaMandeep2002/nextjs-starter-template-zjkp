@@ -302,7 +302,7 @@ export function CertificationSection() {
         //     ? { scale, opacity, borderRadius }
         //     : { borderRadius: "2.5rem" }
         // }
-        className="relative isolate mx-auto my-8 overflow-hidden bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
+         className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
       >
         {/* Background: fading dot grid + glows */}
         <div
