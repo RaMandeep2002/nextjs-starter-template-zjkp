@@ -178,7 +178,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className={`group flex items-center gap-3 rounded-xl ${focusRing}`}
+                    className={`group flex items-center gap-3 rounded-full ${focusRing}`}
                   >
                     <IconChip>
                       <Mail size={16} />
@@ -247,7 +247,7 @@ export function Footer() {
 /* ---------------- Pieces ---------------- */
 function IconChip({ children }: { children: ReactNode }) {
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[#a3ff12]">
+    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-[#a3ff12]">
       {children}
     </span>
   );

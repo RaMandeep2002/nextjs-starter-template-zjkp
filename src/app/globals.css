@@ -2581,3 +2581,27 @@ html {
 .services-swiper .swiper-wrapper {
   align-items: stretch;
 } 
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+ 
+/* IMPORTANT: your globals.css has `html { scroll-behavior: smooth; }`.
+   Left alone, the browser smooths on top of Lenis and the scroll feels
+   laggy or jittery. This turns the native one off only while Lenis runs. */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+ 
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+ 
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+ 
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
