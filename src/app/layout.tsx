@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Script from "next/script";
+
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/data/site-config";
-import { SplashScreen } from "@/components/layout/SplashScreen"; // Import the splash screen
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import { CustomCursor } from "@/components/customeCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{ children: ReactNode }>) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -49,23 +52,51 @@ export default function RootLayout({
     email: siteConfig.email,
     telephone: siteConfig.phoneIndia,
     sameAs: Object.values(siteConfig.socials),
-  };
+  } as const;
 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        {/* JSON-LD structured data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-<script type="text/javascript" id="zohoapptics">var d=document,s=d.createElement("script");s.type="text/javascript";s.id="zohoappticsscript";s.defer=!0;s.src="https://apptics.zoho.in/sdk/web/v1/60095813756/1103000000002060/init?aaID=1103000000002065";var t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);window.appticsReady=function(s){var e=window.apptics__asyncalls=window.apptics__asyncalls||[];window.appticsReadyStatus?(s&&e.push(s),e.forEach(s=>s&&s()),window.apptics__asyncalls=null):s&&e.push(s)};</script>
+
+        {/* Zoho Apptics analytics */}
+        <Script id="zohoapptics" strategy="afterInteractive">
+          {`
+            (function () {
+              var d = document,
+                  s = d.createElement("script");
+              s.type = "text/javascript";
+              s.id = "zohoappticsscript";
+              s.defer = true;
+              s.src = "https://apptics.zoho.in/sdk/web/v1/60095813756/1103000000002060/init?aaID=1103000000002065";
+              var t = d.getElementsByTagName("script")[0];
+              t.parentNode.insertBefore(s, t);
+              window.appticsReady = function (cb) {
+                var e = window.apptics__asyncalls = window.apptics__asyncalls || [];
+                if (window.appticsReadyStatus) {
+                  cb && e.push(cb);
+                  e.forEach(function (fn) { fn && fn(); });
+                  window.apptics__asyncalls = null;
+                } else {
+                  cb && e.push(cb);
+                }
+              };
+            })();
+          `}
+        </Script>
+
         <ThemeProvider>
-          {/* Add SplashScreen here */}
           <SplashScreen />
           <CustomCursor />
-          <SiteShell><SmoothScroll>{children}</SmoothScroll></SiteShell>
+          <SiteShell>
+            <SmoothScroll>{children}</SmoothScroll>
+          </SiteShell>
         </ThemeProvider>
       </body>
-    </html> 
+    </html>
   );
 }
