@@ -65,7 +65,7 @@ export default function TextMarquee() {
   return (
     <section
       aria-label="Our expertise: Zoho, Salesforce, Web Development, Custom Apps"
-      className="relative isolate w-full overflow-hidden border-y border-slate-200 bg-white py-14 dark:border-white/[0.06] dark:bg-[#070a14] sm:py-20 rounded-2xl"
+      className="relative isolate w-full overflow-hidden border-y border-slate-200 bg-white py-14 dark:border-white/[0.06] dark:bg-[#070a14] sm:py-20"
     >
       {/* Infinite dot-grid pattern, faded toward the edges */}
       <div
