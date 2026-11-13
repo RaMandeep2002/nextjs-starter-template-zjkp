@@ -81,7 +81,7 @@ const certs: {
     title: "Salesforce",
     subtitle: "Advanced Administrator",
     image:
-      "https://personal1234-development.zohostratus.in/image_1_-removebg-preview.png",
+      "https://personal1234-development.zohostratus.in/image%281%29%20%281%29.png",
     brand: "salesforce",
   },
 ];
