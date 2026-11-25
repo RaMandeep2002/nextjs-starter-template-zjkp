@@ -1,0 +1,232 @@
+"use client";
+
+/* Homepage motion kit.
+   Every effect plays once, animates only transform, opacity or clip-path,
+   uses one easing curve, and is skipped for reduced-motion users. */
+
+import { Children, isValidElement, useRef, type ReactNode } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+import { EASE } from "@/components/sections/home-ui";
+import { useSplashReady } from "@/components/Motions";
+
+const VIEWPORT = { once: true, margin: "0px 0px -12% 0px" } as const;
+
+/* ------------------------------------------------------------------
+   Headline: words rise out of a mask, one after another.
+   Children can mix plain strings with elements such as <Serif>;
+   strings are split into words, elements rise as one piece.
+------------------------------------------------------------------ */
+const headingParent: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.045 } },
+};
+
+const word: Variants = {
+  hidden: { y: "110%" },
+  show: { y: "0%", transition: { duration: 0.7, ease: EASE } },
+};
+
+function Mask({ children }: { children: ReactNode }) {
+  return (
+    // pb/-mb keep descenders and the serif italic from being clipped
+    <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
+      <motion.span variants={word} className="inline-block">
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+function splitWords(children: ReactNode): ReactNode[] {
+  const out: ReactNode[] = [];
+  Children.forEach(children, (child, i) => {
+    if (typeof child === "string") {
+      child
+        .split(/(\s+)/)
+        .filter(Boolean)
+        .forEach((part, j) => {
+          out.push(/^\s+$/.test(part) ? " " : <Mask key={`${i}-${j}`}>{part}</Mask>);
+        });
+    } else if (isValidElement(child)) {
+      out.push(<Mask key={i}>{child}</Mask>);
+    }
+  });
+  return out;
+}
+
+export function Heading({
+  as = "h2",
+  id,
+  className,
+  children,
+  onLoad = false,
+}: {
+  as?: "h1" | "h2";
+  id?: string;
+  className?: string;
+  children: ReactNode;
+  /** Play on page load (after the splash) instead of on scroll. */
+  onLoad?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const ready = useSplashReady();
+  const Tag = as === "h1" ? motion.h1 : motion.h2;
+
+  if (reduce) {
+    const Plain = as;
+    return (
+      <Plain id={id} className={className}>
+        {children}
+      </Plain>
+    );
+  }
+
+  const trigger = onLoad
+    ? { animate: ready ? "show" : "hidden" }
+    : { whileInView: "show", viewport: VIEWPORT };
+
+  return (
+    <Tag id={id} className={className} variants={headingParent} initial="hidden" {...trigger}>
+      {splitWords(children)}
+    </Tag>
+  );
+}
+
+/* ------------------------------------------------------------------
+   Stagger: children fade and rise 16px in turn as the group enters.
+------------------------------------------------------------------ */
+const groupVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
+
+export function Stagger({
+  as = "div",
+  className,
+  children,
+}: {
+  as?: "div" | "ul" | "ol" | "dl";
+  className?: string;
+  children: ReactNode;
+}) {
+  const reduce = useReducedMotion();
+  const Comp = motion[as];
+  return (
+    <Comp
+      className={className}
+      variants={groupVariants}
+      initial={reduce ? "show" : "hidden"}
+      whileInView="show"
+      viewport={VIEWPORT}
+    >
+      {children}
+    </Comp>
+  );
+}
+
+export function Item({
+  as = "div",
+  className,
+  children,
+}: {
+  as?: "div" | "li";
+  className?: string;
+  children: ReactNode;
+}) {
+  const Comp = motion[as];
+  return (
+    <Comp variants={itemVariants} className={className}>
+      {children}
+    </Comp>
+  );
+}
+
+/* ------------------------------------------------------------------
+   Rise: one element fades and rises 16px when it enters.
+------------------------------------------------------------------ */
+export function Rise({
+  className,
+  children,
+  delay = 0,
+}: {
+  className?: string;
+  children: ReactNode;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.6, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------
+   ClipReveal: a photo uncovers from the bottom edge up.
+------------------------------------------------------------------ */
+export function ClipReveal({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      viewport={VIEWPORT}
+      transition={{ duration: 1, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------
+   ScrollSettle: the element starts slightly smaller and tilted back,
+   and settles flat as it scrolls toward the middle of the screen.
+------------------------------------------------------------------ */
+export function ScrollSettle({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.35"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [8, 0]);
+
+  return (
+    <div ref={ref} className={className} style={{ perspective: 1600 }}>
+      <motion.div style={reduce ? undefined : { scale, rotateX, transformOrigin: "50% 0%" }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}

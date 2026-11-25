@@ -4,7 +4,8 @@ import type { CSSProperties } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const YELLOW = "#FFD84D";
+/* The one accent marks progress through the steps. */
+const ACCENT = "var(--srg-brand)";
 
 /* Each step lights up in turn, then the rail fills toward the next one.
    Plays once when the list scrolls into view. */
@@ -78,7 +79,7 @@ export function ProcessSteps({
                     custom={i}
                     variants={railY}
                     className="block size-full origin-top"
-                    style={{ backgroundColor: YELLOW }}
+                    style={{ backgroundColor: ACCENT }}
                   />
                 </span>
                 <span
@@ -89,21 +90,21 @@ export function ProcessSteps({
                     custom={i}
                     variants={railX}
                     className="block size-full origin-left"
-                    style={{ backgroundColor: YELLOW }}
+                    style={{ backgroundColor: ACCENT }}
                   />
                 </span>
               </>
             )}
 
-            {/* Node: neutral ring underneath, yellow fill on top */}
+            {/* Node: neutral ring underneath, accent fill on top */}
             <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-line bg-sheet font-mono text-sm tabular-nums text-fg-3">
               {String(i + 1).padStart(2, "0")}
               <motion.span
                 aria-hidden="true"
                 custom={i}
                 variants={nodeFill}
-                className="absolute inset-[-1px] grid place-items-center rounded-full font-mono text-sm font-medium tabular-nums text-[#111111]"
-                style={{ backgroundColor: YELLOW }}
+                className="absolute inset-[-1px] grid place-items-center rounded-full font-mono text-sm font-medium tabular-nums text-white"
+                style={{ backgroundColor: ACCENT }}
               >
                 {String(i + 1).padStart(2, "0")}
               </motion.span>
