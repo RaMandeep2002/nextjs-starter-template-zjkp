@@ -20,11 +20,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import {
   AnimatedBar,
   CountUp,
-  DriftBlob,
-  Float,
   HeroItem,
   HeroStagger,
-  ImageReveal,
   Lift,
   StaggerGroup,
   StaggerItem,
@@ -94,29 +91,6 @@ const pillars = [
   },
 ];
 
-/* const team = [
-  {
-    name: "Rahul Sharma",
-    role: "Founder & CEO",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    name: "Priya Mehta",
-    role: "Head of Strategy",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    name: "Arjun Singh",
-    role: "Lead Developer",
-    img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    name: "Neha Kapoor",
-    role: "Design Director",
-    img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600",
-  },
-]; */
-
 const testimonials = [
   {
     quote:
@@ -132,168 +106,122 @@ const testimonials = [
   },
 ];
 
-/* const clients = [
-  "Northwind",
-  "Brightpath",
-  "Lumina",
-  "Orbitly",
-  "Cedar & Co",
-  "Vertex",
-]; */
-
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen p-3 transition-colors duration-500 sm:p-5">
-      <div className="relative isolate mx-auto max-w-560 overflow-hidden">
+    <div className="min-h-screen p-2 transition-colors duration-500 sm:p-4 lg:p-5">
+      <div className="relative isolate mx-auto overflow-hidden">
         {/* =====================================================
             1. PAGE BANNER — breadcrumb + title + overlapping images
         ===================================================== */}
-        <section className="relative overflow-hidden rounded-[2rem] bg-[#0b1220] pb-40 pt-36 text-white sm:pt-44">
-          <DriftBlob className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/30 blur-[120px]" />
-          <DriftBlob className="pointer-events-none absolute -bottom-40 left-0 h-[26rem] w-[26rem] rounded-full bg-[#a3ff12]/10 blur-[120px]" />
-
-          <Container className="relative z-10">
-            <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-              <div>
-                <HeroStagger>
-                  <HeroItem>
-                    <Reveal>
-                      <nav
-                        aria-label="Breadcrumb"
-                        className="flex items-center gap-2 text-sm text-slate-300"
-                      >
-                        <Link
-                          href="/"
-                          className={`rounded-full hover:text-white ${focusRing}`}
-                        >
-                          Home
-                        </Link>
-                        <span className="opacity-40">/</span>
-                        <span className="font-semibold text-white">
-                          About us
-                        </span>
-                      </nav>
-                    </Reveal>
-                  </HeroItem>
-                  <HeroItem>
-                    <Reveal delay={0.1}>
-                      <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-                        Technology is better when it feels human.
-                      </h1>
-                    </Reveal>
-                  </HeroItem>
-                  <HeroItem>
-                    <Reveal delay={0.2}>
-                      <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-                        We are a team of strategists, makers and technologists
-                        helping businesses turn complexity into productive
-                        momentum.
-                      </p>
-                    </Reveal>
-                  </HeroItem>
-                </HeroStagger>
-
-                <Reveal delay={0.3}>
-                  <div className="mt-10 flex flex-wrap items-center gap-5">
-                    <Lift>
-                      <Link
-                        href="/contact"
-                        className={`group inline-flex h-14 items-center gap-3 rounded-full bg-[#a3ff12] py-1 pl-7 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] ${focusRing}`}
-                      >
-                        Work with us
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white transition-transform duration-300 group-hover:rotate-45">
-                          <ArrowUpRight size={18} />
-                        </span>
-                      </Link>
-                    </Lift>
-                  </div>
-                </Reveal>
-              </div>
-
-              {/* Image composition */}
-              <Reveal delay={0.15}>
-                <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-                  <ImageReveal
-                    parallax={30}
-                    className="relative ml-auto aspect-[4/4.4] w-[80%] overflow-hidden rounded-[2rem] border border-white/10 bg-slate-800"
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-[#0b0d14] text-white dark:border dark:border-white/10">
+          <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 pb-28 pt-16 sm:px-10 sm:pb-36 sm:pt-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20 lg:px-12 lg:pb-44 lg:pt-28">
+            {/* Text */}
+            <HeroStagger>
+              <HeroItem>
+                <nav
+                  aria-label="Breadcrumb"
+                  className="flex flex-wrap items-center gap-2 text-sm text-white/60"
+                >
+                  <Link
+                    href="/"
+                    className={`rounded transition-colors duration-150 hover:text-white ${focusRing}`}
                   >
+                    Home
+                  </Link>
+                  <span aria-hidden="true" className="text-white/30">
+                    /
+                  </span>
+                  <span aria-current="page" className="text-white">
+                    About us
+                  </span>
+                </nav>
+              </HeroItem>
+
+              <HeroItem>
+                <h1 className="mt-8 max-w-[16ch] text-balance text-[40px] font-medium leading-[1.05] tracking-[-0.025em] sm:text-[56px] lg:text-[64px] lg:tracking-[-0.03em]">
+                  Technology is better when it feels human
+                </h1>
+              </HeroItem>
+
+              <HeroItem>
+                <p className="mt-6 max-w-[34rem] text-pretty text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+                  We are a team of strategists, makers and technologists
+                  helping businesses turn complexity into productive momentum.
+                </p>
+              </HeroItem>
+
+              <HeroItem>
+                <div className="mt-10 flex flex-wrap items-center gap-3">
+                  {/* Same yellow pill as the service pages */}
+                  <Link
+                    href="/contact"
+                    className={`group inline-flex h-12 items-center justify-between gap-4 rounded-full bg-[#FFD84D] py-1 pl-6 pr-1.5 text-[15px] font-medium text-[#111111] transition-colors duration-300 hover:bg-[#FFCB1F] ${focusRing}`}
+                  >
+                    <span>Work with us</span>
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[#FFD84D] transition-transform duration-300 group-hover:rotate-45">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </Link>
+                  <a
+                    href="#story"
+                    className={`inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-medium text-white transition-colors duration-300 hover:bg-white/10 ${focusRing}`}
+                  >
+                    Our story
+                  </a>
+                </div>
+              </HeroItem>
+            </HeroStagger>
+
+            {/* Visual: one photo, no stacked or floating extras */}
+            <HeroStagger>
+              <HeroItem>
+                <figure>
+                  <div className="relative aspect-[4/3.2] overflow-hidden rounded-[20px] border border-white/10 bg-[#11141c]">
                     <Image
-                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
-                      alt="Team collaborating"
+                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1400"
+                      alt="The team working together around a table"
                       fill
                       priority
-                      sizes="(min-width: 1024px) 32rem, 80vw"
+                      sizes="(min-width: 1024px) 44rem, 92vw"
                       className="object-cover"
                     />
-                  </ImageReveal>
-                  <ImageReveal className="absolute -bottom-10 left-0 aspect-square w-[44%] overflow-hidden rounded-3xl border-[6px] border-[#0b1220] bg-slate-800 shadow-2xl">
-                    <Image
-                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600"
-                      alt="Team meeting"
-                      fill
-                      sizes="(min-width: 1024px) 14rem, 40vw"
-                      className="object-cover"
-                    />
-                  </ImageReveal>
-
-                  {/* Rating badge — uses Float (pops in + slow bob) */}
-                  <Float
-                    delay={0.2}
-                    className="absolute right-[-0.5rem] top-8 hidden rounded-2xl bg-white p-4 text-slate-950 shadow-xl sm:block"
-                  >
-                    <div className="flex gap-0.5 text-[#d4af37]">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={14}
-                          fill="currentColor"
-                          strokeWidth={0}
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-1 text-2xl font-black">4.9/5</p>
-                    <p className="text-xs text-slate-500">
-                      Client satisfaction
-                    </p>
-                  </Float>
-                </div>
-              </Reveal>
-            </div>
-          </Container>
+                  </div>
+                </figure>
+              </HeroItem>
+            </HeroStagger>
+          </div>
         </section>
 
         {/* =====================================================
             2. COUNTER BAR — overlaps the banner
         ===================================================== */}
-        <div className="relative z-20 -mt-24 px-3 sm:px-8">
+        <div className="relative z-20 -mt-16 px-2 sm:-mt-24 sm:px-8">
           <StaggerGroup
             as="dl"
-            className="mx-auto grid max-w-6xl grid-cols-2 overflow-hidden rounded-3xl border border-black/5 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#11111a] dark:shadow-black/40 lg:grid-cols-4"
+            className="mx-auto grid max-w-6xl grid-cols-2 overflow-hidden rounded-2xl border border-black/5 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#11111a] dark:shadow-black/40 sm:rounded-3xl lg:grid-cols-4"
           >
             {stats.map((s, i) => (
               <StaggerItem
                 key={s.label}
-                className={`flex flex-col-reverse px-6 py-8 text-center sm:py-10 ${
-                  i > 0
-                    ? "lg:border-l lg:border-black/5 dark:lg:border-white/10"
-                    : ""
-                } ${
+                className={`flex flex-col-reverse px-4 py-6 text-center sm:px-6 sm:py-8 lg:py-10 ${
                   i % 2 === 1
-                    ? "border-l border-black/5 dark:border-white/10 lg:border-l"
+                    ? "border-l border-black/5 dark:border-white/10"
                     : ""
                 } ${
-                  i > 1
-                    ? "border-t border-black/5 dark:border-white/10 lg:border-t-0"
-                    : ""
-                }`}
+                  i > 1 ? "border-t border-black/5 dark:border-white/10" : ""
+                } ${
+                  i === 0
+                    ? "lg:border-l-0"
+                    : "lg:border-l lg:border-black/5 dark:lg:border-white/10"
+                } ${i > 1 ? "lg:border-t-0" : ""}`}
               >
-                <dt className="mt-2 text-sm font-medium text-slate-600 dark:text-neutral-400">
+                <dt className="mt-1 text-xs font-medium text-slate-600 dark:text-neutral-400 sm:mt-2 sm:text-sm">
                   {s.label}
                 </dt>
-                <dd className="text-4xl font-bold tracking-tight text-[#3F56F1] dark:text-[#a3ff12] sm:text-5xl">
+                <dd className="text-2xl font-bold tracking-tight text-[#3F56F1] dark:text-[#a3ff12] sm:text-4xl lg:text-5xl">
                   <CountUp value={s.value} />
                 </dd>
               </StaggerItem>
@@ -304,16 +232,16 @@ export default function AboutPage() {
         {/* =====================================================
             3. WHO WE ARE — images, text, checklist, skill bars
         ===================================================== */}
-        <section id="story" className="scroll-mt-28 py-24 sm:py-32">
+        <section id="story" className="scroll-mt-28 py-16 sm:py-24 lg:py-32">
           <Container>
-            <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-28">
+            <div className="grid items-center gap-12 sm:gap-16 lg:grid-cols-2 lg:gap-28">
               <Reveal>
-                <div className="relative mx-auto w-full max-w-xl lg:mx-0">
+                <div className="relative mx-auto w-full max-w-md sm:max-w-xl lg:mx-0">
                   <div
-                    className="absolute -left-4 -top-4 h-3/4 w-3/4 rounded-[2rem] bg-[#3F56F1]/10 dark:bg-[#a3ff12]/10"
+                    className="absolute -left-3 -top-3 h-3/4 w-3/4 rounded-2xl bg-[#3F56F1]/10 dark:bg-[#a3ff12]/10 sm:-left-4 sm:-top-4 sm:rounded-[2rem]"
                     aria-hidden="true"
                   />
-                  <div className="relative aspect-[4/4.6] w-[85%] overflow-hidden rounded-[2rem] bg-slate-200 dark:bg-slate-800">
+                  <div className="relative aspect-[4/4.6] w-[85%] overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 sm:rounded-[2rem]">
                     <Image
                       src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=900"
                       alt="Our team at work"
@@ -322,9 +250,11 @@ export default function AboutPage() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="absolute -bottom-6 right-0 rounded-3xl bg-[#3F56F1] px-7 py-6 text-white shadow-xl dark:bg-[#a3ff12] dark:text-slate-950">
-                    <p className="text-5xl font-black leading-none">10+</p>
-                    <p className="mt-2 text-sm font-semibold">
+                  <div className="absolute -bottom-4 right-0 rounded-2xl bg-[#3F56F1] px-5 py-4 text-white shadow-xl dark:bg-[#a3ff12] dark:text-slate-950 sm:-bottom-6 sm:rounded-3xl sm:px-7 sm:py-6">
+                    <p className="text-3xl font-black leading-none sm:text-5xl">
+                      10+
+                    </p>
+                    <p className="mt-1 text-xs font-semibold sm:mt-2 sm:text-sm">
                       Years of digital excellence
                     </p>
                   </div>
@@ -332,23 +262,23 @@ export default function AboutPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div>
-                  <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                <div className="mt-6 lg:mt-0">
+                  <p className="text-xs font-semibold text-[#3F56F1] dark:text-[#a3ff12] sm:text-sm">
                     Who we are
                   </p>
-                  <h2 className="mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
+                  <h2 className="mt-2 text-2xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:mt-3 sm:text-3xl md:text-4xl lg:text-5xl">
                     Your one-stop destination for digital excellence.
                   </h2>
-                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:mt-6 sm:text-lg">
                     We pride ourselves on exceptional service and support. Our
                     experts are passionate about helping businesses reach their
                     goals, with personalised solutions that drive real growth.
                   </p>
 
-                  <div className="mt-8 space-y-5">
+                  <div className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
                     {skills.map((s, i) => (
                       <div key={s.label}>
-                        <div className="mb-2 flex items-center justify-between text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 sm:mb-2 sm:text-sm">
                           <span>{s.label}</span>
                           <span>{s.value}%</span>
                         </div>
@@ -358,7 +288,7 @@ export default function AboutPage() {
                           aria-valuenow={s.value}
                           aria-valuemin={0}
                           aria-valuemax={100}
-                          className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
+                          className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10 sm:h-2.5"
                         >
                           <AnimatedBar
                             value={s.value}
@@ -378,32 +308,35 @@ export default function AboutPage() {
         {/* =====================================================
             4. SERVICES — icon boxes
         ===================================================== */}
-        <Section className="py-4">
-          <div className="mx-3 rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:mx-5 sm:py-24">
+        <Section className="py-2 sm:py-4">
+          <div className="mx-2 rounded-2xl bg-[#f7f6f2] py-14 dark:bg-[#090d18] sm:mx-4 sm:rounded-[2rem] sm:py-20 md:mx-5 md:py-24 p-4">
             <Container>
               <SectionHeading
                 eyebrow="What we do"
                 title="Everything your business needs to grow online."
                 align="center"
               />
-              <div className="mt-14 grid gap-6 md:grid-cols-3">
+              <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3">
                 {services.map((s, i) => (
                   <Reveal key={s.title} delay={i * 0.08}>
                     <Lift className="h-full">
                       <Link
                         href={s.href}
-                        className={`group flex h-full flex-col rounded-3xl border border-black/5 bg-white p-8 transition-colors hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40 ${focusRing}`}
+                        className={`group flex h-full flex-col rounded-2xl border border-black/5 bg-white p-6 transition-colors hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40 sm:rounded-3xl sm:p-8 ${focusRing}`}
                       >
-                        <span className="grid size-14 place-items-center rounded-2xl bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
-                          <s.icon size={26} />
+                        <span className="grid size-12 place-items-center rounded-xl bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950 sm:size-14 sm:rounded-2xl">
+                          <s.icon
+                            size={22}
+                            className="sm:h-[26px] sm:w-[26px]"
+                          />
                         </span>
-                        <h3 className="mt-7 text-xl font-bold text-slate-950 dark:text-white">
+                        <h3 className="mt-5 text-lg font-bold text-slate-950 dark:text-white sm:mt-7 sm:text-xl">
                           {s.title}
                         </h3>
-                        <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-neutral-400">
+                        <p className="mt-2 flex-1 text-sm leading-7 text-slate-600 dark:text-neutral-400 sm:mt-3">
                           {s.text}
                         </p>
-                        <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12]">
+                        <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12] sm:mt-6">
                           Learn more
                           <ArrowRight
                             size={16}
@@ -422,22 +355,22 @@ export default function AboutPage() {
         {/* =====================================================
             5. VALUES
         ===================================================== */}
-        <Section className="py-24">
+        <Section className="py-16 sm:py-24">
           <Container>
             <SectionHeading
               eyebrow="What guides us"
               title="The right technology changes more than your tools."
               text="SRG Digi World started with a simple belief: businesses deserve better advice than a list of features. We get close to the work, understand what is holding a team back, and build a thoughtful path forward."
             />
-            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/10 sm:mt-14 sm:grid-cols-2 sm:rounded-3xl lg:grid-cols-4">
               {pillars.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.08}>
-                  <div className="bg-white p-8 dark:bg-[#0a0a0f]">
+                  <div className="h-full bg-white p-6 dark:bg-[#0a0a0f] sm:p-8">
                     <p.icon
-                      size={28}
-                      className="text-[#3F56F1] dark:text-[#a3ff12]"
+                      size={26}
+                      className="text-[#3F56F1] dark:text-[#a3ff12] sm:h-7 sm:w-7"
                     />
-                    <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">
+                    <h3 className="mt-4 text-lg font-bold text-slate-950 dark:text-white sm:mt-6">
                       {p.title}
                     </h3>
                     <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-neutral-400">
@@ -453,40 +386,40 @@ export default function AboutPage() {
         {/* =====================================================
             6. VISION — dark block with quote
         ===================================================== */}
-        <Section className="relative isolate mx-3 overflow-hidden rounded-[2rem] bg-[#0b1220] py-24 text-white sm:mx-5">
+        <Section className="relative isolate mx-2 overflow-hidden rounded-2xl bg-[#0b1220] py-16 text-white sm:mx-4 sm:rounded-[2rem] sm:py-24 md:mx-5 p-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full bg-[#3F56F1]/20 blur-[120px]"
+            className="pointer-events-none absolute -bottom-32 -left-20 h-[20rem] w-[20rem] rounded-full bg-[#3F56F1]/20 blur-[100px] sm:h-[26rem] sm:w-[26rem] sm:blur-[120px] lg:h-[30rem] lg:w-[30rem]"
           />
           <Container>
-            <div className="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+            <div className="relative grid items-center gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-24">
               <div>
-                <p className="text-sm font-semibold text-[#a3ff12]">
+                <p className="text-xs font-semibold text-[#a3ff12] sm:text-sm">
                   Our vision
                 </p>
-                <h2 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+                <h2 className="mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] sm:mt-4 sm:text-4xl md:text-5xl lg:text-6xl">
                   Make meaningful progress feel possible.
                 </h2>
 
                 <StaggerGroup
                   as="ul"
-                  className="mt-8 flex flex-wrap gap-3"
+                  className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3"
                 >
                   {["Simpler", "Relevant", "Transformative"].map((tag) => (
                     <StaggerItem key={tag}>
-                      <li className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-slate-200">
+                      <li className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-200 sm:px-5 sm:py-2 sm:text-sm">
                         {tag}
                       </li>
                     </StaggerItem>
                   ))}
                 </StaggerGroup>
               </div>
-              <figure className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-12">
+              <figure className="relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:rounded-3xl sm:p-8 md:p-12">
                 <Quote
-                  className="h-10 w-10 text-[#a3ff12]"
+                  className="h-8 w-8 text-[#a3ff12] sm:h-10 sm:w-10"
                   aria-hidden="true"
                 />
-                <blockquote className="mt-5 text-lg leading-relaxed text-slate-200 sm:text-xl">
+                <blockquote className="mt-4 text-base leading-relaxed text-slate-200 sm:mt-5 sm:text-lg lg:text-xl">
                   In the ever-changing digital landscape, we envision and
                   deliver solutions that simplify challenges for the user and
                   remain relevant. We wish to reinvent innovation by building
@@ -498,63 +431,21 @@ export default function AboutPage() {
         </Section>
 
         {/* =====================================================
-            7. TEAM — photo cards with hover contact bar
-        ===================================================== */}
-        {/* <Section className="py-24 sm:py-32">
-          <Container>
-            <SectionHeading
-              eyebrow="The people behind the progress"
-              title="Small enough to care. Experienced enough to deliver."
-              align="center"
-            />
-            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {team.map((m, i) => (
-                <Reveal key={m.name} delay={i * 0.08}>
-                  <article className="group">
-                    <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800">
-                      <Image
-                        src={m.img}
-                        alt={`${m.name}, ${m.role}`}
-                        fill
-                        sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 90vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between rounded-2xl bg-white/90 px-4 py-3 opacity-0 backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#11111a]/90">
-                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Get in touch</span>
-                        <Link
-                          href="/contact"
-                          aria-label={`Contact ${m.name}`}
-                          className={`grid size-9 place-items-center rounded-full bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950 ${focusRing}`}
-                        >
-                          <Mail size={16} />
-                        </Link>
-                      </div>
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-slate-950 dark:text-white">{m.name}</h3>
-                    <p className="text-sm text-slate-500 dark:text-neutral-400">{m.role}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </Container>
-        </Section> */}
-
-        {/* =====================================================
             8. TESTIMONIALS + CLIENT STRIP
         ===================================================== */}
-        <Section className="py-4">
-          <div className="mx-3 rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:mx-5 sm:py-24">
+        <Section className="py-2 sm:py-4">
+          <div className="mx-2 rounded-2xl bg-[#f7f6f2] py-14 dark:bg-[#090d18] sm:mx-4 sm:rounded-[2rem] sm:py-20 md:mx-5 md:py-24 p-8">
             <Container>
               <SectionHeading
                 eyebrow="Kind words"
                 title="What our clients say."
                 align="center"
               />
-              <div className="mt-14 grid gap-6 lg:grid-cols-2">
+              <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-2">
                 {testimonials.map((t, i) => (
                   <Reveal key={t.name} delay={i * 0.08}>
                     <Lift className="h-full">
-                      <figure className="h-full rounded-3xl border border-black/5 bg-white p-8 dark:border-white/10 dark:bg-[#11111a] sm:p-10">
+                      <figure className="h-full rounded-2xl border border-black/5 bg-white p-6 dark:border-white/10 dark:bg-[#11111a] sm:rounded-3xl sm:p-8 md:p-10">
                         <div
                           className="flex gap-0.5 text-[#d4af37]"
                           aria-label="5 out of 5 stars"
@@ -568,11 +459,11 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                        <blockquote className="mt-5 text-lg leading-relaxed text-slate-800 dark:text-slate-200">
+                        <blockquote className="mt-4 text-base leading-relaxed text-slate-800 dark:text-slate-200 sm:mt-5 sm:text-lg">
                           {t.quote}
                         </blockquote>
-                        <figcaption className="mt-6 flex items-center gap-3">
-                          <span className="grid size-11 place-items-center rounded-full bg-[#3F56F1] text-sm font-bold text-white dark:bg-[#a3ff12] dark:text-slate-950">
+                        <figcaption className="mt-5 flex items-center gap-3 sm:mt-6">
+                          <span className="grid size-10 place-items-center rounded-full bg-[#3F56F1] text-sm font-bold text-white dark:bg-[#a3ff12] dark:text-slate-950 sm:size-11">
                             {t.name[0]}
                           </span>
                           <span>
@@ -596,19 +487,19 @@ export default function AboutPage() {
         {/* =====================================================
             9. FINAL CTA
         ===================================================== */}
-        <Section className="px-3 pb-8 pt-6 sm:px-5">
+        <Section className="px-2 pb-6 pt-4 sm:px-4 sm:pb-8 sm:pt-6 md:px-5">
           <Container>
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#3F56F1] px-6 py-16 text-white sm:px-12 sm:py-20 lg:px-20 dark:bg-[#0b1220]">
+            <div className="relative overflow-hidden rounded-2xl bg-[#3F56F1] px-5 py-12 text-white dark:bg-[#0b1220] sm:rounded-[2rem] sm:px-8 sm:py-16 md:px-12 md:py-20 lg:px-20">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/10"
+                className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl dark:bg-[#a3ff12]/10 sm:h-80 sm:w-80"
               />
-              <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+              <div className="relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.4fr_1fr]">
                 <div>
-                  <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+                  <h2 className="text-2xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
                     Ready to build something that lasts?
                   </h2>
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-base lg:text-lg">
                     Tell us where you want to go and we will help you map the
                     route. No commitment, and we reply within 24 hours.
                   </p>
@@ -617,11 +508,12 @@ export default function AboutPage() {
                   <Lift>
                     <Link
                       href="/contact"
-                      className={`group inline-flex h-14 items-center gap-3 rounded-full bg-white py-1 pl-8 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100 ${focusRing}`}
+                      className={`group inline-flex h-12 items-center gap-2 rounded-full bg-white py-1 pl-6 pr-1 text-xs font-bold text-slate-950 transition-colors hover:bg-slate-100 sm:h-14 sm:gap-3 sm:pl-8 sm:text-sm ${focusRing}`}
                     >
                       Start a conversation
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-transform duration-300 group-hover:translate-x-0.5 dark:bg-[#a3ff12] dark:text-slate-950">
-                        <ArrowRight size={18} />
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-transform duration-300 group-hover:translate-x-0.5 dark:bg-[#a3ff12] dark:text-slate-950 sm:h-12 sm:w-12">
+                        <ArrowRight size={16} className="sm:hidden" />
+                        <ArrowRight size={18} className="hidden sm:block" />
                       </span>
                     </Link>
                   </Lift>

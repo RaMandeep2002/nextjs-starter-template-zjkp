@@ -1,15 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   animate,
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
   type Variants,
 } from "framer-motion";
 import { ArrowUpRight, BarChart3, Code2, Globe2, Settings } from "lucide-react";
@@ -175,42 +172,10 @@ function Figure({
 /* ---------------- Section ---------------- */
 export default function StatsSection() {
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLDivElement>(null);
 
   const p = reduce ? still : parent;
   const c = reduce ? still : child;
 
-  /* Mobile check */
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  /* Wrapper scroll animation (desktop only) */
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.4,
-  });
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.94, 1, 0.94],
-  );
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [0.6, 1, 1, 0.6],
-  );
-  const shouldAnimate = isMobile === false;
 
   /* Decorative chart data */
   const bars = [38, 52, 44, 66, 58, 82, 100];
@@ -223,12 +188,9 @@ export default function StatsSection() {
   ];
 
   return (
-    <div 
-    // ref={sectionRef} 
-    className="relative m-3">
+    <div className="relative m-3">
       <motion.section
         aria-labelledby="stats-heading"
-        // style={shouldAnimate ? { scale, opacity } : undefined}
         className="relative isolate overflow-hidden rounded-[2.5rem] bg-[#080d1a] px-6 py-20 text-white sm:px-12 sm:py-28 lg:px-20 lg:py-32"
       >
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ChangeEvent, FormEvent } from "react";
 import { useId, useState } from "react";
 import {
@@ -130,16 +131,19 @@ export default function CareersPage() {
   }
 
   return (
-    <div className="min-h-screen p-3 sm:p-5">
+    <div className="min-h-screen p-3 transition-colors duration-500">
       <div className="relative isolate mx-auto max-w-560 overflow-hidden">
         {/* =====================================================
             1. HERO — text left, open roles card right
         ===================================================== */}
         <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b1220] pb-20 pt-36 text-white sm:pb-28 sm:pt-44">
-          <div
-            className="absolute inset-0 -z-20 bg-cover bg-center opacity-25"
-            style={{ backgroundImage: "url('/images/hero-1.jpg')" }}
-            aria-hidden="true"
+          <Image
+            src="/images/hero-1.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="absolute inset-0 -z-20 object-cover object-center opacity-25"
           />
           <div
             aria-hidden="true"

@@ -1,6 +1,6 @@
 "use client";
 
-import { KeyboardEvent, useEffect, useRef, useState } from "react";
+import { KeyboardEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -21,9 +21,6 @@ import {
   motion,
   useReducedMotion,
   type Variants,
-  useScroll,
-  useTransform,
-  useSpring,
 } from "framer-motion";
 
 import "swiper/css";
@@ -187,73 +184,13 @@ export function ServicesCarousel() {
     document.getElementById(`services-tab-${tabs[next].id}`)?.focus();
   };
 
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  // Track whether we're on a mobile viewport.
-  // Starts as `null` so we can distinguish "not yet measured"
-  // from "measured and it's mobile".
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-
-    const update = () => setIsMobile(mq.matches);
-    update(); // set on first render
-
-    // Re-evaluate on breakpoint cross (e.g. rotating device, resizing)
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  // Hooks must run unconditionally, so always call them.
-  // But we neutralize the values when on mobile.
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.4,
-  });
-
-  // On mobile → constant 1 (no scaling). Otherwise → the animated values.
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.85, 1, 0.85],
-  );
-
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [1, 1, 1, 1],
-  );
-
-  const borderRadius = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
-  );
-
-  // While we don't yet know the viewport (SSR / first paint),
-  // render with no animation to avoid a flash on mobile.
-  const shouldAnimate = isMobile === false;
 
   return (
-    <div 
-    // ref={sectionRef} 
-    className="relative">
+    <div className="relative">
       <motion.section
         id="services"
         aria-labelledby="services-heading"
         className="scroll-mt-4 p-3 sm:p-5"
-        // style={
-        //   shouldAnimate
-        //     ? { scale, opacity, borderRadius }
-        //     : { borderRadius: "2.5rem" }
-        // }
       >
         <div className="relative isolate overflow-hidden rounded-[2rem]  bg-[#f7f5f0] py-20 dark:bg-[#090d1c] sm:py-24 lg:py-32">
           <div  aria-hidden="true"
@@ -292,7 +229,7 @@ export function ServicesCarousel() {
                   variants={c}
                   className="mt-6 max-w-4xl text-5xl font-bold leading-[1.02] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl"
                 >
-                  Services built around how you work.
+                  <span className="text-[#3F56F1]">Services</span> built around how you work.
                 </motion.h2>
               </div>
 

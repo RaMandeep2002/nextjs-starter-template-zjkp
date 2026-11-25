@@ -22,9 +22,18 @@ const focusRing =
 
 /* What happens after someone writes to us (placeholder wording, edit freely) */
 const nextSteps = [
-  { title: "We read your message", text: "A real person reviews every enquiry." },
-  { title: "We reply within 24 hours", text: "With questions or a suggested next step." },
-  { title: "We plan it together", text: "A short call to shape the right solution." },
+  {
+    title: "We read your message",
+    text: "A real person reviews every enquiry.",
+  },
+  {
+    title: "We reply within 24 hours",
+    text: "With questions or a suggested next step.",
+  },
+  {
+    title: "We plan it together",
+    text: "A short call to shape the right solution.",
+  },
 ];
 
 /* Placeholder FAQs, edit freely */
@@ -65,7 +74,7 @@ export default function ContactPage() {
       href: `https://wa.me/${siteConfig.whatsapp}`,
       icon: MessageCircle,
       label: "WhatsApp",
-      value: "Chat with us now",
+      value: "Message us on WhatsApp",
       external: true,
     },
   ];
@@ -76,77 +85,91 @@ export default function ContactPage() {
         {/* =====================================================
             1. HERO: headline + quick contact channels
         ===================================================== */}
-        <section className="relative isolate overflow-hidden rounded-[2rem] pb-40 pt-36 text-white sm:pb-48 sm:pt-44">
-          
-          {/* Soft glows */}
+        <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b0d14] text-white">
+          {/* Photo, dimmed */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat opacity-60"
-           style={{
-            backgroundImage:
-              "url('https://html.rometheme.net/luminex/demos/bitelo/image/img-42.jpg')",
-          }}
+            className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-50"
+            style={{
+              backgroundImage:
+                "url('https://html.rometheme.net/luminex/demos/bitelo/image/img-42.jpg')",
+            }}
           />
-            {/* <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#a3ff12]/25 blur-[130px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#0b1220]/50 blur-[120px]"
-            /> */}
-          {/* Fine grid */}
+          {/* One neutral tone shift: solid on the text side, lighter on the right */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d14] via-[#0b0d14]/85 to-[#0b0d14]/40"
+          />
 
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#a3ff12] opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[#a3ff12]" />
-                </span>
-                Replying within 24 hours
-              </span>
-            </Reveal>
+          {/* Bottom padding leaves room for the form card that overlaps the hero */}
+          <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 pb-28 pt-16 sm:px-10 sm:pb-36 sm:pt-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20 lg:px-16 lg:pb-44 lg:pt-28">
+            <div>
+              <Reveal>
+                <p className="inline-flex items-center gap-2 text-sm text-white/70">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4cc38a]" />
+                  Replying within 24 hours on working days
+                </p>
+              </Reveal>
 
-            <Reveal delay={0.08}>
-              <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-8xl">
-                Let&apos;s make something useful.
-              </h1>
-            </Reveal>
+              <Reveal delay={0.05}>
+                <h1 className="mt-6 max-w-[14ch] text-balance text-[40px] font-medium leading-[1.05] tracking-[-0.025em] sm:text-[56px] lg:text-[64px] lg:tracking-[-0.03em]">
+                  Let&apos;s make something useful
+                </h1>
+              </Reveal>
 
-            <Reveal delay={0.16}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80">
-                Tell us what you&apos;re working towards and we&apos;ll help you
-                find the clearest next step.
-              </p>
-            </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-6 max-w-[34rem] text-pretty text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+                  Tell us what you&apos;re working towards and we&apos;ll help you
+                  find the clearest next step.
+                </p>
+              </Reveal>
 
-            {/* Channels */}
-            <Reveal delay={0.24}>
-              <ul className="mt-12 grid gap-3 md:grid-cols-3">
-                {channels.map((c) => (
-                  <li key={c.label}>
-                    <a
-                      href={c.href}
-                      target={c.external ? "_blank" : undefined}
-                      rel={c.external ? "noopener noreferrer" : undefined}
-                      className={`group flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl transition-colors hover:bg-white/20 sm:p-5 focus-visible:outline-[#a3ff12] ${focusRing}`}
-                    >
-                      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#a3ff12] text-slate-950">
-                        <c.icon size={20} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm text-white/70">{c.label}</span>
-                        <span className="block truncate text-base font-semibold">{c.value}</span>
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className="shrink-0 text-white/60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12] motion-reduce:transition-none"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <Reveal delay={0.15}>
+                <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/55">
+                  <MapPin size={16} strokeWidth={1.5} className="text-white/40" />
+                  Chandigarh, India
+                  <span aria-hidden="true" className="text-white/25">·</span>
+                  Los Angeles, USA
+                </p>
+              </Reveal>
+            </div>
+
+            {/* Channels: one solid card, one row per way to reach us */}
+            <Reveal delay={0.1}>
+              <div className="rounded-[20px] border border-white/10 bg-[#11141c]/90 p-2">
+                <p className="px-4 pb-2 pt-4 text-sm font-medium text-white/60">
+                  Reach us directly
+                </p>
+                <ul className="divide-y divide-white/[0.06]">
+                  {channels.map((c) => (
+                    <li key={c.label}>
+                      <a
+                        href={c.href}
+                        target={c.external ? "_blank" : undefined}
+                        rel={c.external ? "noopener noreferrer" : undefined}
+                        className={`group flex items-center gap-4 rounded-xl px-4 py-4 transition-colors duration-150 hover:bg-white/[0.05] ${focusRing}`}
+                      >
+                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-white/10 text-white/70">
+                          <c.icon size={18} strokeWidth={1.5} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[13px] text-white/55">
+                            {c.label}
+                          </span>
+                          <span className="mt-0.5 block truncate text-base font-medium text-white">
+                            {c.value}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          size={18}
+                          strokeWidth={1.5}
+                          className="shrink-0 text-white/40 transition-[color,transform] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -154,7 +177,7 @@ export default function ContactPage() {
         {/* =====================================================
             2. FORM (overlaps hero) + OFFICES
         ===================================================== */}
-        <section className="relative z-10 -mt-24 sm:-mt-32">
+        <section className="relative z-10 -mt-16 sm:-mt-24">
           <div className="mx-auto grid max-w-[1400px] gap-6 px-2 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8 lg:px-10">
             {/* Form card */}
             <Reveal>
@@ -163,8 +186,8 @@ export default function ContactPage() {
                   Tell us about your project
                 </h2>
                 <p className="mt-3 max-w-md text-base leading-7 text-slate-600 dark:text-neutral-400">
-                  Share a few details and we&apos;ll come back with questions or a
-                  suggested next step.
+                  Share a few details and we&apos;ll come back with questions or
+                  a suggested next step.
                 </p>
                 <div className="mt-8">
                   <ContactForm />
@@ -197,25 +220,54 @@ export default function ContactPage() {
         {/* =====================================================
             3. WHAT HAPPENS NEXT: a real sequence, so numbered
         ===================================================== */}
-        <section className="mt-6 rounded-[2rem] bg-[#f7f5f0] py-14 dark:bg-[#090d1c] sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
-            <h2 className="max-w-2xl text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl">
+        <section className="relative mt-6 overflow-hidden rounded-[2rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-28">
+          {/* subtle ambient glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#a3ff12]/10"
+          />
+
+          <div className="relative mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+            {/* eyebrow */}
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-950/10 bg-white/60 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-neutral-300">
+              <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
+              How it works
+            </span>
+
+            <h2 className="mt-6 max-w-2xl text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-slate-950 text-balance dark:text-white sm:text-4xl lg:text-5xl">
               From first message to a clear plan
             </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 dark:text-neutral-400">
+              Three simple steps — no calls, no jargon. Just clarity on what
+              happens next.
+            </p>
 
-            <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            <ol className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
               {/* connecting line (desktop) */}
               <span
                 aria-hidden="true"
                 className="absolute left-[22px] right-[22px] top-[22px] hidden h-px bg-gradient-to-r from-[#3F56F1] via-[#3F56F1]/40 to-transparent dark:from-[#a3ff12] dark:via-[#a3ff12]/40 md:block"
               />
+
               {nextSteps.map((s, i) => (
-                <li key={s.title} className="relative">
-                  <span className="relative grid size-11 place-items-center rounded-full bg-[#3F56F1] text-sm font-bold text-white ring-8 ring-[#f7f5f0] dark:bg-[#a3ff12] dark:text-slate-950 dark:ring-[#090d1c]">
-                    {i + 1}
+                <li key={s.title} className="group relative">
+                  {/* step number */}
+                  <span className="relative z-10 grid size-11 place-items-center rounded-full bg-[#3F56F1] text-sm font-bold text-white ring-8 ring-[#f7f5f0] transition-transform duration-300 group-hover:scale-105 dark:bg-[#a3ff12] dark:text-slate-950 dark:ring-[#090d1c]">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">{s.title}</h3>
-                  <p className="mt-2 max-w-xs text-sm leading-6 text-slate-600 dark:text-neutral-400">{s.text}</p>
+
+                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 max-w-xs text-sm leading-6 text-slate-600 dark:text-neutral-400">
+                    {s.text}
+                  </p>
+
+                  {/* hover accent underline */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-4 block h-px w-10 bg-[#3F56F1] transition-all duration-300 group-hover:w-16 dark:bg-[#a3ff12]"
+                  />
                 </li>
               ))}
             </ol>
@@ -225,31 +277,47 @@ export default function ContactPage() {
         {/* =====================================================
             4. FAQ (native details/summary, no JS)
         ===================================================== */}
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-[1400px] gap-10 px-6 sm:px-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:px-14">
-            <div>
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl">
+        <section className="py-16 sm:py-24 lg:py-32">
+          <div className="mx-auto grid max-w-[1400px] gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.7fr] lg:gap-24 lg:px-14">
+            {/* Left: heading */}
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <span className="inline-flex items-center gap-2 rounded-full border border-slate-950/10 bg-white/60 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-neutral-300">
+                <span className="size-1.5 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]" />
+                FAQ
+              </span>
+
+              <h2 className="mt-6 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-slate-950 text-balance dark:text-white sm:text-5xl lg:text-6xl">
                 Before you write
               </h2>
-              <p className="mt-3 max-w-sm text-base leading-7 text-slate-600 dark:text-neutral-400">
-                Quick answers to what people ask us most.
+              <p className="mt-5 max-w-sm text-lg leading-8 text-slate-600 dark:text-neutral-400">
+                Quick answers to what people ask us most. Still curious?{" "}
+                <a
+                  href="#contact"
+                  className="font-semibold text-[#3F56F1] underline-offset-4 hover:underline dark:text-[#a3ff12]"
+                >
+                  Get in touch
+                </a>
+                .
               </p>
             </div>
 
+            {/* Right: accordion */}
             <div className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
               {faqs.map((f) => (
-                <details key={f.q} className="group py-5">
+                <details key={f.q} className="group py-6 sm:py-7">
                   <summary
-                    className={`flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg text-left text-lg font-semibold text-slate-950 marker:hidden dark:text-white [&::-webkit-details-marker]:hidden ${focusRing}`}
+                    className={`flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg text-left text-xl font-semibold text-slate-950 marker:hidden transition-colors duration-200 hover:text-[#3F56F1] dark:text-white dark:hover:text-[#a3ff12] sm:text-2xl [&::-webkit-details-marker]:hidden ${focusRing}`}
                   >
-                    {f.q}
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-black/10 text-[#3F56F1] transition-transform duration-300 group-open:rotate-45 dark:border-white/15 dark:text-[#a3ff12] motion-reduce:transition-none">
-                      <Plus size={18} />
+                    <span className="text-balance">{f.q}</span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-black/10 text-[#3F56F1] transition-all duration-300 group-open:rotate-45 group-open:border-[#3F56F1] group-open:bg-[#3F56F1] group-open:text-white dark:border-white/15 dark:text-[#a3ff12] dark:group-open:border-[#a3ff12] dark:group-open:bg-[#a3ff12] dark:group-open:text-slate-950 motion-reduce:transition-none">
+                      <Plus size={20} />
                     </span>
                   </summary>
-                  <p className="mt-3 max-w-xl pr-12 text-base leading-7 text-slate-600 dark:text-neutral-400">
-                    {f.a}
-                  </p>
+                  <div className="overflow-hidden">
+                    <p className="mt-5 max-w-2xl pr-14 text-lg leading-8 text-slate-600 dark:text-neutral-400">
+                      {f.a}
+                    </p>
+                  </div>
                 </details>
               ))}
             </div>
@@ -275,8 +343,12 @@ function Office({
           <MapPin size={20} />
         </span>
         <div className="min-w-0">
-          <h3 className="font-bold text-slate-950 dark:text-white">{office.name} office</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-neutral-400">{office.address}</p>
+          <h3 className="font-bold text-slate-950 dark:text-white">
+            {office.name} office
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-neutral-400">
+            {office.address}
+          </p>
         </div>
       </div>
       <iframe

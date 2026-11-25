@@ -1,206 +1,129 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ArrowDown, Asterisk } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { DriftBlob, HeroItem, HeroStagger, useSplashReady } from "../Motions";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { ArrowUpRight } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import Typewriter from "typewriter-effect";
+import { HeroItem, HeroStagger } from "../Motions";
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
 
-/* ---------------- Headline line (masked slide-up) ---------------- */
-const passthrough: Variants = { hidden: {}, show: {} };
+/* Phrases typed after "built around". The longest one reserves the width so
+   the centred line never shifts while letters are typed and deleted. */
+// Kept to similar lengths so the line fits beside "built around" at every width.
+const PHRASES = ["how you work", "how you sell", "how you serve", "how you grow"];
+const LONGEST = PHRASES.reduce((a, b) => (b.length > a.length ? b : a));
 
-function MaskLine({
-  children,
-  index,
-  className = "",
-}: {
-  children: ReactNode;
-  index: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-  const variants: Variants = reduce
-    ? { hidden: { y: "0%" }, show: { y: "0%" } }
-    : {
-        hidden: { y: "110%" },
-        show: {
-          y: "0%",
-          transition: { duration: 0.9, ease: EASE, delay: index * 0.12 },
-        },
-      };
-
-  return (
-    <span className="block overflow-hidden pb-2 sm:pb-4">
-      <motion.span className={`block ${className}`} variants={variants}>
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
+/* ---------- Hero ----------
+   Full-bleed. app/page.tsx pulls the page up under the transparent
+   navbar (-mt-32) and pt-32 here clears it, so the washes sit behind
+   the nav the way the page opens. */
 export default function Hero() {
   const reduce = useReducedMotion();
-  const ready = useSplashReady();
 
   return (
-    <section className="p-3 sm:p-5">
-      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-[#0b1220] py-16 text-white sm:py-24">
-        {/* ---------- Background ---------- */}
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat opacity-60"
-          style={{
-            backgroundImage:
-              "url('https://html.rometheme.net/luminex/demos/bitelo/image/img-42.jpg')",
-          }}
-          initial={{ scale: reduce ? 1 : 1.15 }}
-          animate={{ scale: ready || reduce ? 1 : 1.15 }}
-          transition={{ duration: 2.4, ease: EASE }}
-        />
-        {/* Dark overlay to match the reference image's deep black */}
-        {/* <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-gradient-to-b from-[#0b1220]/95 via-[#0b1220]/90 to-[#0b1220]"
-        /> */}
-        {/* <DriftBlob className="pointer-events-none absolute -left-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#3F56F1]/20 blur-[130px]" /> */}
+    <section className="relative isolate overflow-hidden bg-white/50 pt-32 dark:bg-[#08101d]/50 rounded-2xl p-4 m-4">
+      {/* Two soft washes: cool on the left, warm on the right. Static. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-[12%] top-[8%] h-[34rem] w-[52%] rounded-full bg-[#cdeaf8] blur-[110px] dark:bg-[#3F56F1]/20" />
+        <div className="absolute -right-[12%] top-[10%] h-[34rem] w-[52%] rounded-full bg-[#fbe9c6] blur-[110px] dark:bg-[#a3ff12]/[0.07]" />
+        {/* Fade into the page so the next section starts on plain white */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-white dark:to-[#08101d]" />
+      </div>
 
-        {/* ---------- Main Content Layout ---------- */}
-        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-6 pb-20 pt-32 sm:px-10 sm:pt-40 lg:px-16">
-          {/* Top Row: Eyebrow & Stats */}
-          <HeroStagger className="flex w-full flex-col justify-between gap-12 lg:flex-row lg:items-start">
-            {/* Top Left Eyebrow — Creative Redesign */}
-            <HeroItem>
-              <div className="group flex flex-col">
-                {/* Tiny brand mark & status */}
-                <div className="mb-4 flex items-center gap-2">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#a3ff12] opacity-75 motion-reduce:hidden" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-[#a3ff12]" />
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                    SRG DiGi World • Available
-                  </span>
-                </div>
-
-                {/* Main tagline with staggered text reveal */}
-                <h3 className="flex flex-col text-xl font-bold leading-[1.2] tracking-tight text-white sm:text-2xl">
-                  <span className="overflow-hidden">
-                    <motion.span
-                      className="block origin-left"
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-                    >
-                      Strategy. Design.
-                    </motion.span>
-                  </span>
-                  <span className="overflow-hidden">
-                    <motion.span
-                      className="block origin-left text-white/40"
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
-                    >
-                      Solution. Development.
-                    </motion.span>
-                  </span>
-                </h3>
-
-                {/* The "signature" underline */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1, ease: EASE, delay: 0.5 }}
-                  className="mt-5 h-px w-full origin-left bg-gradient-to-r from-[#a3ff12] via-white/20 to-transparent"
-                />
-              </div>
-            </HeroItem>
-          </HeroStagger>
-
-          {/* Middle: Massive Typography */}
-          <div className="relative mb-12 mt-16 flex flex-1 flex-col justify-center sm:mt-24">
-            <motion.div variants={passthrough}>
-              <h1 className="text-[clamp(1.75rem,6vw,5.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em] ">
-                <MaskLine index={0}>Architecting your</MaskLine>
-
-                <span className="flex items-center gap-4 lg:gap-8">
-                  {/* Rotating asterisk */}
-                  <motion.span
-                    aria-hidden="true"
-                    animate={reduce ? undefined : { rotate: 360 }}
-                    transition={{
-                      duration: 20,
-                      ease: "linear",
-                      repeat: Infinity,
-                    }}
-                    className="hidden sm:block"
-                  >
-                    <Asterisk
-                      className="size-[clamp(2rem,5vw,5rem)] text-[#00e5ff]"
-                      strokeWidth={3}
-                    />
-                  </motion.span>
-
-                  {/* Gradient text */}
-                  <MaskLine
-                    index={1}
-                    className="bg-gradient-to-b from-white via-white to-[#00e5ff] bg-clip-text text-transparent"
-                  >
-                    digital advantage.
-                  </MaskLine>
-                </span>
-              </h1>
-            </motion.div>
-          </div>
-
-          {/* Bottom Row: Description & Avatars */}
-          <HeroStagger className="mt-auto flex w-full flex-col justify-between gap-12 md:flex-row md:items-end">
-            {/* Description */}
-            <HeroItem>
-              <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
-                SRG Digi World sets up and customises Zoho and Salesforce, then
-                builds the websites and integrations around them, so your sales,
-                support and finance data live in one place.
-              </p>
-            </HeroItem>
-
-            {/* Avatar Stack */}
-          </HeroStagger>
-        </div>
-
-        {/* ---------- Absolute Scroll Arrow (Bottom Left) ---------- */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: ready || reduce ? 1 : 0, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 right-6 sm:bottom-12 sm:right-10 lg:right-16"
-        >
-          <Link
-            href="#services"
-            aria-label="Scroll to services"
-            className={`group relative flex size-20 flex-col items-center justify-center gap-1 rounded-full border border-white/20 text-white transition-all duration-300 hover:border-[#00e5ff] hover:bg-white/5 hover:shadow-[0_0_30px_-5px_rgba(0,229,255,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-28 sm:gap-2 lg:size-32 ${focusRing}`}
-          >
-            <motion.span
-              animate={reduce ? undefined : { y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="flex flex-col items-center gap-1"
-            >
-              <span className="text-xs font-medium uppercase tracking-widest sm:text-sm">
-                Services
+      <div className="mx-auto flex min-h-[min(calc(100svh-8rem),680px)] max-w-7xl flex-col items-center justify-center px-6 pb-24 pt-12 text-center sm:pt-16 lg:px-16">
+        <HeroStagger className="flex flex-col items-center">
+          <HeroItem>
+            <h1 className="text-balance font-display text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[#121212] dark:text-white">
+              {/* Screen readers get one stable sentence */}
+              <span className="sr-only">
+                Zoho and Salesforce, built around how you work
               </span>
-              <ArrowDown
-                aria-hidden="true"
-                className="size-6 text-white/50 transition-colors duration-300 group-hover:text-[#00e5ff] sm:size-8 lg:size-9"
-                strokeWidth={1.5}
-              />
-            </motion.span>
-          </Link>
-        </motion.div>
+              <span aria-hidden="true">
+                Zoho and Salesforce,
+                <br className="hidden sm:block" />{" "}
+                built around{" "}
+                <span className="relative inline-block text-left font-serif text-[1.08em] font-normal italic tracking-[-0.02em] text-[#3F56F1]">
+                  {/* Invisible longest phrase reserves the width */}
+                  <span className="invisible">{LONGEST}</span>
+                  <span className="absolute inset-0 whitespace-nowrap">
+                    {reduce ? (
+                      PHRASES[0]
+                    ) : (
+                      <Typewriter
+                        options={{
+                          strings: PHRASES,
+                          autoStart: true,
+                          loop: true,
+                          delay: 70,
+                          deleteSpeed: 40,
+                          pauseFor: 2200,
+                          cursor: "|",
+                        }}
+                      />
+                    )}
+                  </span>
+                </span>
+              </span>
+            </h1>
+          </HeroItem>
+
+          <HeroItem>
+            <p className="mx-auto mt-8 max-w-2xl text-pretty text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9 dark:text-slate-300">
+              We set up and customise Zoho and Salesforce, then build the
+              websites and integrations around them, so your sales, support and
+              finance data live in one place.
+            </p>
+          </HeroItem>
+
+          <HeroItem>
+            <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
+              <Link
+                href="/contact"
+                className={`group inline-flex h-14 items-center gap-6 rounded-full bg-[#3F56F1] pl-7 pr-2 text-base font-medium text-white transition-[background-color,transform] duration-200 hover:bg-[#3347d6] active:scale-[0.98] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] ${focusRing}`}
+              >
+                Talk to our team
+                <span className="grid size-10 place-items-center rounded-full bg-white text-[#121212] transition-transform duration-200 group-hover:rotate-45 dark:bg-slate-950 dark:text-white">
+                  <ArrowUpRight size={18} />
+                </span>
+              </Link>
+
+              {/* Proof: the two platforms we're certified on, plus real numbers */}
+              <div className="flex items-center gap-3 text-left">
+                <div className="flex -space-x-2">
+                  {[
+                    { src: "/assets/img/zoho.svg", alt: "Zoho" },
+                    { src: "/assets/img/salesforce-original.svg", alt: "Salesforce" },
+                  ].map((l) => (
+                    <span
+                      key={l.alt}
+                      className="grid size-10 place-items-center rounded-full border border-slate-200 bg-white ring-2 ring-white dark:border-white/10 dark:ring-[#08101d]"
+                    >
+                      <Image
+                        src={l.src}
+                        alt={l.alt}
+                        width={24}
+                        height={16}
+                        className="object-contain"
+                        style={{ height: 18, width: "auto" }}
+                      />
+                    </span>
+                  ))}
+                </div>
+                <div className="leading-tight">
+                  <p className="text-[15px] font-medium tabular-nums text-[#121212] dark:text-white">
+                    80+ clients · 120+ projects
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Zoho Advanced Partner · Salesforce certified
+                  </p>
+                </div>
+              </div>
+            </div>
+          </HeroItem>
+        </HeroStagger>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, type MouseEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Clock3, Globe2, Sparkles, type LucideIcon } from "lucide-react";
@@ -78,10 +79,13 @@ export default function ContactHero({
         aria-hidden="true"
         className="absolute inset-0 -z-30 bg-[radial-gradient(120%_90%_at_0%_0%,#6277ff_0%,#3F56F1_42%,#2634b0_100%)]"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center opacity-20 mix-blend-luminosity"
-        style={{ backgroundImage: "url('/images/hero-1.jpg')" }}
+      <Image
+        src="/images/hero-1.jpg"
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-center opacity-20 mix-blend-luminosity"
       />
 
       {/* Glows */}

@@ -70,18 +70,19 @@ export function useSplashReady() {
    1. Hero sequence: one orchestrated page-load moment.
    Wrap the hero text in <HeroStagger>, each piece in <HeroItem>.
 ------------------------------------------------------------------ */
+// One short fade and rise, small stagger. No blur: animating filter is
+// expensive and reads as an effect rather than an entrance.
 const heroContainer: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
 };
 
 const heroItem: Variants = {
-  hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 10 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.8, ease: EASE },
+    transition: { duration: 0.45, ease: EASE },
   },
 };
 
@@ -383,7 +384,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[#3F56F1] dark:bg-[#a3ff12]"
+      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand"
     />
   );
 }
@@ -402,5 +403,34 @@ export function DriftBlob({ className }: { className?: string }) {
       }
       transition={{ duration: 18, ease: "easeInOut", repeat: Infinity }}
     />
+  );
+}
+/* ------------------------------------------------------------------
+   10. Slide in from a side when scrolled into view (alternating rows).
+------------------------------------------------------------------ */
+export function SlideIn({
+  children,
+  className,
+  from = "left",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  from?: "left" | "right" | "up";
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  const offset =
+    from === "left" ? { x: -70 } : from === "right" ? { x: 70 } : { y: 50 };
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, ...offset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
   );
 }

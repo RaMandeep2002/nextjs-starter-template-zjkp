@@ -1,19 +1,48 @@
 "use client";
 
-const items = ["Zoho", "Salesforce", "Web Development", "Custom Apps"];
+/* ---------- Types ---------- */
+type Variant = "solid" | "outline";
+type Direction = "left" | "right";
 
-/* One half is long enough to fill very wide screens. The track is the half
-   repeated twice, so translating by -50% loops with no visible jump. */
-const half = [...items, ...items];
-const track = [...half, ...half];
+type TextMarqueeProps = {
+  /** Items to scroll across the row */
+  items?: string[];
+  /** "left" or "right" */
+  direction?: Direction;
+  /** "solid" filled text or "outline" stroked text */
+  variant?: Variant;
+  /** Base duration in seconds (lower = faster) */
+  speed?: number;
+  /** Show the star separator between items */
+  showStar?: boolean;
+  /** Extra classes for the outer <section> */
+  className?: string;
+  /** Accessible label; falls back to a joined list of items */
+  ariaLabel?: string;
+};
+
+const DEFAULT_ITEMS = ["Zoho", "Salesforce", "Web Development", "Custom Apps"];
 
 /* Eight-point asterisk separator (spins slowly) */
-function Star({ className = "" }: { className?: string }) {
+function Star({
+  className = "",
+  size = "default",
+}: {
+  className?: string;
+  size?: "default" | "sm" | "lg";
+}) {
+  const sizeClass =
+    size === "sm"
+      ? "size-5 sm:size-6 md:size-8"
+      : size === "lg"
+        ? "size-9 sm:size-12 md:size-14"
+        : "size-7 sm:size-9 md:size-11";
+
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className={`size-7 shrink-0 animate-[spin_12s_linear_infinite] text-[#3F56F1] motion-reduce:animate-none dark:text-[#a3ff12] sm:size-9 md:size-11 ${className}`}
+      className={`${sizeClass} shrink-0 animate-[spin_12s_linear_infinite] text-[#3F56F1] motion-reduce:animate-none dark:text-[#a3ff12] ${className}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2.5"
@@ -25,18 +54,30 @@ function Star({ className = "" }: { className?: string }) {
 }
 
 function Row({
+  items,
   direction,
   variant,
+  speed,
+  showStar,
 }: {
-  direction: "left" | "right";
-  variant: "solid" | "outline";
+  items: string[];
+  direction: Direction;
+  variant: Variant;
+  speed: number;
+  showStar: boolean;
 }) {
+  /* One half is long enough to fill very wide screens. The track is the half
+     repeated twice, so translating by -50% loops with no visible jump. */
+  const half = [...items, ...items];
+  const track = [...half, ...half];
+
   return (
     <div className="group/row flex overflow-hidden">
       <ul
         className={`flex w-max items-center group-hover/row:[animation-play-state:paused] ${
           direction === "left" ? "tm-left" : "tm-right"
         }`}
+        style={{ animationDuration: `${speed}s` }}
       >
         {track.map((label, i) => (
           <li
@@ -53,7 +94,7 @@ function Row({
             >
               {label}
             </span>
-            <Star />
+            {showStar && <Star />}
           </li>
         ))}
       </ul>
@@ -61,11 +102,21 @@ function Row({
   );
 }
 
-export default function TextMarquee() {
+export default function TextMarquee({
+  items = DEFAULT_ITEMS,
+  direction = "right",
+  variant = "outline",
+  speed = 70,
+  showStar = true,
+  className = "",
+  ariaLabel,
+}: TextMarqueeProps) {
+  const label = ariaLabel ?? `Our expertise: ${items.join(", ")}`;
+
   return (
     <section
-      aria-label="Our expertise: Zoho, Salesforce, Web Development, Custom Apps"
-      className="relative isolate w-full overflow-hidden border-y border-slate-200 bg-white py-14 dark:border-white/[0.06] dark:bg-[#070a14] sm:py-20"
+      aria-label={label}
+      className={`relative isolate w-full overflow-hidden border-y border-slate-200 bg-white py-14 dark:border-white/[0.06] dark:bg-[#070a14] sm:py-20 ${className}`}
     >
       {/* Infinite dot-grid pattern, faded toward the edges */}
       <div
@@ -84,8 +135,13 @@ export default function TextMarquee() {
 
       {/* Rows, with a mask fade so the edges always match the background */}
       <div className="flex flex-col gap-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:gap-6">
-        {/* <Row direction="left" variant="solid" /> */}
-        <Row direction="right" variant="outline" />
+        <Row
+          items={items}
+          direction={direction}
+          variant={variant}
+          speed={speed}
+          showStar={showStar}
+        />
       </div>
 
       <style jsx>{`
@@ -98,10 +154,10 @@ export default function TextMarquee() {
           to { transform: translateX(0); }
         }
         :global(.tm-left) {
-          animation: tm-left 55s linear infinite;
+          animation: tm-left linear infinite;
         }
         :global(.tm-right) {
-          animation: tm-right 70s linear infinite;
+          animation: tm-right linear infinite;
         }
         @media (prefers-reduced-motion: reduce) {
           :global(.tm-left),

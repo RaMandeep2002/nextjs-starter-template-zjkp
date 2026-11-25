@@ -2,14 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import {
-  Cookie,
-  Check,
-  X,
-  SlidersHorizontal,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export type CookiePreferences = {
@@ -20,8 +13,72 @@ export type CookiePreferences = {
 };
 
 const STORAGE_KEY = "srg_cookie_consent_v1";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const emptySubscribe = () => () => {};
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+type Category = {
+  id: "necessary" | "analytics" | "marketing";
+  title: string;
+  description: string;
+};
+
+const CATEGORIES: Category[] = [
+  {
+    id: "necessary",
+    title: "Strictly necessary",
+    description: "Site navigation, security and remembering this choice.",
+  },
+  {
+    id: "analytics",
+    title: "Analytics",
+    description: "Shows us which pages people use, so we can improve them.",
+  },
+  {
+    id: "marketing",
+    title: "Marketing",
+    description: "Lets us measure campaigns and show relevant content.",
+  },
+];
+
+function Switch({
+  checked,
+  disabled,
+  onChange,
+  labelledBy,
+  describedBy,
+}: {
+  checked: boolean;
+  disabled?: boolean;
+  onChange?: (next: boolean) => void;
+  labelledBy: string;
+  describedBy: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      disabled={disabled}
+      onClick={() => onChange?.(!checked)}
+      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-[10px] border transition-colors duration-150 ${focusRing} ${
+        checked ? "border-transparent bg-brand" : "border-line bg-raised"
+      } ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`size-4 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          checked ? "translate-x-[17px]" : "translate-x-[1px]"
+        }`}
+      />
+    </button>
+  );
+}
 
 export function CookieConsent() {
   const isClient = useSyncExternalStore(
@@ -106,196 +163,151 @@ export function CookieConsent() {
     saveConsent({ analytics, marketing });
   };
 
+  const values: Record<Category["id"], boolean> = {
+    necessary: true,
+    analytics,
+    marketing,
+  };
+  const setters: Partial<Record<Category["id"], (v: boolean) => void>> = {
+    analytics: setAnalytics,
+    marketing: setMarketing,
+  };
+
   if (!isClient) return null;
+
+  const secondaryBtn = `inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-raised px-4 text-[13px] font-medium text-fg transition-[background-color,transform] duration-150 hover:bg-line active:scale-[0.98] ${focusRing}`;
+  const primaryBtn = `inline-flex h-9 items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <aside
+        <motion.aside
           role="region"
-          aria-label="Cookie consent banner"
-          className="fixed bottom-4 left-4 right-4 z-50 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md md:max-w-lg"
+          aria-label="Cookie preferences"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.4, ease: EASE }}
+          className="fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[400px]"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 32, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0b1220]/95 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-6"
-          >
-            {/* Subtle glow effect behind card */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-16 -top-16 h-36 w-36 rounded-full bg-[#3F56F1]/30 blur-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 -right-16 h-36 w-36 rounded-full bg-[#a3ff12]/15 blur-2xl"
-            />
-
-            {/* Header: Icon + Title + Close/Minimize */}
-            <div className="relative flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[#a3ff12]">
-                  <Cookie size={20} />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-white sm:text-lg">
-                    We value your privacy
-                  </h3>
-                  <span className="text-xs font-medium text-slate-400">
-                    Cookie & Data Preferences
-                  </span>
-                </div>
-              </div>
-
+          <div className="rounded-2xl border border-line bg-sheet p-5 text-fg shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="pt-1 text-[15px] font-medium leading-5 text-fg">
+                Cookies on this site
+              </h2>
               <button
                 type="button"
                 onClick={handleEssentialOnly}
-                aria-label="Dismiss and accept necessary cookies only"
-                className="grid size-8 place-items-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3ff12]"
+                aria-label="Close and keep essential cookies only"
+                className={`-mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-lg text-fg-3 transition-colors duration-150 hover:bg-raised hover:text-fg ${focusRing}`}
               >
-                <X size={18} />
+                <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
-            {/* Body Description */}
-            <p className="relative mt-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
-              We use cookies to enhance your browsing experience, provide secure and
-              personalized services, and analyze site traffic. You can choose to accept
-              all or configure your preferences. Read our{" "}
+            <p className="mt-2 text-[13px] leading-5 text-fg-2">
+              We use essential cookies to run the site. With your permission we
+              also use analytics and marketing cookies. Details are in our{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-[#a3ff12] underline underline-offset-4 hover:text-[#b7ff45]"
+                className={`rounded-sm text-brand-ink underline decoration-brand-ink/40 underline-offset-[3px] transition-colors duration-150 hover:decoration-brand-ink ${focusRing}`}
               >
-                Privacy Policy
+                privacy policy
               </Link>
               .
             </p>
 
-            {/* Expandable Preferences Drawer */}
-            <AnimatePresence>
+            {/* Preferences */}
+            <AnimatePresence initial={false}>
               {showPreferences && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative mt-4 space-y-3 overflow-hidden border-t border-white/10 pt-4"
+                <motion.ul
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: EASE }}
+                  className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line"
                 >
-                  {/* Category 1: Essential (Required) */}
-                  <div className="flex items-start justify-between gap-3 rounded-xl bg-white/[0.03] p-3 border border-white/5">
-                    <div className="pr-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-semibold text-white sm:text-sm">
-                          Strictly Necessary
-                        </span>
-                        <span className="rounded bg-[#a3ff12]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a3ff12]">
-                          Always On
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">
-                        Required for basic site navigation, security, and remembering your preferences.
-                      </p>
-                    </div>
-                    <div className="pt-1">
-                      <input
-                        type="checkbox"
-                        checked
-                        disabled
-                        aria-label="Strictly necessary cookies always enabled"
-                        className="size-4 accent-[#a3ff12] opacity-75 cursor-not-allowed"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Category 2: Analytics & Performance */}
-                  <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl bg-white/[0.03] p-3 border border-white/5 transition hover:bg-white/[0.06]">
-                    <div className="pr-2">
-                      <span className="text-xs font-semibold text-white sm:text-sm">
-                        Analytics & Performance
-                      </span>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">
-                        Helps us understand how visitors interact with our pages to improve site performance.
-                      </p>
-                    </div>
-                    <div className="pt-1">
-                      <input
-                        type="checkbox"
-                        checked={analytics}
-                        onChange={(e) => setAnalytics(e.target.checked)}
-                        className="size-4 rounded accent-[#3F56F1] cursor-pointer"
-                      />
-                    </div>
-                  </label>
-
-                  {/* Category 3: Marketing & Integrations */}
-                  <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl bg-white/[0.03] p-3 border border-white/5 transition hover:bg-white/[0.06]">
-                    <div className="pr-2">
-                      <span className="text-xs font-semibold text-white sm:text-sm">
-                        Marketing & Personalization
-                      </span>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">
-                        Used to deliver relevant content, campaigns, and measure conversion effectiveness.
-                      </p>
-                    </div>
-                    <div className="pt-1">
-                      <input
-                        type="checkbox"
-                        checked={marketing}
-                        onChange={(e) => setMarketing(e.target.checked)}
-                        className="size-4 rounded accent-[#3F56F1] cursor-pointer"
-                      />
-                    </div>
-                  </label>
-                </motion.div>
+                  {CATEGORIES.map((cat) => {
+                    const locked = cat.id === "necessary";
+                    const titleId = `cookie-${cat.id}-title`;
+                    const descId = `cookie-${cat.id}-desc`;
+                    return (
+                      <li
+                        key={cat.id}
+                        className="flex items-center justify-between gap-4 px-4 py-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-baseline gap-2">
+                            <span
+                              id={titleId}
+                              className="text-[13px] font-medium leading-5 text-fg"
+                            >
+                              {cat.title}
+                            </span>
+                            {locked && (
+                              <span className="font-mono text-xs text-fg-3">
+                                Always on
+                              </span>
+                            )}
+                          </div>
+                          <p
+                            id={descId}
+                            className="mt-0.5 text-xs leading-4 text-fg-2"
+                          >
+                            {cat.description}
+                          </p>
+                        </div>
+                        <Switch
+                          checked={values[cat.id]}
+                          disabled={locked}
+                          onChange={setters[cat.id]}
+                          labelledBy={titleId}
+                          describedBy={descId}
+                        />
+                      </li>
+                    );
+                  })}
+                </motion.ul>
               )}
             </AnimatePresence>
 
-            {/* Actions Bar */}
-            <div className="relative mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {/* Actions */}
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => setShowPreferences((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 transition hover:text-white"
+                aria-expanded={showPreferences}
+                className={`h-9 rounded-lg px-2 text-[13px] text-fg-2 transition-colors duration-150 hover:text-fg sm:-ml-2 sm:mr-auto ${focusRing}`}
               >
-                <SlidersHorizontal size={14} />
-                <span>{showPreferences ? "Hide details" : "Customize"}</span>
-                {showPreferences ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showPreferences ? "Hide options" : "Customize"}
               </button>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {showPreferences ? (
+              {showPreferences ? (
+                <button type="button" onClick={handleSaveCustom} className={primaryBtn}>
+                  Save choices
+                </button>
+              ) : (
+                <>
                   <button
                     type="button"
-                    onClick={handleSaveCustom}
-                    className="inline-flex h-9 items-center justify-center rounded-xl bg-[#a3ff12] px-4 text-xs font-bold text-slate-950 transition hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3ff12]"
+                    onClick={handleEssentialOnly}
+                    className={secondaryBtn}
                   >
-                    Save Preferences
+                    Essential only
                   </button>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleEssentialOnly}
-                      className="inline-flex h-9 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-3.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3ff12]"
-                    >
-                      Essential Only
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleAcceptAll}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#3F56F1] px-4 text-xs font-bold text-white shadow-lg shadow-blue-500/20 transition hover:bg-[#3347d1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3ff12]"
-                    >
-                      <Check size={14} strokeWidth={3} />
-                      Accept All
-                    </button>
-                  </>
-                )}
-              </div>
+                  <button type="button" onClick={handleAcceptAll} className={primaryBtn}>
+                    Accept all
+                  </button>
+                </>
+              )}
             </div>
-          </motion.div>
-        </aside>
+
+            {/* <p className="mt-4 border-t border-line pt-3 font-mono text-xs text-fg-3">
+              Saved for 12 months · change it anytime in the footer
+            </p> */}
+          </div>
+        </motion.aside>
       )}
     </AnimatePresence>
   );

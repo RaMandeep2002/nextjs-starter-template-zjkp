@@ -55,7 +55,7 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       {/* Header */}
       <section className="border-b border-slate-200 bg-slate-50 mt-30">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
@@ -219,6 +219,6 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
       </article>
-    </main>
+    </div>
   );
 }

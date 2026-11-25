@@ -163,7 +163,7 @@ export default function FinalCta() {
 
               <h2
                 id="cta-heading"
-                className="mt-8 text-5xl font-bold leading-[1.0] tracking-[-0.045em] sm:text-7xl lg:text-8xl"
+                className="mt-8 text-5xl leading-[1.0] tracking-[-0.045em] sm:text-7xl lg:text-8xl"
               >
                 <span className="block overflow-hidden pb-2">
                   <motion.span
@@ -236,9 +236,9 @@ export default function FinalCta() {
             {assurances.map((a) => (
               <li
                 key={a}
-                className="flex items-center gap-3 text-sm font-medium text-slate-300"
+                className="flex items-center gap-3 text-md font-medium text-slate-300"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-[#a3ff12]/15 text-[#a3ff12]">
+                <span className="grid size-8 place-items-center rounded-full bg-[#a3ff12]/15 text-[#a3ff12]">
                   <Check size={14} strokeWidth={3} />
                 </span>
                 {a}

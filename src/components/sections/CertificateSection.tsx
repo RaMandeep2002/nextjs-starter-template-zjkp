@@ -2,38 +2,32 @@
 
 import { BadgeCheck, ShieldCheck } from "lucide-react";
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
   useSpring,
   useMotionValue,
-  useTransform,
 } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Brand = "zoho" | "salesforce";
 
-const certs: {
+type Cert = {
   title: string;
   subtitle: string;
   image: string;
   brand: Brand;
-}[] = [
+};
+
+/* The two most important credentials. Always shown large, at the top. */
+const featuredCerts: Cert[] = [
   {
     title: "Zoho",
     subtitle: "Advanced Partner",
-    image:
-      "https://personal1234-development.zohostratus.in/advancedpartner.png",
+    image: "https://personal1234-development.zohostratus.in/advancedpartner.png",
     brand: "zoho",
   },
   {
@@ -43,6 +37,10 @@ const certs: {
       "https://personal1234-development.zohostratus.in/zoho-ai-enabled-partner-badge%20%281%29.png",
     brand: "zoho",
   },
+];
+
+/* Everything else, shown smaller and filterable. */
+const otherCerts: Cert[] = [
   {
     title: "Salesforce",
     subtitle: "Platform Administrator",
@@ -52,8 +50,7 @@ const certs: {
   {
     title: "Zoho CRM",
     subtitle: "Certified Administrator",
-    image:
-      "https://personal1234-development.zohostratus.in/crm%20%281%29.png",
+    image: "https://personal1234-development.zohostratus.in/crm%20%281%29.png",
     brand: "zoho",
   },
   {
@@ -103,7 +100,7 @@ const filters: { id: Filter; label: string }[] = [
   { id: "salesforce", label: "Salesforce" },
 ];
 
-/* ---------------- Tilt + spotlight card ---------------- */
+/* ---------------- Tilt + spotlight wrapper (featured cards only) ---------------- */
 function TiltCard({
   children,
   className,
@@ -126,13 +123,12 @@ function TiltCard({
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
 
-    // cursor spotlight position
     el.style.setProperty("--mx", `${mx}px`);
     el.style.setProperty("--my", `${my}px`);
 
     if (reduce) return;
-    rotateY.set((mx / rect.width - 0.5) * 12);
-    rotateX.set((my / rect.height - 0.5) * -12);
+    rotateY.set((mx / rect.width - 0.5) * 8);
+    rotateX.set((my / rect.height - 0.5) * -8);
   }
 
   function handleMouseLeave() {
@@ -145,7 +141,7 @@ function TiltCard({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      style={{ rotateX, rotateY, transformPerspective: 1200 }}
       className={className}
     >
       {children}
@@ -153,92 +149,76 @@ function TiltCard({
   );
 }
 
-/* ---------------- Single certificate card ---------------- */
-function CertCard({
-  cert,
-  index,
-}: {
-  cert: (typeof certs)[number];
-  index: number;
-}) {
+/* ---------------- Featured card: large badge, strong presence ---------------- */
+function FeaturedCert({ cert, index }: { cert: Cert; index: number }) {
   const reduce = useReducedMotion();
   const meta = brandMeta[cert.brand];
 
   return (
     <motion.div
-      layout={reduce ? false : "position"}
-      initial={reduce ? false : { opacity: 0, y: 36, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      exit={
-        reduce
-          ? undefined
-          : { opacity: 0, scale: 0.94, transition: { duration: 0.2 } }
-      }
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6, ease: EASE, delay: (index % 4) * 0.08 }}
+      transition={{ duration: 0.6, ease: EASE, delay: index * 0.1 }}
     >
-      <TiltCard className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] duration-500 hover:border-slate-300 hover:shadow-[0_30px_60px_-28px_rgba(15,23,42,0.28)] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-white/20 dark:hover:shadow-[0_30px_60px_-28px_rgba(0,0,0,0.8)] sm:p-7">
+      <TiltCard className="group relative flex h-full flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-8 shadow-[0_30px_60px_-34px_rgba(15,23,42,0.3)] dark:border-white/[0.1] dark:bg-white/[0.045] dark:shadow-[0_30px_60px_-34px_rgba(0,0,0,0.8)] sm:flex-row sm:p-10">
+        {/* Brand accent bar */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1"
+          style={{ backgroundColor: meta.dot }}
+        />
+
         {/* Cursor spotlight */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
-            background: `radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), ${meta.glow}, transparent 65%)`,
+            background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${meta.glow}, transparent 65%)`,
           }}
         />
 
-        {/* Top row: brand chip + verified */}
-        <div className="relative flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
-            <span
-              className="size-2 rounded-full"
-              style={{ backgroundColor: meta.dot }}
-            />
-            {meta.label}
-          </span>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-[#a3ff12]">
-            <BadgeCheck size={16} />
-            Active
-          </span>
-        </div>
-
-        {/* Badge image (the hero of the card) */}
-        <div className="relative my-6 grid flex-1 place-items-center">
-          {/* brand-tinted glow */}
+        {/* Badge */}
+        <div className="relative grid shrink-0 place-items-center">
           <div
             aria-hidden="true"
-            className="absolute size-48 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-125 sm:size-56"
+            className="absolute size-64 rounded-full blur-2xl"
             style={{
               background: `radial-gradient(circle, ${meta.glow}, transparent 70%)`,
             }}
           />
-          {/* soft ground shadow */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 h-3 w-24 rounded-full bg-slate-900/10 blur-md transition-all duration-500 group-hover:w-16 group-hover:opacity-60 dark:bg-black/50"
-          />
-          <motion.div
-            whileHover={reduce ? undefined : { y: -6, scale: 1.06 }}
-            transition={{ type: "spring", stiffness: 260, damping: 18 }}
-            className="relative size-44 sm:size-48 lg:size-44 xl:size-52"
-          >
+          <div className="relative size-52 sm:size-48 xl:size-56">
             <Image
               src={cert.image}
               alt={`${cert.title} ${cert.subtitle}`}
               fill
-              sizes="(min-width: 1280px) 208px, (min-width: 640px) 192px, 176px"
-              className="object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.22)]"
+              sizes="(min-width: 1280px) 224px, (min-width: 640px) 192px, 208px"
+              className="object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.25)]"
             />
-          </motion.div>
+          </div>
         </div>
 
-        {/* Title */}
-        <div className="relative border-t border-slate-200/80 pt-5 text-center dark:border-white/[0.08]">
-          <h3 className="text-xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-[1.4rem]">
-            {cert.title}
-          </h3>
-          <p className="mt-1.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+        {/* Text */}
+        <div className="relative text-center sm:text-left">
+          <div className="flex items-center justify-center gap-3 sm:justify-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: meta.dot }}
+              />
+              {meta.label}
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-[#a3ff12]">
+              <BadgeCheck size={16} />
+              Active
+            </span>
+          </div>
+
+          <h3 className="mt-5 text-3xl font-black leading-tight tracking-tight text-slate-950 dark:text-white xl:text-4xl">
             {cert.subtitle}
+          </h3>
+          <p className="mt-2 text-base font-medium text-slate-500 dark:text-slate-400">
+            {cert.title} partner program
           </p>
         </div>
       </TiltCard>
@@ -246,64 +226,64 @@ function CertCard({
   );
 }
 
-/* ---------------- Main Section ---------------- */
-export function CertificationSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-  const [filter, setFilter] = useState<Filter>("all");
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.4,
-  });
-
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? [1, 1, 1] : [0.9, 1, 0.9],
-  );
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.25, 0.75, 1],
-    isMobile ? [1, 1, 1, 1] : [1, 1, 1, 0.6],
-  );
-  const borderRadius = useTransform(
-    smoothProgress,
-    [0, 0.5, 1],
-    isMobile ? ["2.5rem", "2.5rem", "2.5rem"] : ["3.5rem", "2.5rem", "3.5rem"],
-  );
-  const shouldAnimate = isMobile === false;
-
-  const visible =
-    filter === "all" ? certs : certs.filter((c) => c.brand === filter);
-  const countFor = (f: Filter) =>
-    f === "all" ? certs.length : certs.filter((c) => c.brand === f).length;
+/* ---------------- Compact card: smaller badge, quieter ---------------- */
+function CompactCert({ cert }: { cert: Cert }) {
+  const reduce = useReducedMotion();
+  const meta = brandMeta[cert.brand];
 
   return (
-    <div 
-    // ref={sectionRef}
-     className="relative">
-      <motion.section
-        // style={
-        //   shouldAnimate
-        //     ? { scale, opacity, borderRadius }
-        //     : { borderRadius: "2.5rem" }
-        // }
-         className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28"
-      >
+    <motion.div
+      layout={reduce ? false : "position"}
+      initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={
+        reduce
+          ? undefined
+          : { opacity: 0, scale: 0.95, transition: { duration: 0.15 } }
+      }
+      transition={{ duration: 0.35, ease: EASE }}
+      className="flex items-center gap-5 rounded-[1.5rem] border border-slate-200/80 bg-white/80 p-5 backdrop-blur-sm transition-colors hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20"
+    >
+      <div className="relative size-20 shrink-0">
+        <Image
+          src={cert.image}
+          alt={`${cert.title} ${cert.subtitle}`}
+          fill
+          sizes="80px"
+          className="object-contain drop-shadow-[0_8px_12px_rgba(15,23,42,0.2)]"
+        />
+      </div>
+      <div className="min-w-0">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span
+            className="size-1.5 rounded-full"
+            style={{ backgroundColor: meta.dot }}
+          />
+          {meta.label}
+        </span>
+        <h3 className="mt-1 text-base font-bold leading-snug text-slate-950 dark:text-white">
+          {cert.title}
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          {cert.subtitle}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ---------------- Main Section ---------------- */
+export function CertificationSection() {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visible =
+    filter === "all" ? otherCerts : otherCerts.filter((c) => c.brand === filter);
+  const countFor = (f: Filter) =>
+    f === "all" ? otherCerts.length : otherCerts.filter((c) => c.brand === f).length;
+
+  return (
+    <div className="relative scroll-mt-4 p-3 sm:p-5">
+      <section className="relative isolate mx-auto my-8 overflow-hidden rounded-[2.5rem] bg-[#f7f5f0] py-16 dark:bg-[#080d1a] sm:py-20 lg:py-28">
         {/* Background: fading dot grid + glows */}
         <div
           aria-hidden="true"
@@ -328,13 +308,7 @@ export function CertificationSection() {
 
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mx-auto mb-12 max-w-7xl text-center lg:mb-14"
-          >
+          <div className="mx-auto mb-12 max-w-7xl text-center lg:mb-16">
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:border-[#a3ff12]/20 dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
               <ShieldCheck size={16} />
               Enterprise Verification
@@ -353,10 +327,26 @@ export function CertificationSection() {
               to strict enterprise security, performance, and maintainability
               standards.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Filter tabs */}
-          <div className="mb-10 flex justify-center">
+          {/* Featured: the two key partner credentials */}
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {featuredCerts.map((c, i) => (
+              <FeaturedCert key={c.subtitle} cert={c} index={i} />
+            ))}
+          </div>
+
+          {/* Everything else */}
+          <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-slate-200/80 pt-10 dark:border-white/[0.08] sm:flex-row">
+            <div className="text-center sm:text-left">
+              <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">
+                Technical certifications
+              </h3>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Role-based credentials held by our consultants and developers.
+              </p>
+            </div>
+
             <div
               role="group"
               aria-label="Filter certifications"
@@ -405,19 +395,18 @@ export function CertificationSection() {
             </div>
           </div>
 
-          {/* Grid */}
           <motion.div
             layout
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
+            className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
           >
             <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((c, i) => (
-                <CertCard key={`${c.title}-${c.subtitle}`} cert={c} index={i} />
+              {visible.map((c) => (
+                <CompactCert key={`${c.title}-${c.subtitle}`} cert={c} />
               ))}
             </AnimatePresence>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

@@ -35,14 +35,6 @@ import {
 import { siteConfig } from "@/data/site-config";
 import { Logo } from "./Logo";
 
-/* ---------------- Config ---------------- */
-// Set to `null` to remove the announcement pill above the navbar.
-const ANNOUNCEMENT: { text: string; cta: string; href: string } | null = {
-  text: "Free Zoho & Salesforce consultation this month",
-  cta: "Book now",
-  href: "/contact",
-};
-
 /* ---------------- Data ---------------- */
 type MenuLink = {
   label: string;
@@ -59,17 +51,57 @@ type Menu = {
 };
 
 const zohoLinks: MenuLink[] = [
-  { label: "Zoho One", href: "/zoho/zoho-one", desc: "One suite for every team", icon: Layers },
-  { label: "Zoho CRM", href: "/zoho/zoho-crm", desc: "Pipelines that keep moving", icon: Users },
-  { label: "Zoho Creator", href: "/zoho/zoho-creator", desc: "Custom low-code apps", icon: Code2 },
-  { label: "Zoho Analytics", href: "/zoho/zoho-analytics", desc: "Dashboards and reports", icon: BarChart3 },
-  { label: "Zoho Books", href: "/zoho/zoho-books", desc: "Accounting made simple", icon: Calculator },
+  {
+    label: "Zoho One",
+    href: "/zoho/zoho-one",
+    desc: "One suite for every team",
+    icon: Layers,
+  },
+  {
+    label: "Zoho CRM",
+    href: "/zoho/zoho-crm",
+    desc: "Pipelines that keep moving",
+    icon: Users,
+  },
+  {
+    label: "Zoho Creator",
+    href: "/zoho/zoho-creator",
+    desc: "Custom low-code apps",
+    icon: Code2,
+  },
+  {
+    label: "Zoho Analytics",
+    href: "/zoho/zoho-analytics",
+    desc: "Dashboards and reports",
+    icon: BarChart3,
+  },
+  {
+    label: "Zoho Books",
+    href: "/zoho/zoho-books",
+    desc: "Accounting and invoicing",
+    icon: Calculator,
+  },
 ];
 
 const salesforceLinks: MenuLink[] = [
-  { label: "Sales Cloud", href: "/salesforce/sales-cloud", desc: "Forecasts and automation", icon: TrendingUp },
-  { label: "Service Cloud", href: "/salesforce/service-cloud", desc: "Connected customer support", icon: Headphones },
-  { label: "Marketing Cloud", href: "/salesforce/marketing-cloud", desc: "Journeys and campaigns", icon: Megaphone },
+  {
+    label: "Sales Cloud",
+    href: "/salesforce/sales-cloud",
+    desc: "Forecasts and automation",
+    icon: TrendingUp,
+  },
+  {
+    label: "Service Cloud",
+    href: "/salesforce/service-cloud",
+    desc: "Connected customer support",
+    icon: Headphones,
+  },
+  {
+    label: "Marketing Cloud",
+    href: "/salesforce/marketing-cloud",
+    desc: "Journeys and campaigns",
+    icon: Megaphone,
+  },
 ];
 
 type NavEntry =
@@ -98,7 +130,7 @@ const NAV: NavEntry[] = [
     id: "salesforce",
     label: "Salesforce",
     menu: {
-      title: "Salesforce cloud",
+      title: "Salesforce clouds",
       description: "Solutions built around your business",
       links: salesforceLinks,
       feature: {
@@ -116,11 +148,12 @@ const NAV: NavEntry[] = [
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/* Dark pill + white arrow circle (lime pill in dark mode) */
 const ctaClasses =
-  "group inline-flex h-14 items-center justify-between gap-3 rounded-full bg-[#3F56F1] py-1 pl-7 pr-1.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#3347d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] dark:focus-visible:outline-[#a3ff12]";
+  "group inline-flex h-12 items-center justify-between gap-4 rounded-full bg-[#3F56F1] py-1 pl-6 pr-1.5 text-[15px] font-medium text-white transition-colors duration-300 hover:bg-[#2F45D1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] dark:focus-visible:outline-[#a3ff12]";
 
 const ctaIconClasses =
-  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45 dark:bg-black/10";
+  "flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:rotate-45 dark:bg-slate-950 dark:text-white";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
@@ -146,14 +179,15 @@ const rise: Variants = {
 };
 
 /* =====================================================
-   NAVBAR  (always visible, blurs on scroll)
+   NAVBAR
+   Three floating parts: logo | centered pill nav | CTA.
+   A frosted band fades in behind them once the page scrolls.
    ===================================================== */
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [announceDismissed, setAnnounceDismissed] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -165,13 +199,9 @@ export function Navbar() {
   const dark = themeReady && resolvedTheme === "dark";
 
   const { scrollY } = useScroll();
-
-  /* Only track "scrolled" state. The header never hides. */
   useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 24);
+    setScrolled(y > 16);
   });
-
-  const showAnnouncement = !!ANNOUNCEMENT && !announceDismissed && !scrolled;
 
   /* Close menus on route change (render-time state adjustment). */
   const [stateRoute, setStateRoute] = useState(pathname);
@@ -213,177 +243,168 @@ export function Navbar() {
       ? pathname === entry.href || pathname.startsWith(entry.href + "/")
       : entry.menu.links.some((l) => pathname.startsWith(l.href));
 
+  const activeId = NAV.find(isActive)?.id ?? null;
+  /* The white pill sits on the hovered item, and rests on the current page. */
+  const pillId = hovered ?? activeId;
+
   const toggleTheme = () => setTheme(dark ? "light" : "dark");
 
   return (
     <>
       <motion.header
-        initial={reduce ? false : { y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={reduce ? false : { y: -24 }}
+        animate={{ y: 0 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-10"
+        className="fixed inset-x-0 top-0 z-50"
       >
-        {/* Announcement pill (collapses once the page scrolls) */}
-        <AnimatePresence initial={false}>
-          {showAnnouncement && ANNOUNCEMENT && (
-            <Announcement
-              {...ANNOUNCEMENT}
-              onDismiss={() => setAnnounceDismissed(true)}
-            />
-          )}
-        </AnimatePresence>
-
-        {/* Main bar: taller + wider, and frosted glass once the page scrolls */}
+        {/* Frosted band: constant blur, only colours transition (no artifacts) */}
         <div
-          className={`relative mx-auto flex w-full max-w-[1680px] items-center justify-between gap-6 rounded-full border px-4 transition-all duration-500 ease-out sm:px-6 ${
+          className={`transform-gpu border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ${
             scrolled
-              ? "h-[84px] border-slate-200/60 bg-white/55 shadow-[0_12px_40px_-14px_rgba(15,23,42,0.25)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.1] dark:bg-[#0c1022]/50 dark:shadow-[0_12px_40px_-14px_rgba(0,0,0,0.8)]"
-              : "h-[92px] border-slate-200/60 bg-white/90 shadow-[0_4px_24px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-white/[0.06] dark:bg-[#0c1022]/75 dark:shadow-[0_4px_24px_-16px_rgba(0,0,0,0.5)]"
+              ? "border-black/5 bg-white/70 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.25)] dark:border-white/10 dark:bg-[#090d18]/70 dark:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]"
+              : "border-transparent bg-transparent shadow-none"
           }`}
         >
-          {/* Decorative layer, clipped to the pill only so the mega menu can overflow */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+          <div
+            className={`mx-auto flex max-w-[1800px] items-center justify-between gap-6 px-4 transition-[height] duration-500 ease-out sm:px-8 lg:px-10 ${
+              scrolled ? "h-22" : "h-32"
+            }`}
           >
-            <span className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/20" />
-            <span className="absolute -left-16 top-1/2 h-36 w-36 -translate-y-1/2 rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#a3ff12]/[0.08]" />
-          </span>
+            {/* Logo */}
+            <div className="flex shrink-0 items-center xl:flex-1">
+              <Logo />
+            </div>
 
-          {/* Logo */}
-          <div className="shrink-0 pl-2 sm:pl-4">
-            <Logo />
-          </div>
+            {/* Desktop navigation: soft grey pill, white pill slides under the active item */}
+            <nav
+              ref={navRef}
+              aria-label="Main navigation"
+              className="relative hidden items-center rounded-full bg-gradient-to-r from-slate-200/70 via-slate-200/60 to-stone-200/80 p-1.5 ring-1 ring-white/70 backdrop-blur-md dark:from-white/[0.07] dark:via-white/[0.06] dark:to-white/[0.05] dark:ring-white/10 xl:flex"
+              onMouseLeave={() => setHovered(null)}
+            >
+              {NAV.map((entry) => {
+                const active = isActive(entry);
+                const isMenu = "menu" in entry;
+                const menuOpen = mega === entry.id;
+                const holdsPill = pillId === entry.id;
 
-          {/* Desktop navigation */}
-          <nav
-            ref={navRef}
-            aria-label="Main navigation"
-            className="hidden items-center xl:flex"
-            onMouseLeave={() => setHovered(null)}
-          >
-            {NAV.map((entry) => {
-              const active = isActive(entry);
-              const isMenu = "menu" in entry;
-              const menuOpen = mega === entry.id;
+                const itemClasses = `relative z-10 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors duration-200 ${focusRing} ${
+                  holdsPill || menuOpen
+                    ? "text-slate-950 dark:text-white"
+                    : active
+                      ? "text-slate-950 dark:text-white"
+                      : "text-slate-600 dark:text-slate-300"
+                }`;
 
-              const itemClasses = `relative z-10 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors duration-200 ${focusRing} ${
-                active || menuOpen
-                  ? "text-[#3F56F1] dark:text-[#a3ff12]"
-                  : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-              }`;
-
-              return (
-                <div
-                  key={entry.id}
-                  className="relative"
-                  onMouseEnter={() => {
-                    setHovered(entry.id);
-                    if (isMenu) setMega(entry.id);
-                    else setMega(null);
-                  }}
-                  onMouseLeave={() => {
-                    if (isMenu) setMega((c) => (c === entry.id ? null : c));
-                  }}
-                >
-                  {/* Sliding hover pill */}
-                  {hovered === entry.id && (
-                    <motion.span
-                      layoutId="nav-hover"
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-slate-900/[0.06] dark:bg-white/[0.08]"
-                      transition={
-                        reduce
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 34 }
-                      }
-                    />
-                  )}
-
-                  {isMenu ? (
-                    <button
-                      type="button"
-                      className={itemClasses}
-                      aria-expanded={menuOpen}
-                      aria-haspopup="true"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setMega(menuOpen ? null : entry.id);
-                      }}
-                    >
-                      {entry.label}
-                      <ChevronDown
-                        size={16}
-                        className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                  ) : (
-                    <Link
-                      href={entry.href}
-                      className={itemClasses}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => {
-                        setMega(null);
-                        setHovered(null);
-                      }}
-                    >
-                      {entry.label}
-                      {entry.hiring && (
-                        <span className="relative ml-1 flex size-2" title="We're hiring">
-                          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#a3ff12] opacity-75 motion-reduce:hidden" />
-                          <span className="relative inline-flex size-2 rounded-full bg-[#a3ff12]" />
-                          <span className="sr-only">We&apos;re hiring</span>
-                        </span>
-                      )}
-                    </Link>
-                  )}
-
-                  {/* Active dot */}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]"
-                    />
-                  )}
-
-                  {/* Mega menu */}
-                  <AnimatePresence>
-                    {isMenu && menuOpen && (
-                      <MegaMenu
-                        key={entry.id}
-                        {...entry.menu}
-                        onNavigate={() => setMega(null)}
+                return (
+                  <div
+                    key={entry.id}
+                    className="relative"
+                    onMouseEnter={() => {
+                      setHovered(entry.id);
+                      if (isMenu) setMega(entry.id);
+                      else setMega(null);
+                    }}
+                    onMouseLeave={() => {
+                      if (isMenu) setMega((c) => (c === entry.id ? null : c));
+                    }}
+                  >
+                    {/* Sliding white pill */}
+                    {holdsPill && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12)] dark:bg-white/[0.12] dark:shadow-none"
+                        transition={
+                          reduce
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 34 }
+                        }
                       />
                     )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </nav>
 
-          {/* Desktop actions */}
-          <div className="hidden shrink-0 items-center gap-3 xl:flex">
-            <ThemeToggle dark={dark} ready={themeReady} onClick={toggleTheme} />
-            <Link href="/contact" className={ctaClasses}>
-              <span>Get a free consultation</span>
-              <span className={ctaIconClasses}>
-                <ArrowUpRight size={20} />
-              </span>
-            </Link>
-          </div>
+                    {isMenu ? (
+                      <button
+                        type="button"
+                        className={itemClasses}
+                        aria-expanded={menuOpen}
+                        aria-haspopup="true"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setMega(menuOpen ? null : entry.id);
+                        }}
+                      >
+                        {entry.label}
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-200 ${menuOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={entry.href}
+                        className={itemClasses}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => {
+                          setMega(null);
+                          setHovered(null);
+                        }}
+                      >
+                        {entry.label}
+                        {entry.hiring && (
+                          <span
+                            className="ml-1 inline-flex size-2 rounded-full bg-[#3F56F1] dark:bg-[#a3ff12]"
+                            title="We're hiring"
+                          >
+                            <span className="sr-only">We&apos;re hiring</span>
+                          </span>
+                        )}
+                      </Link>
+                    )}
 
-          {/* Mobile / tablet actions */}
-          <div className="flex items-center gap-2 xl:hidden">
-            <ThemeToggle dark={dark} ready={themeReady} onClick={toggleTheme} />
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open navigation"
-              aria-expanded={open}
-              className={`flex h-12 w-12 items-center justify-center rounded-full bg-[#3F56F1] text-white transition-colors hover:bg-[#3347d1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] ${focusRing}`}
-            >
-              <Menu size={22} />
-            </button>
+                    {/* Mega menu */}
+                    <AnimatePresence>
+                      {isMenu && menuOpen && (
+                        <MegaMenu
+                          key={entry.id}
+                          {...entry.menu}
+                          onNavigate={() => setMega(null)}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Right side: theme toggle + CTA (desktop), toggle + menu button (mobile) */}
+            <div className="flex shrink-0 items-center justify-end gap-3 xl:flex-1">
+              <ThemeToggle
+                dark={dark}
+                ready={themeReady}
+                onClick={toggleTheme}
+              />
+
+              <Link
+                href="/contact"
+                 className={`${ctaClasses} max-xl:hidden xl:inline-flex`}
+              >
+                <span>Get a free consultation</span>
+                <span className={ctaIconClasses}>
+                  <ArrowUpRight size={18} />
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                aria-label="Open navigation"
+                aria-expanded={open}
+                className={`flex size-12 items-center justify-center rounded-full bg-[#111111] text-white transition-colors hover:bg-[#3F56F1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] xl:hidden ${focusRing}`}
+              >
+                <Menu size={20} />
+              </button>
+            </div>
           </div>
         </div>
       </motion.header>
@@ -416,7 +437,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close navigation"
-                  className={`flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 ${focusRing}`}
+                  className={`flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 ${focusRing}`}
                 >
                   <X size={20} />
                 </button>
@@ -429,11 +450,10 @@ export function Navbar() {
                 className="flex-1 overflow-y-auto px-5 pb-5"
                 aria-label="Mobile navigation"
               >
-                {NAV.map((entry, i) =>
+                {NAV.map((entry) =>
                   "href" in entry ? (
                     <DrawerLink
                       key={entry.id}
-                      index={i + 1}
                       href={entry.href}
                       label={entry.label}
                       hiring={entry.hiring}
@@ -443,7 +463,6 @@ export function Navbar() {
                   ) : (
                     <DrawerAccordion
                       key={entry.id}
-                      index={i + 1}
                       label={entry.label}
                       links={entry.menu.links}
                       active={isActive(entry)}
@@ -455,7 +474,7 @@ export function Navbar() {
 
               <div className="border-t border-slate-200 p-5 dark:border-white/10">
                 <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">
-                  Have a project in mind? Let&apos;s talk about it.
+                  Have a project in mind? Let&apos;s talk about it
                 </p>
                 <Link
                   href="/contact"
@@ -464,18 +483,20 @@ export function Navbar() {
                 >
                   <span>Get a free consultation</span>
                   <span className={ctaIconClasses}>
-                    <ArrowUpRight size={20} />
+                    <ArrowUpRight size={18} />
                   </span>
                 </Link>
 
-                {/* Quick contact chips */}
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   {siteConfig.email && (
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className={`flex items-center justify-center gap-2 rounded-full border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06] ${focusRing}`}
                     >
-                      <Mail size={14} className="text-[#3F56F1] dark:text-[#a3ff12]" />
+                      <Mail
+                        size={16}
+                        className="text-[#3F56F1] dark:text-[#a3ff12]"
+                      />
                       Email us
                     </a>
                   )}
@@ -484,7 +505,10 @@ export function Navbar() {
                       href={`tel:${siteConfig.phoneIndia}`}
                       className={`flex items-center justify-center gap-2 rounded-full border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06] ${focusRing}`}
                     >
-                      <Phone size={14} className="text-[#3F56F1] dark:text-[#a3ff12]" />
+                      <Phone
+                        size={16}
+                        className="text-[#3F56F1] dark:text-[#a3ff12]"
+                      />
                       Call us
                     </a>
                   )}
@@ -495,57 +519,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
-  );
-}
-
-/* =====================================================
-   ANNOUNCEMENT PILL
-   ===================================================== */
-function Announcement({
-  text,
-  cta,
-  href,
-  onDismiss,
-}: {
-  text: string;
-  cta: string;
-  href: string;
-  onDismiss: () => void;
-}) {
-  return (
-    <motion.div
-      initial={{ height: 0, opacity: 0 }}
-      animate={{ height: "auto", opacity: 1 }}
-      exit={{ height: 0, opacity: 0 }}
-      transition={{ duration: 0.35, ease: EASE }}
-      className="overflow-hidden"
-    >
-      <div className="mx-auto mb-2 flex w-fit max-w-full items-center gap-3 rounded-full bg-[#0b1220] py-1.5 pl-4 pr-1.5 text-xs font-medium text-white shadow-lg shadow-slate-900/20">
-        <span className="relative flex size-2 shrink-0">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#a3ff12] opacity-75 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2 rounded-full bg-[#a3ff12]" />
-        </span>
-        <span className="truncate">{text}</span>
-        <Link
-          href={href}
-          className={`group hidden shrink-0 items-center gap-1 rounded-full bg-[#a3ff12] px-3 py-1 font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] sm:inline-flex ${focusRing}`}
-        >
-          {cta}
-          <ArrowUpRight
-            size={12}
-            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </Link>
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label="Dismiss announcement"
-          className={`grid size-6 shrink-0 place-items-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white ${focusRing}`}
-        >
-          <X size={13} />
-        </button>
-      </div>
-    </motion.div>
   );
 }
 
@@ -566,10 +539,10 @@ function ThemeToggle({
       type="button"
       onClick={onClick}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 ${focusRing}`}
+      className={`relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200/70 text-slate-700 ring-1 ring-white/70 transition-colors hover:bg-white dark:bg-white/[0.07] dark:text-slate-300 dark:ring-white/10 dark:hover:bg-white/[0.12] ${focusRing}`}
     >
       {!ready ? (
-        <span className="h-5 w-5" aria-hidden />
+        <span className="size-5" aria-hidden />
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -580,7 +553,7 @@ function ThemeToggle({
             transition={{ duration: 0.25, ease: EASE }}
             className="flex"
           >
-            {dark ? <Sun size={20} /> : <Moon size={20} />}
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
           </motion.span>
         </AnimatePresence>
       )}
@@ -601,7 +574,7 @@ function MegaMenu({
   const reduce = useReducedMotion();
 
   return (
-    // pt-4 is an invisible hover bridge between the trigger and the panel
+    // pt-5 is an invisible hover bridge between the trigger and the panel
     <motion.div
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
@@ -613,7 +586,7 @@ function MegaMenu({
         {/* Links */}
         <div className="p-2">
           <div className="px-3 pb-2 pt-2">
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">
               {title}
             </p>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -646,8 +619,8 @@ function MegaMenu({
                     </span>
                   </span>
                   <ArrowUpRight
-                    size={15}
-                    className="shrink-0 text-slate-400 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    size={16}
+                    className="shrink-0 text-slate-400 opacity-0 transition-[transform,opacity] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
                   />
                 </Link>
               </motion.li>
@@ -668,10 +641,10 @@ function MegaMenu({
 
           <div className="relative">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#a3ff12]">
-              <BadgeCheck size={14} />
+              <BadgeCheck size={16} />
               Certified partner
             </span>
-            <p className="mt-5 text-lg font-bold leading-snug tracking-tight">
+            <p className="mt-5 text-lg font-semibold leading-snug">
               {feature.title}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -682,7 +655,7 @@ function MegaMenu({
           <Link
             href={feature.href}
             onClick={onNavigate}
-            className="group/cta relative mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-[#a3ff12] pl-5 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]"
+            className="group/cta relative mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-[#a3ff12] pl-5 pr-1 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3ff12]"
           >
             {feature.cta}
             <span className="grid size-9 place-items-center rounded-full bg-slate-950 text-white transition-transform duration-300 group-hover/cta:rotate-45">
@@ -699,14 +672,12 @@ function MegaMenu({
    DRAWER PIECES
    ===================================================== */
 function DrawerLink({
-  index,
   href,
   label,
   active,
   hiring,
   close,
 }: {
-  index: number;
   href: string;
   label: string;
   active?: boolean;
@@ -722,35 +693,30 @@ function DrawerLink({
         aria-current={active ? "page" : undefined}
         className={`flex items-center gap-4 rounded-2xl px-4 py-3.5 text-[17px] font-semibold transition-colors ${focusRing} ${
           active
-            ? "bg-[#3F56F1]/10 text-[#3F56F1] dark:bg-white/[0.07] dark:text-[#a3ff12]"
-            : "text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.06]"
+            ? "bg-slate-100 text-slate-950 dark:bg-white/[0.08] dark:text-white"
+            : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
         }`}
       >
-        <span className="w-5 text-xs font-bold tabular-nums text-slate-400">
-          {String(index).padStart(2, "0")}
-        </span>
         <span className="flex flex-1 items-center gap-2">
           {label}
           {hiring && (
-            <span className="rounded-full bg-[#a3ff12] px-2 py-0.5 text-[10px] font-bold text-slate-950">
+            <span className="rounded-full bg-[#a3ff12] px-2 py-0.5 text-[11px] font-semibold text-slate-950">
               Hiring
             </span>
           )}
         </span>
-        <ArrowUpRight size={17} className="text-slate-400" />
+        <ArrowUpRight size={16} className="text-slate-400" />
       </Link>
     </motion.div>
   );
 }
 
 function DrawerAccordion({
-  index,
   label,
   links,
   active,
   close,
 }: {
-  index: number;
   label: string;
   links: MenuLink[];
   active?: boolean;
@@ -767,17 +733,14 @@ function DrawerAccordion({
         aria-expanded={expanded}
         className={`flex w-full items-center gap-4 rounded-2xl px-4 py-3.5 text-left text-[17px] font-semibold transition-colors ${focusRing} ${
           active || expanded
-            ? "text-[#3F56F1] dark:text-[#a3ff12]"
-            : "text-slate-800 dark:text-slate-200"
+            ? "text-slate-950 dark:text-white"
+            : "text-slate-700 dark:text-slate-300"
         } hover:bg-slate-100 dark:hover:bg-white/[0.06]`}
       >
-        <span className="w-5 text-xs font-bold tabular-nums text-slate-400">
-          {String(index).padStart(2, "0")}
-        </span>
         <span className="flex-1">{label}</span>
         <ChevronDown
           size={18}
-          className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+          className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
         />
       </button>
 

@@ -1,9 +1,9 @@
-import BusinessHome from "@/components/sections/HomeSectionsOme";
+import HomePage from "@/components/sections/HomeSectionsOne";
 
 export default function Home() {
   return (
-    <div>
-      <BusinessHome />
+    <div className="-mt-32">
+      <HomePage />
     </div>
   );
 }

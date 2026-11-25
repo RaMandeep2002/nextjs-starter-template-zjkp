@@ -2,7 +2,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+// zod/mini: same validation, a fraction of the client bundle of full "zod".
+// (The API route keeps full zod: it runs on the server.)
+import * as z from "zod/mini";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 
@@ -16,11 +18,11 @@ const services = [
 ] as const;
 
 const schema = z.object({
-  name: z.string().min(2, "Please enter your name"),
-  email: z.string().email("Please enter a valid email"),
-  phone: z.string().min(7, "Please enter a phone number"),
-  service: z.string().min(1, "Please choose a service"),
-  message: z.string().min(10, "Tell us a little more about your project"),
+  name: z.string().check(z.minLength(2, "Please enter your name")),
+  email: z.email("Please enter a valid email"),
+  phone: z.string().check(z.minLength(7, "Please enter a phone number")),
+  service: z.string().check(z.minLength(1, "Please choose a service")),
+  message: z.string().check(z.minLength(10, "Tell us a little more about your project")),
 });
 type FormData = z.infer<typeof schema>;
 

@@ -15,9 +15,21 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const features = [
-  { title: "Innovative solutions", text: "Ideas shaped around your business goals.", icon: Lightbulb },
-  { title: "Tech-oriented services", text: "Modern tools, built and maintained for you.", icon: PieChart },
-  { title: "World-class support", text: "Real people, ready when you need them.", icon: HeadphonesIcon },
+  {
+    title: "Innovative solutions",
+    text: "Ideas shaped around your business goals.",
+    icon: Lightbulb,
+  },
+  {
+    title: "Tech-oriented services",
+    text: "Modern tools, built and maintained for you.",
+    icon: PieChart,
+  },
+  {
+    title: "World-class support",
+    text: "Real people, ready when you need them.",
+    icon: HeadphonesIcon,
+  },
 ];
 
 const checklist = [
@@ -45,16 +57,21 @@ export default function AboutSection() {
     ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
     : {
         hidden: { opacity: 0, scale: 0.94 },
-        show: { opacity: 1, scale: 1, transition: { duration: 0.9, ease: EASE } },
+        show: {
+          opacity: 1,
+          scale: 1,
+          transition: { duration: 0.9, ease: EASE },
+        },
       };
 
   return (
     <section className="relative isolate m-3 overflow-hidden rounded-2xl  bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
       {/* className="relative isolate mx-auto my-8 overflow-hidden lg:rounded-[2rem] md:rounded-2xl rounded-none  bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24" */}
 
-            <div className="pointer-events-none absolute -top-10 left-0 -z-10 select-none text-[12rem] font-black leading-none tracking-tight text-black/[0.03] dark:text-white/[0.03] sm:text-[18rem] md:text-[24rem]">
-            About Us
-          </div>
+        <div  aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-6 -z-10 select-none text-center text-[6rem] font-black uppercase leading-none tracking-tighter text-slate-900/[0.035] dark:text-white/[0.03] sm:text-[12rem] lg:text-[17rem]">
+        About Us
+      </div>
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial="hidden"
@@ -90,7 +107,10 @@ export default function AboutSection() {
             </motion.p>
 
             {/* Feature rows */}
-            <motion.div variants={item} className="mt-10 grid gap-4 sm:grid-cols-3">
+            <motion.div
+              variants={item}
+              className="mt-10 grid gap-4 sm:grid-cols-3"
+            >
               {features.map(({ title, text, icon: Icon }) => (
                 <div
                   key={title}
@@ -161,7 +181,10 @@ export default function AboutSection() {
           </motion.div>
 
           {/* ================= RIGHT: IMAGES ================= */}
-          <motion.div variants={column} className="relative mx-auto w-full max-w-2xl lg:mx-0 lg:ml-auto">
+          <motion.div
+            variants={column}
+            className="relative mx-auto w-full max-w-2xl lg:mx-0 lg:ml-auto"
+          >
             {/* Accent block behind main image */}
             <div
               aria-hidden="true"
@@ -206,8 +229,12 @@ export default function AboutSection() {
                   <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
                 ))}
               </div>
-              <div className="mt-1 text-2xl font-black text-slate-950 dark:text-white">4.9/5</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Client satisfaction</div>
+              <div className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+                4.9/5
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">
+                Client satisfaction
+              </div>
             </motion.div>
 
             {/* Award chip */}
