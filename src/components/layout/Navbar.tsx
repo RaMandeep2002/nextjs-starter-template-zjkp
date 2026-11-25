@@ -12,6 +12,7 @@ import {
   Code2,
   Headphones,
   Layers,
+  LayoutGrid,
   Mail,
   Megaphone,
   Menu,
@@ -52,6 +53,12 @@ type Menu = {
 
 const zohoLinks: MenuLink[] = [
   {
+    label: "Zoho overview",
+    href: "/zoho",
+    desc: "All Zoho products and services",
+    icon: LayoutGrid,
+  },
+  {
     label: "Zoho One",
     href: "/zoho/zoho-one",
     desc: "One suite for every team",
@@ -85,6 +92,12 @@ const zohoLinks: MenuLink[] = [
 
 const salesforceLinks: MenuLink[] = [
   {
+    label: "Salesforce overview",
+    href: "/salesforce",
+    desc: "All Salesforce clouds and services",
+    icon: LayoutGrid,
+  },
+  {
     label: "Sales Cloud",
     href: "/salesforce/sales-cloud",
     desc: "Forecasts and automation",
@@ -106,7 +119,7 @@ const salesforceLinks: MenuLink[] = [
 
 type NavEntry =
   | { id: string; label: string; href: string; hiring?: boolean }
-  | { id: string; label: string; menu: Menu };
+  | { id: string; label: string; href: string; menu: Menu };
 
 const NAV: NavEntry[] = [
   { id: "about", label: "About", href: "/about" },
@@ -114,6 +127,7 @@ const NAV: NavEntry[] = [
   {
     id: "zoho",
     label: "Zoho",
+    href: "/zoho",
     menu: {
       title: "Zoho ecosystem",
       description: "Connected business solutions",
@@ -129,6 +143,7 @@ const NAV: NavEntry[] = [
   {
     id: "salesforce",
     label: "Salesforce",
+    href: "/salesforce",
     menu: {
       title: "Salesforce clouds",
       description: "Solutions built around your business",
@@ -147,7 +162,7 @@ const NAV: NavEntry[] = [
 ];
 
 /* Nav-sized primary button: same accent and shape as the page buttons. */
-const ctaClasses = `inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
+const ctaClasses = `inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
 
 /* Round icon button used for the theme toggle and the menu button. */
 const iconBtn = `grid size-12 shrink-0 place-items-center rounded-full border border-line text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg ${focusRing}`;
@@ -232,9 +247,7 @@ export function Navbar() {
   }, [open]);
 
   const isActive = (entry: NavEntry) =>
-    "href" in entry
-      ? pathname === entry.href || pathname.startsWith(entry.href + "/")
-      : entry.menu.links.some((l) => pathname.startsWith(l.href));
+    pathname === entry.href || pathname.startsWith(entry.href + "/");
 
   const toggleTheme = () => setTheme(dark ? "light" : "dark");
 
@@ -260,7 +273,7 @@ export function Navbar() {
                 const isMenu = "menu" in entry;
                 const menuOpen = mega === entry.id;
 
-                const itemClasses = `inline-flex h-11 items-center gap-1 rounded-full px-4 text-base transition-colors duration-150 ${focusRing} ${
+                const itemClasses = `inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-150 ${focusRing} ${
                   active
                     ? "bg-raised text-fg"
                     : menuOpen
@@ -278,23 +291,31 @@ export function Navbar() {
                     }}
                   >
                     {isMenu ? (
-                      <button
-                        type="button"
-                        className={itemClasses}
-                        aria-expanded={menuOpen}
-                        aria-haspopup="true"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setMega(menuOpen ? null : entry.id);
-                        }}
-                      >
-                        {entry.label}
-                        <ChevronDown
-                          size={16}
-                          strokeWidth={1.5}
-                          className={`text-fg-3 transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
-                        />
-                      </button>
+                      /* Label opens the platform page; chevron toggles the menu */
+                      <span className={`${itemClasses} gap-0.5! pr-2!`}>
+                        <Link
+                          href={entry.href}
+                          aria-current={active ? "page" : undefined}
+                          onClick={() => setMega(null)}
+                          className={`rounded-full ${focusRing}`}
+                        >
+                          {entry.label}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label={`${menuOpen ? "Hide" : "Show"} ${entry.label} menu`}
+                          aria-expanded={menuOpen}
+                          aria-haspopup="true"
+                          onClick={() => setMega(menuOpen ? null : entry.id)}
+                          className={`grid size-6 place-items-center rounded-full hover:bg-raised ${focusRing}`}
+                        >
+                          <ChevronDown
+                            size={16}
+                            strokeWidth={1.5}
+                            className={`text-fg-3 transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
+                          />
+                        </button>
+                      </span>
                     ) : (
                       <Link
                         href={entry.href}
@@ -385,20 +406,21 @@ export function Navbar() {
                 aria-label="Mobile navigation"
               >
                 {NAV.map((entry) =>
-                  "href" in entry ? (
+                  "menu" in entry ? (
+                    <DrawerAccordion
+                      key={entry.id}
+                      href={entry.href}
+                      label={entry.label}
+                      links={entry.menu.links}
+                      active={isActive(entry)}
+                      close={() => setOpen(false)}
+                    />
+                  ) : (
                     <DrawerLink
                       key={entry.id}
                       href={entry.href}
                       label={entry.label}
                       hiring={entry.hiring}
-                      active={isActive(entry)}
-                      close={() => setOpen(false)}
-                    />
-                  ) : (
-                    <DrawerAccordion
-                      key={entry.id}
-                      label={entry.label}
-                      links={entry.menu.links}
                       active={isActive(entry)}
                       close={() => setOpen(false)}
                     />
@@ -583,11 +605,13 @@ function DrawerLink({
 }
 
 function DrawerAccordion({
+  href,
   label,
   links,
   active,
   close,
 }: {
+  href: string;
   label: string;
   links: MenuLink[];
   active?: boolean;
@@ -598,21 +622,34 @@ function DrawerAccordion({
 
   return (
     <motion.div variants={reduce ? undefined : rise}>
-      <button
-        type="button"
-        onClick={() => setExpanded((v) => !v)}
-        aria-expanded={expanded}
-        className={`flex h-12 w-full items-center gap-4 rounded-[12px] px-4 text-left text-[17px] transition-colors duration-150 hover:bg-raised ${focusRing} ${
-          active || expanded ? "text-fg" : "text-fg-2"
+      {/* Label opens the platform page; chevron expands the product links */}
+      <div
+        className={`flex h-12 items-center rounded-[12px] transition-colors duration-150 ${
+          active ? "bg-raised text-fg" : expanded ? "text-fg" : "text-fg-2"
         }`}
       >
-        <span className="flex-1">{label}</span>
-        <ChevronDown
-          size={18}
-          strokeWidth={1.5}
-          className={`text-fg-3 transition-transform duration-150 ${expanded ? "rotate-180" : ""}`}
-        />
-      </button>
+        <Link
+          href={href}
+          onClick={close}
+          aria-current={active ? "page" : undefined}
+          className={`flex h-full flex-1 items-center rounded-[12px] px-4 text-[17px] hover:bg-raised hover:text-fg ${focusRing}`}
+        >
+          {label}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Hide" : "Show"} ${label} links`}
+          className={`grid size-12 place-items-center rounded-[12px] hover:bg-raised ${focusRing}`}
+        >
+          <ChevronDown
+            size={18}
+            strokeWidth={1.5}
+            className={`text-fg-3 transition-transform duration-150 ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
 
       {/* Opens instantly: no height animation */}
       {expanded && (
