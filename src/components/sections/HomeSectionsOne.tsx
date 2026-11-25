@@ -195,10 +195,10 @@ function PartnerCard({ brand }: { brand: Brand }) {
       <p className="mt-5 text-lg font-bold tracking-tight text-slate-950 dark:text-white">
         {brand.name}
       </p>
-      <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+      {/* <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
         <span className="size-1.5 rounded-full bg-[color:var(--accent)]" />
         {brand.tier}
-      </p>
+      </p> */}
 
       {/* Accent line that grows on hover */}
       <span
