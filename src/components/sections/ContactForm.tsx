@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod/mini";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
-import { btnPrimary, btnSecondary, fieldLabel, inputBase } from "./home-ui";
 
 const services = [
   "Zoho",
@@ -26,6 +25,12 @@ const schema = z.object({
   message: z.string().check(z.minLength(10, "Tell us a little more about your project")),
 });
 type FormData = z.infer<typeof schema>;
+
+const inputBase =
+  "block w-full rounded-xl border bg-slate-50 px-4 py-3.5 text-base text-slate-950 placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 " +
+  "border-slate-200 hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#3F56F1]/15 focus:border-[#3F56F1] " +
+  "dark:bg-white/[0.04] dark:border-white/10 dark:text-white dark:placeholder:text-neutral-500 dark:hover:border-white/20 dark:focus:bg-white/[0.07] dark:focus:ring-[#a3ff12]/15 dark:focus:border-[#a3ff12] " +
+  "aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:ring-red-500/15 motion-reduce:transition-none";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -63,21 +68,21 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="grid place-items-center rounded-2xl border border-line bg-canvas px-6 py-16 text-center"
+        className="grid place-items-center rounded-2xl bg-[#3F56F1]/5 px-6 py-16 text-center dark:bg-[#a3ff12]/5"
       >
-        <span className="grid size-12 place-items-center rounded-full bg-raised text-fg">
-          <Check size={20} strokeWidth={1.5} />
+        <span className="grid size-16 place-items-center rounded-full bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
+          <Check size={28} strokeWidth={3} />
         </span>
-        <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-fg">
+        <h3 className="mt-6 text-2xl font-bold tracking-[-0.02em] text-slate-950 dark:text-white">
           Message sent
         </h3>
-        <p className="mt-2 max-w-sm text-[15px] leading-[24px] text-fg-2">
+        <p className="mt-2 max-w-sm text-base leading-7 text-slate-600 dark:text-neutral-400">
           Thanks for reaching out. We&apos;ll reply within 24 hours.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className={`mt-8 ${btnSecondary}`}
+          className="mt-8 rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:border-white/20 dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-[#a3ff12]"
         >
           Send another message
         </button>
@@ -128,10 +133,10 @@ export function ContactForm() {
 
         {/* Service chips (radio group) */}
         <fieldset className="sm:col-span-2">
-          <legend className={`mb-3 ${fieldLabel}`}>
+          <legend className="mb-3 text-sm font-semibold text-slate-800 dark:text-neutral-200">
             I need help with
           </legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {services.map((s) => (
               <label key={s} className="cursor-pointer">
                 <input
@@ -142,9 +147,12 @@ export function ContactForm() {
                 />
                 <span
                   className={
-                    "inline-flex h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-fg-2 transition-colors duration-150 hover:border-fg/20 hover:text-fg " +
-                    "peer-checked:border-fg peer-checked:bg-fg peer-checked:text-canvas " +
-                    "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
+                    "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-200 motion-reduce:transition-none " +
+                    "border-slate-200 bg-white text-slate-700 hover:border-slate-400 " +
+                    "peer-checked:border-[#3F56F1] peer-checked:bg-[#3F56F1] peer-checked:text-white " +
+                    "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#3F56F1] " +
+                    "dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300 dark:hover:border-white/30 " +
+                    "dark:peer-checked:border-[#a3ff12] dark:peer-checked:bg-[#a3ff12] dark:peer-checked:text-slate-950 dark:peer-focus-visible:outline-[#a3ff12]"
                   }
                 >
                   {s}
@@ -155,9 +163,9 @@ export function ContactForm() {
           {errors.service && (
             <p
               id="service-error"
-              className="mt-2 flex items-center gap-2 text-sm text-red-600 dark:text-red-400"
+              className="mt-2 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400"
             >
-              <AlertCircle size={16} strokeWidth={1.5} /> {errors.service.message}
+              <AlertCircle size={14} /> {errors.service.message}
             </p>
           )}
         </fieldset>
@@ -184,9 +192,9 @@ export function ContactForm() {
       {status === "error" && (
         <p
           role="alert"
-          className="mt-6 flex items-start gap-3 rounded-[10px] border border-red-500/30 p-4 text-sm text-red-700 dark:text-red-300"
+          className="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
         >
-          <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
+          <AlertCircle size={18} className="mt-0.5 shrink-0" />
           <span>
             We couldn&apos;t send your message. Please try again, or email us at{" "}
             <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-2">
@@ -198,22 +206,25 @@ export function ContactForm() {
       )}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-sm leading-[20px] text-fg-3">
+        <p className="max-w-xs text-sm leading-6 text-slate-500 dark:text-neutral-500">
           We only use your details to reply to this enquiry.
         </p>
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`${btnPrimary} justify-center disabled:cursor-not-allowed disabled:opacity-60`}
+          className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#3F56F1] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#3F56F1]/25 transition-all duration-200 hover:bg-[#3347d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#a3ff12] dark:text-slate-950 dark:shadow-none dark:hover:bg-[#b6ff3d] dark:focus-visible:outline-[#a3ff12] motion-reduce:transition-none"
         >
           {isSubmitting ? (
             <>
-              <Loader2 size={16} strokeWidth={1.5} className="animate-spin" /> Sending
+              <Loader2 size={18} className="animate-spin" /> Sending...
             </>
           ) : (
             <>
               Send enquiry
-              <ArrowRight size={16} strokeWidth={1.75} />
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+              />
             </>
           )}
         </button>
@@ -242,21 +253,21 @@ function Field({
       <div className="mb-2 flex items-baseline justify-between">
         <label
           htmlFor={id}
-          className={fieldLabel}
+          className="text-sm font-semibold text-slate-800 dark:text-neutral-200"
         >
           {label}
         </label>
         {hint && !error && (
-          <span className="font-mono text-xs tabular-nums text-fg-3">{hint}</span>
+          <span className="text-xs text-slate-400 dark:text-neutral-500">{hint}</span>
         )}
       </div>
       {children}
       {error && (
         <p
           id={`${id}-error`}
-          className="mt-2 flex items-center gap-2 text-sm text-red-600 dark:text-red-400"
+          className="mt-2 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400"
         >
-          <AlertCircle size={16} strokeWidth={1.5} /> {error}
+          <AlertCircle size={14} /> {error}
         </p>
       )}
     </div>

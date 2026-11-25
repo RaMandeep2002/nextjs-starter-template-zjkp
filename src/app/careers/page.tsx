@@ -1,20 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import type { ChangeEvent, FormEvent } from "react";
 import { useId, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, MapPin, Upload } from "lucide-react";
 import {
-  btnPrimary,
-  btnSecondary,
-  fieldLabel,
-  focusRing,
-  h2,
-  inputBase,
-  Label,
-  sectionY,
-  Serif,
-  wrap,
-} from "@/components/sections/home-ui";
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Check,
+  Clock3,
+  Mail,
+  MapPin,
+  Sparkles,
+  Upload,
+  Users,
+} from "lucide-react";
 
 const roles = [
   {
@@ -48,14 +49,17 @@ const roles = [
 
 const benefits = [
   {
+    icon: Sparkles,
     title: "Work with purpose",
     text: "Solve real business problems for people who value good work.",
   },
   {
+    icon: Users,
     title: "Small, kind team",
     text: "Have a voice, own your work, and learn alongside thoughtful people.",
   },
   {
+    icon: Clock3,
     title: "Flexibility built in",
     text: "Do your best work with a flexible hybrid and remote-friendly rhythm.",
   },
@@ -82,7 +86,14 @@ const departments = [
   ...Array.from(new Set(roles.map((r) => r.department))),
 ];
 
-const labelClasses = `mb-2 block ${fieldLabel}`;
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
+
+const fieldClasses =
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#3F56F1] focus:bg-white focus:ring-4 focus:ring-[#3F56F1]/10 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-[#a3ff12] dark:focus:bg-white/10 dark:focus:ring-[#a3ff12]/10";
+
+const labelClasses =
+  "mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300";
 
 export default function CareersPage() {
   const [selectedRole, setSelectedRole] = useState(roles[0].title);
@@ -120,377 +131,471 @@ export default function CareersPage() {
   }
 
   return (
-    <div>
-      {/* =====================================================
-          1. HERO: text left, open roles card right
-      ===================================================== */}
-      <section className={`${wrap} pt-12 lg:pt-20`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-          <div>
-            <Label>Careers at SRG Digi World</Label>
-            <h1 className="mt-6 max-w-3xl text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4.5rem]">
-              Do work that moves businesses <Serif>forward</Serif>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-[30px] text-fg-2">
-              Bring your curiosity, craft, and point of view to a team making
-              technology feel more human for ambitious businesses.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="#open-roles" className={btnPrimary}>
-                See open positions
-              </a>
-              <a href="#apply" className={btnSecondary}>
-                Send a general application
-              </a>
-            </div>
-          </div>
+    <div className="min-h-screen p-3 transition-colors duration-500">
+      <div className="relative isolate mx-auto max-w-560 overflow-hidden">
+        {/* =====================================================
+            1. HERO — text left, open roles card right
+        ===================================================== */}
+        <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b1220] pb-20 pt-36 text-white sm:pb-28 sm:pt-44">
+          <Image
+            src="/images/hero-1.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="absolute inset-0 -z-20 object-cover object-center opacity-25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#3F56F1]/30 blur-[120px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[24rem] w-[24rem] rounded-full bg-[#a3ff12]/10 blur-[120px]"
+          />
 
-          {/* Quick role list */}
-          <aside aria-label="Open roles" className="rounded-3xl border border-line bg-canvas p-2">
-            <div className="flex items-baseline justify-between px-4 pb-2 pt-4">
-              <h2 className="text-[15px] font-medium text-fg">Now hiring</h2>
-              <span className="font-mono text-xs tabular-nums text-fg-3">
-                {roles.length} roles
+          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-[1.2fr_1fr] lg:gap-24 lg:px-14">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold text-slate-100 backdrop-blur">
+                <span className="size-1.5 rounded-full bg-[#a3ff12]" />
+                Careers at SRG Digi World
               </span>
-            </div>
-            <ul className="divide-y divide-line">
-              {roles.map((r) => (
-                <li key={r.title}>
-                  <button
-                    type="button"
-                    onClick={() => chooseRole(r.title)}
-                    className={`group flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 text-left transition-colors duration-150 hover:bg-sheet ${focusRing}`}
-                  >
-                    <span>
-                      <span className="block text-[15px] font-medium text-fg">{r.title}</span>
-                      <span className="mt-1 block text-sm text-fg-3">{r.location}</span>
-                    </span>
-                    <ArrowUpRight
-                      size={16}
-                      strokeWidth={1.5}
-                      className="shrink-0 text-fg-3 transition-colors duration-150 group-hover:text-fg"
+
+              <h1 className="mt-8 max-w-3xl text-5xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+                Do work that moves businesses forward.
+              </h1>
+
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+                Bring your curiosity, craft, and point of view to a team making
+                technology feel more human for ambitious businesses.
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <a
+                  href="#open-roles"
+                  className={`group inline-flex h-14 items-center gap-3 rounded-full bg-[#a3ff12] py-1 pl-8 pr-1 text-sm font-bold text-slate-950 transition-colors hover:bg-[#b7ff45] focus-visible:outline-[#a3ff12] ${focusRing}`}
+                >
+                  See open positions
+                  <span className="flex size-12 items-center justify-center rounded-full bg-slate-950 text-white">
+                    <ArrowDown
+                      size={18}
+                      className="transition-transform duration-300 group-hover:translate-y-0.5"
                     />
-                  </button>
+                  </span>
+                </a>
+                <a
+                  href="#apply"
+                  className={`inline-flex h-14 items-center rounded-full border border-white/25 px-8 text-sm font-bold transition-colors hover:bg-white/10 ${focusRing}`}
+                >
+                  Send a general application
+                </a>
+              </div>
+
+              <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
+                {[
+                  { value: String(roles.length), label: "Open positions" },
+                  { value: "2", label: "Ways to work" },
+                  { value: "1", label: "Team to grow with" },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <dd className="text-4xl font-bold tracking-tight">
+                      {s.value}
+                    </dd>
+                    <dt className="mt-1 text-sm text-slate-400">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* Quick role list */}
+            <aside
+              aria-label="Open roles"
+              className="rounded-[2rem] border border-white/15 bg-white/10 p-5 backdrop-blur-xl sm:p-7"
+            >
+              <div className="flex items-center justify-between px-2">
+                <h2 className="text-lg font-bold">Now hiring</h2>
+                <span className="rounded-full bg-[#a3ff12]/15 px-3 py-1 text-xs font-semibold text-[#a3ff12]">
+                  {roles.length} roles
+                </span>
+              </div>
+              <ul className="mt-4 grid gap-2">
+                {roles.map((r) => (
+                  <li key={r.title}>
+                    <button
+                      type="button"
+                      onClick={() => chooseRole(r.title)}
+                      className={`group flex w-full items-center justify-between gap-4 rounded-2xl bg-white/[0.07] p-4 text-left transition-colors hover:bg-white/[0.14] focus-visible:outline-[#a3ff12] ${focusRing}`}
+                    >
+                      <span>
+                        <span className="block text-sm font-bold">
+                          {r.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-slate-300">
+                          {r.location}
+                        </span>
+                      </span>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-slate-950 transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#a3ff12]">
+                        <ArrowUpRight size={16} />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        {/* =====================================================
+            2. WHY JOIN US
+        ===================================================== */}
+        <section className="mt-5 rounded-[2rem] bg-[#f7f5f0] py-16 dark:bg-[#090d1c] sm:py-20 lg:py-24">
+          <div className="mx-auto grid max-w-[1400px] gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.6fr] lg:gap-24 lg:px-14">
+            <div>
+              <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                Why join us
+              </p>
+              <h2 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 dark:text-white sm:text-5xl">
+                Good people do their best work here.
+              </h2>
+              <p className="mt-6 text-base leading-7 text-slate-600 dark:text-slate-400 sm:text-lg">
+                We believe the best teams are built on trust, shared standards,
+                and enough room for every person to bring their full self to the
+                work.
+              </p>
+            </div>
+
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {benefits.map((b) => (
+                <li
+                  key={b.title}
+                  className="rounded-3xl border border-black/5 bg-white p-7 transition-colors hover:border-[#3F56F1]/40 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40"
+                >
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
+                    <b.icon size={22} />
+                  </span>
+                  <h3 className="mt-6 text-lg font-bold text-slate-950 dark:text-white">
+                    {b.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                    {b.text}
+                  </p>
                 </li>
               ))}
             </ul>
-          </aside>
-        </div>
-      </section>
-
-      {/* =====================================================
-          2. WHY JOIN US
-      ===================================================== */}
-      <section className={sectionY}>
-        <div className={wrap}>
-          <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-            <div>
-              <Label>Why join us</Label>
-              <h2 className={`mt-4 ${h2}`}>
-                Good people do their best work <Serif>here</Serif>
-              </h2>
-            </div>
-            <p className="max-w-md text-lg leading-[30px] text-fg-2 lg:justify-self-end">
-              We believe the best teams are built on trust, shared standards,
-              and enough room for every person to bring their full self to the
-              work.
-            </p>
           </div>
+        </section>
 
-          <ol className="mt-12 grid border-t border-line sm:grid-cols-3 lg:mt-16">
-            {benefits.map((b, i) => (
-              <li
-                key={b.title}
-                className={`border-b border-line py-8 sm:border-b-0 sm:pr-8 ${
-                  i > 0 ? "sm:border-l sm:pl-8" : ""
-                }`}
+        {/* =====================================================
+            3. OPEN ROLES — with department filter
+        ===================================================== */}
+        <section
+          id="open-roles"
+          className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
+        >
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+            <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                  Open positions
+                </p>
+                <h2 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-5xl">
+                  Find your next chapter.
+                </h2>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filter by department"
+                className="flex flex-wrap gap-2"
               >
-                <span className="font-mono text-sm tabular-nums text-fg-3">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-xl font-medium text-fg">{b.title}</h3>
-                <p className="mt-2 text-[15px] leading-[24px] text-fg-2">{b.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* =====================================================
-          3. OPEN ROLES: with department filter
-      ===================================================== */}
-      <section id="open-roles" className={`scroll-mt-24 border-t border-line ${sectionY}`}>
-        <div className={wrap}>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Label>Open positions</Label>
-              <h2 className={`mt-4 ${h2}`}>
-                Find your next <Serif>chapter</Serif>
-              </h2>
+                {departments.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setDept(d)}
+                    aria-pressed={dept === d}
+                    className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${focusRing} ${
+                      dept === d
+                        ? "border-[#3F56F1] bg-[#3F56F1] text-white dark:border-[#a3ff12] dark:bg-[#a3ff12] dark:text-slate-950"
+                        : "border-slate-300 text-slate-700 hover:border-[#3F56F1] dark:border-white/15 dark:text-slate-300 dark:hover:border-[#a3ff12]"
+                    }`}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div
-              role="group"
-              aria-label="Filter by department"
-              className="inline-flex w-fit gap-1 rounded-full border border-line p-1"
-            >
-              {departments.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  onClick={() => setDept(d)}
-                  aria-pressed={dept === d}
-                  className={`flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150 ${focusRing} ${
-                    dept === d ? "bg-fg text-canvas" : "text-fg-2 hover:bg-raised hover:text-fg"
-                  }`}
+            <ul className="grid gap-4">
+              {visibleRoles.map((role) => (
+                <li
+                  key={role.title}
+                  className="group flex flex-col gap-6 rounded-3xl border border-black/10 bg-white p-6 transition-colors hover:border-[#3F56F1]/50 dark:border-white/10 dark:bg-[#11111a] dark:hover:border-[#a3ff12]/40 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10"
                 >
-                  {d}
-                </button>
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
+                      <span className="rounded-full bg-[#3F56F1]/10 px-3 py-1 font-semibold text-[#3F56F1] dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+                        {role.department}
+                      </span>
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {role.type}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+                      {role.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-7 text-slate-600 dark:text-slate-400">
+                      {role.description}
+                    </p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {role.tags.map((t) => (
+                        <li
+                          key={t}
+                          className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:bg-white/5 dark:text-slate-300"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex shrink-0 flex-col items-start gap-5 md:items-end">
+                    <span className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
+                      <MapPin
+                        size={16}
+                        className="text-[#3F56F1] dark:text-[#a3ff12]"
+                      />
+                      {role.location}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => chooseRole(role.title)}
+                      className={`group/btn inline-flex h-12 items-center gap-3 rounded-full bg-slate-950 py-1 pl-6 pr-1 text-sm font-bold text-white transition-colors hover:bg-[#3F56F1] dark:bg-white dark:text-slate-950 dark:hover:bg-[#a3ff12] ${focusRing}`}
+                    >
+                      Apply for this role
+                      <span className="grid size-10 place-items-center rounded-full bg-white/15 dark:bg-slate-950/10">
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform duration-300 group-hover/btn:translate-x-0.5"
+                        />
+                      </span>
+                    </button>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
+        </section>
 
-          <ul className="mt-12 border-t border-line">
-            {visibleRoles.map((role) => (
-              <li
-                key={role.title}
-                className="flex flex-col gap-6 border-b border-line py-8 md:flex-row md:items-center md:justify-between md:gap-12"
-              >
-                <div className="max-w-2xl">
-                  <p className="text-sm text-fg-3">
-                    {role.department} · {role.type}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-fg">
-                    {role.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[24px] text-fg-2">{role.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {role.tags.map((t) => (
-                      <li
-                        key={t}
-                        className="flex h-8 items-center rounded-full border border-line px-3 text-sm text-fg-2"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex shrink-0 flex-col items-start gap-4 md:items-end">
-                  <span className="flex items-center gap-2 text-sm text-fg-2">
-                    <MapPin size={16} strokeWidth={1.5} className="text-fg-3" />
-                    {role.location}
+        {/* =====================================================
+            4. HOW HIRING WORKS (placeholder content)
+        ===================================================== */}
+        <section className="rounded-[2rem] bg-[#0b1220] py-16 text-white sm:py-20">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+            <p className="text-sm font-semibold text-[#a3ff12]">
+              How hiring works
+            </p>
+            <h2 className="mt-4 max-w-2xl text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              Simple, human and quick to respond.
+            </h2>
+            <ol className="mt-12 grid gap-4 md:grid-cols-3">
+              {steps.map((s, i) => (
+                <li
+                  key={s.title}
+                  className="rounded-3xl border border-white/10 bg-white/[0.04] p-7"
+                >
+                  <span className="grid size-11 place-items-center rounded-full bg-[#a3ff12] text-sm font-bold text-slate-950">
+                    {i + 1}
                   </span>
+                  <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-300">
+                    {s.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* =====================================================
+            5. APPLY FORM
+        ===================================================== */}
+        <section id="apply" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto grid max-w-[1400px] gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.2fr] lg:gap-24 lg:px-14">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="text-sm font-semibold text-[#3F56F1] dark:text-[#a3ff12]">
+                Apply now
+              </p>
+              <h2 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 dark:text-white sm:text-5xl">
+                Let&apos;s make something meaningful.
+              </h2>
+              <p className="mt-6 text-base leading-7 text-slate-600 dark:text-slate-400 sm:text-lg">
+                Tell us a little about yourself and the kind of work you want to
+                do. We&apos;ll get back to you if there&apos;s a potential fit.
+              </p>
+
+              <ul className="mt-10 space-y-4">
+                <li className="flex items-center gap-4 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <span className="grid size-11 place-items-center rounded-full bg-[#3F56F1]/10 text-[#3F56F1] dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+                    <Mail size={18} />
+                  </span>
+                  careers@srgdigiworld.com
+                </li>
+                <li className="flex items-center gap-4 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <span className="grid size-11 place-items-center rounded-full bg-[#3F56F1]/10 text-[#3F56F1] dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+                    <BriefcaseBusiness size={18} />
+                  </span>
+                  Chandigarh · India
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-[2rem] border border-black/10 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-[#11111a] dark:shadow-none sm:p-10">
+              {submitted ? (
+                <div
+                  role="status"
+                  className="flex min-h-[460px] flex-col items-center justify-center text-center"
+                >
+                  <span className="grid size-20 place-items-center rounded-full bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950">
+                    <Check size={32} strokeWidth={3} />
+                  </span>
+                  <h3 className="mt-8 text-3xl font-bold text-slate-950 dark:text-white">
+                    Application received!
+                  </h3>
+                  <p className="mt-4 max-w-sm text-base leading-7 text-slate-600 dark:text-slate-400">
+                    Thanks for reaching out. Our team will review your
+                    application and be in touch within 2-3 business days.
+                  </p>
                   <button
                     type="button"
-                    onClick={() => chooseRole(role.title)}
-                    className={btnSecondary}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFileName("");
+                    }}
+                    className={`mt-8 rounded-full text-sm font-bold text-[#3F56F1] hover:underline dark:text-[#a3ff12] ${focusRing}`}
                   >
-                    Apply for this role
-                    <ArrowRight size={16} strokeWidth={1.5} />
+                    Submit another application
                   </button>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor={`${uid}-name`} className={labelClasses}>
+                        Full name *
+                      </label>
+                      <input
+                        id={`${uid}-name`}
+                        required
+                        type="text"
+                        autoComplete="name"
+                        placeholder="Jane Smith"
+                        className={fieldClasses}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor={`${uid}-email`} className={labelClasses}>
+                        Email address *
+                      </label>
+                      <input
+                        id={`${uid}-email`}
+                        required
+                        type="email"
+                        autoComplete="email"
+                        placeholder="jane@email.com"
+                        className={fieldClasses}
+                      />
+                    </div>
+                  </div>
 
-      {/* =====================================================
-          4. HOW HIRING WORKS: the one inverted panel
-      ===================================================== */}
-      <section className="px-4 sm:px-6">
-        <div className="mx-auto max-w-[1280px] rounded-3xl bg-fg px-6 py-20 text-canvas sm:px-12 lg:px-16 lg:py-24">
-          <p className="text-sm font-medium text-canvas/60">How hiring works</p>
-          <h2 className="mt-4 max-w-2xl text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-            Simple, human and quick to respond
-          </h2>
-          <ol className="mt-12 grid border-t border-canvas/15 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li
-                key={s.title}
-                className={`border-b border-canvas/15 py-8 md:border-b-0 md:pr-8 ${
-                  i > 0 ? "md:border-l md:pl-8" : ""
-                }`}
-              >
-                <span className="font-mono text-sm tabular-nums text-canvas/50">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-[24px] text-canvas/70">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor={`${uid}-phone`} className={labelClasses}>
+                        Phone number
+                      </label>
+                      <input
+                        id={`${uid}-phone`}
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+91 98765 43210"
+                        className={fieldClasses}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor={`${uid}-role`} className={labelClasses}>
+                        Position applying for *
+                      </label>
+                      <select
+                        id={`${uid}-role`}
+                        required
+                        value={selectedRole}
+                        onChange={(e) => setSelectedRole(e.target.value)}
+                        className={fieldClasses}
+                      >
+                        {roles.map((r) => (
+                          <option key={r.title}>{r.title}</option>
+                        ))}
+                        <option>General application</option>
+                      </select>
+                    </div>
+                  </div>
 
-      {/* =====================================================
-          5. APPLY FORM
-      ===================================================== */}
-      <section id="apply" className={`scroll-mt-24 ${sectionY}`}>
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24`}>
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <Label>Apply now</Label>
-            <h2 className={`mt-4 ${h2}`}>
-              Let&apos;s make something <Serif>meaningful</Serif>
-            </h2>
-            <p className="mt-6 text-lg leading-[30px] text-fg-2">
-              Tell us a little about yourself and the kind of work you want to
-              do. We&apos;ll get back to you if there&apos;s a potential fit.
-            </p>
+                  <div>
+                    <label htmlFor={`${uid}-cv`} className={labelClasses}>
+                      Resume / CV *
+                    </label>
+                    <div className="relative flex items-center justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-4 transition-colors focus-within:border-[#3F56F1] hover:border-[#3F56F1] dark:border-white/20 dark:bg-white/5 dark:focus-within:border-[#a3ff12] dark:hover:border-[#a3ff12]">
+                      <div className="flex items-center gap-3">
+                        <span className="grid size-9 place-items-center rounded-lg bg-[#3F56F1]/10 text-[#3F56F1] dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
+                          <Upload size={16} />
+                        </span>
+                        <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                          {fileName || "Upload PDF, DOC, or DOCX"}
+                        </span>
+                      </div>
+                      <span className="text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12]">
+                        Browse
+                      </span>
+                      <input
+                        id={`${uid}-cv`}
+                        required
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={handleFileChange}
+                        className="absolute inset-0 size-full cursor-pointer opacity-0"
+                      />
+                    </div>
+                  </div>
 
-            <dl className="mt-10 border-t border-line">
-              <div className="grid grid-cols-[96px_1fr] gap-4 border-b border-line py-4 text-[15px]">
-                <dt className="text-fg-3">Email</dt>
-                <dd>
-                  <a
-                    href="mailto:careers@srgdigiworld.com"
-                    className={`rounded text-fg underline decoration-fg/20 underline-offset-4 transition-colors duration-150 hover:decoration-fg ${focusRing}`}
+                  <div>
+                    <label htmlFor={`${uid}-note`} className={labelClasses}>
+                      A note about you *
+                    </label>
+                    <textarea
+                      id={`${uid}-note`}
+                      required
+                      rows={4}
+                      placeholder="What should we know about you?"
+                      className={`${fieldClasses} resize-y`}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className={`group flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#3F56F1] text-sm font-bold text-white transition-colors hover:bg-[#3347d1] dark:bg-[#a3ff12] dark:text-slate-950 dark:hover:bg-[#b7ff45] ${focusRing}`}
                   >
-                    careers@srgdigiworld.com
-                  </a>
-                </dd>
-              </div>
-              <div className="grid grid-cols-[96px_1fr] gap-4 border-b border-line py-4 text-[15px]">
-                <dt className="text-fg-3">Office</dt>
-                <dd className="text-fg">Chandigarh, India</dd>
-              </div>
-            </dl>
+                    Submit application
+                    <ArrowRight
+                      size={18}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
-
-          <div className="rounded-3xl border border-line bg-canvas p-6 sm:p-10">
-            {submitted ? (
-              <div
-                role="status"
-                className="flex min-h-[460px] flex-col items-center justify-center text-center"
-              >
-                <span className="grid size-12 place-items-center rounded-full bg-raised text-fg">
-                  <Check size={20} strokeWidth={1.5} />
-                </span>
-                <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-fg">
-                  Application received
-                </h3>
-                <p className="mt-2 max-w-sm text-[15px] leading-[24px] text-fg-2">
-                  Thanks for reaching out. Our team will review your
-                  application and be in touch within 2 to 3 business days.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFileName("");
-                  }}
-                  className={`mt-8 ${btnSecondary}`}
-                >
-                  Submit another application
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor={`${uid}-name`} className={labelClasses}>
-                      Full name *
-                    </label>
-                    <input
-                      id={`${uid}-name`}
-                      required
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Jane Smith"
-                      className={inputBase}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${uid}-email`} className={labelClasses}>
-                      Email address *
-                    </label>
-                    <input
-                      id={`${uid}-email`}
-                      required
-                      type="email"
-                      autoComplete="email"
-                      placeholder="jane@email.com"
-                      className={inputBase}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor={`${uid}-phone`} className={labelClasses}>
-                      Phone number
-                    </label>
-                    <input
-                      id={`${uid}-phone`}
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder="+91 98765 43210"
-                      className={inputBase}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${uid}-role`} className={labelClasses}>
-                      Position applying for *
-                    </label>
-                    <select
-                      id={`${uid}-role`}
-                      required
-                      value={selectedRole}
-                      onChange={(e) => setSelectedRole(e.target.value)}
-                      className={inputBase}
-                    >
-                      {roles.map((r) => (
-                        <option key={r.title}>{r.title}</option>
-                      ))}
-                      <option>General application</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor={`${uid}-cv`} className={labelClasses}>
-                    Resume or CV *
-                  </label>
-                  <div className="relative flex items-center justify-between gap-4 rounded-[10px] border border-dashed border-fg/20 bg-sheet px-4 py-4 transition-colors duration-150 focus-within:border-brand hover:border-fg/40">
-                    <span className="flex min-w-0 items-center gap-3 text-[15px] text-fg-2">
-                      <Upload size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" />
-                      <span className="truncate">{fileName || "PDF, DOC or DOCX"}</span>
-                    </span>
-                    <span className="text-sm font-medium text-fg">Browse</span>
-                    <input
-                      id={`${uid}-cv`}
-                      required
-                      type="file"
-                      accept=".pdf,.doc,.docx"
-                      onChange={handleFileChange}
-                      className="absolute inset-0 size-full cursor-pointer opacity-0"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor={`${uid}-note`} className={labelClasses}>
-                    A note about you *
-                  </label>
-                  <textarea
-                    id={`${uid}-note`}
-                    required
-                    rows={4}
-                    placeholder="What should we know about you?"
-                    className={`${inputBase} resize-y`}
-                  />
-                </div>
-
-                <button type="submit" className={`${btnPrimary} w-full justify-center`}>
-                  Submit application
-                  <ArrowRight size={16} strokeWidth={1.75} />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
