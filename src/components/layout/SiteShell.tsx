@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { RouteTransition } from "./RouteTransition";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { ScrollProgress } from "../Motions";
 
@@ -48,9 +49,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           id="main-content"
           tabIndex={-1}
           key={pathname}
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: EASE }}
+          initial={reduce ? false : { opacity: 0, x: 32 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}
           className="relative flex-1 pt-32 focus:outline-none"
         >
           {children}
@@ -65,6 +66,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <Footer />
       </div>
 
+      <RouteTransition />
       <WhatsAppButton />
       <CookieConsent />
     </div>

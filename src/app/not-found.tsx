@@ -1,65 +1,96 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Home, Sparkles, HelpCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { RequestedPath } from "@/components/ui/RequestedPath";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+const PAGES = [
+  { href: "/zoho", label: "Zoho", note: "Implementation and support" },
+  { href: "/salesforce", label: "Salesforce", note: "Setup and integrations" },
+  { href: "/website-development", label: "Website development", note: "Design and build" },
+  { href: "/custom-development", label: "Custom development", note: "Apps and tooling" },
+  { href: "/digital-marketing", label: "Digital marketing", note: "Campaigns and SEO" },
+  { href: "/careers", label: "Careers", note: "Open roles" },
+] as const;
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen p-3 sm:p-5 flex items-center justify-center">
-      <div className="relative isolate mx-auto w-full max-w-4xl overflow-hidden rounded-[2rem] bg-[#0b1220] px-6 py-24 text-center text-white sm:py-32 sm:px-12">
-        {/* Ambient background glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-[#3F56F1]/25 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -right-32 h-[26rem] w-[26rem] rounded-full bg-[#a3ff12]/15 blur-[120px]"
-        />
+    <section className="mx-auto w-full max-w-[1400px] px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20 lg:px-14">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-16">
+        {/* Message */}
+        <div className="max-w-xl">
+          <RequestedPath />
 
-        <div className="relative z-10 flex flex-col items-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#a3ff12]">
-            <Sparkles size={14} />
-            Error 404
-          </span>
-
-          <h1 className="mt-6 text-[clamp(4rem,14vw,9rem)] font-extrabold leading-none tracking-tight bg-gradient-to-b from-white via-white/80 to-white/20 bg-clip-text text-transparent">
-            404
+          <h1 className="mt-4 text-balance font-display text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.02em] text-fg">
+            This page isn&apos;t here
           </h1>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Page not found
-          </h2>
-
-          <p className="mt-3 max-w-md text-base leading-relaxed text-slate-300">
-            The page you are looking for doesn&apos;t exist or has been relocated.
-            Let&apos;s get you back on track.
+          <p className="mt-4 text-base leading-7 text-fg-2 sm:text-lg sm:leading-8">
+            The link may be old, or the address may have a typo. Everything
+            we offer is one click away from the home page.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#a3ff12] px-6 text-sm font-bold text-slate-950 transition hover:bg-[#b7ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3ff12]"
+              className={`inline-flex h-11 items-center justify-center rounded-[10px] bg-brand px-5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`}
             >
-              <Home size={16} />
-              Return Home
+              Back to home
             </Link>
-
-            <Link
-              href="/services"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-            >
-              Explore Services
-            </Link>
-
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className={`inline-flex h-11 items-center justify-center rounded-[10px] border border-line bg-sheet px-5 text-sm font-medium text-fg transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] ${focusRing}`}
             >
-              <HelpCircle size={16} />
-              Contact Support
+              Contact us
             </Link>
           </div>
         </div>
+
+        {/* Where people usually want to go */}
+        <nav
+          aria-labelledby="nf-pages"
+          className="rounded-2xl border border-line bg-sheet p-2"
+        >
+          <h2
+            id="nf-pages"
+            className="px-3 pb-2 pt-3 text-[13px] font-medium leading-5 text-fg-2"
+          >
+            Popular pages
+          </h2>
+          <ul>
+            {PAGES.map((page) => (
+              <li key={page.href}>
+                <Link
+                  href={page.href}
+                  className={`group flex h-14 items-center justify-between gap-4 rounded-[10px] px-3 transition-colors duration-150 hover:bg-raised ${focusRing}`}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium leading-5 text-fg">
+                      {page.label}
+                    </span>
+                    <span className="block truncate text-xs leading-4 text-fg-3">
+                      {page.note}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className="shrink-0 text-fg-3 transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-fg"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-    </div>
+    </section>
   );
 }
