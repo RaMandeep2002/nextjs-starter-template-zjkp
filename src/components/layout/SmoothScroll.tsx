@@ -9,11 +9,20 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // autoRaf lets Lenis own its animation loop, and destroy() stops it.
-    // (The old manual requestAnimationFrame loop kept running after unmount.)
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // lerp instead of a fixed duration: each frame closes 7% of the gap to
+      // the target, so the page glides and settles softly however fast or
+      // slow the wheel is turned (lower = silkier, higher = snappier).
+      lerp: 0.07,
       smoothWheel: true,
+      // Slightly shorter wheel steps keep the glide controlled
+      wheelMultiplier: 0.9,
+      // Touch keeps native momentum (it already feels right on phones)
+      syncTouch: false,
+      // In-page #anchor links glide too, landing clear of the fixed navbar
+      anchors: { offset: -96 },
+      // Nested scrollers (menus, modals) scroll natively
+      prevent: (node) => node.closest("[data-lenis-prevent]") !== null,
       autoRaf: true,
     });
 

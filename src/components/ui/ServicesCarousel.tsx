@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Navigation, Pagination } from "swiper/modules";
+import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   EASE,
@@ -161,10 +161,17 @@ export function ServicesCarousel() {
             transition={{ duration: 0.3, ease: EASE }}
           >
             <Swiper
-              modules={[Navigation, Pagination, A11y]}
+              modules={[Navigation, Pagination, A11y, Autoplay]}
+              // Auto-advances every 3.5s; pauses while the pointer is over it,
+              // keeps going after a manual swipe, and is off for reduced motion
+              autoplay={
+                reduce
+                  ? false
+                  : { delay: 3500, pauseOnMouseEnter: true, disableOnInteraction: false }
+              }
               slidesPerView={1.1}
               spaceBetween={16}
-              speed={500}
+              speed={700}
               grabCursor
               loop
               navigation={{ prevEl: ".svc-prev", nextEl: ".svc-next" }}

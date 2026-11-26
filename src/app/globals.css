@@ -682,3 +682,21 @@ html[data-splash="seen"] .splash-root {
 @media (prefers-reduced-motion: reduce) {
   .neon-text { animation: none; }
 }
+
+/* Typewriter caret blink (hero headline) */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Hero scroll indicator: wheel dot rolls down and fades, chevron nudges */
+@keyframes scroll-wheel {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  20% { opacity: 1; }
+  70% { transform: translate(-50%, 8px); opacity: 0; }
+  100% { transform: translate(-50%, 8px); opacity: 0; }
+}
+@keyframes scroll-nudge {
+  0%, 100% { transform: translateY(-1px); opacity: 0.6; }
+  50% { transform: translateY(2px); opacity: 1; }
+}
