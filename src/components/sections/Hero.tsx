@@ -93,7 +93,7 @@ export default function Hero() {
                 (static), with the cards resting on its lower edge */}
             <HeroItem className="relative isolate mt-10 overflow-hidden rounded-[24px] sm:rounded-[32px] lg:mt-14">
               <Image
-                src="/assets/img-42.jpg"
+                src="https://personal1234-development.zohostratus.in/img-42.jpg"
                 alt=""
                 fill
                 preload
