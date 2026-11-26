@@ -21,7 +21,7 @@ import StatsSection from "./StatsSection";
 import TextMarquee from "./TextMarquee";
 import { DriftBlob, StaggerGroup, StaggerItem } from "../Motions";
 import { h2, Label, sectionY, Serif, wrap } from "./home-ui";
-import { Heading, Item, Stagger } from "../ui/motion-kit";
+import { Heading, Item, SectionFlow, Stagger } from "../ui/motion-kit";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -322,25 +322,47 @@ export function FaqSection() {
 export default function HomePage() {
   return (
     <div className="overflow-hidden">
-      {/* Each section animates its own headline, cards and photos */}
+      {/* The hero plays its own load animation. Every section after it
+          rides in on the scroll (SectionFlow), and its headline, cards and
+          photos then animate inside it. */}
       <Hero />
-      <BrandCarousel />
-      <AboutSection />
-      <TextMarquee ariaLabel="What we work on" />
-      <ServicesCarousel />
-      <TextMarquee
-        items={["Strategy", "Design", "Integrations", "Automation", "Analytics", "Support"]}
-        direction="right"
-        ariaLabel="Our capabilities"
-      />
-      <CertificationSection />
-      <StatsSection />
-      <TextMarquee
-        items={["Sales", "Support", "Finance", "One record"]}
-        ariaLabel="Sales, support and finance in one record"
-      />
-      <TestimonialsMarquee />
-      <FinalCta />
+      <SectionFlow>
+        <BrandCarousel />
+      </SectionFlow>
+      <SectionFlow>
+        <AboutSection />
+      </SectionFlow>
+      <SectionFlow>
+        <TextMarquee ariaLabel="What we work on" />
+      </SectionFlow>
+      <SectionFlow>
+        <ServicesCarousel />
+      </SectionFlow>
+      <SectionFlow>
+        <TextMarquee
+          items={["Strategy", "Design", "Integrations", "Automation", "Analytics", "Support"]}
+          direction="right"
+          ariaLabel="Our capabilities"
+        />
+      </SectionFlow>
+      <SectionFlow>
+        <CertificationSection />
+      </SectionFlow>
+      <SectionFlow>
+        <StatsSection />
+      </SectionFlow>
+      <SectionFlow>
+        <TextMarquee
+          items={["Sales", "Support", "Finance", "One record"]}
+          ariaLabel="Sales, support and finance in one record"
+        />
+      </SectionFlow>
+      <SectionFlow>
+        <TestimonialsMarquee />
+      </SectionFlow>
+      <SectionFlow>
+        <FinalCta />
+      </SectionFlow>
     </div>
   );
 }

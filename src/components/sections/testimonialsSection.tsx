@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { h2, Label, sectionY, Serif, wrap } from "./home-ui";
 import { Heading, Rise, Stagger, Item } from "../ui/motion-kit";
 import { ScrollHighlightText } from "../ui/ScrollHighlightText";
@@ -71,9 +72,23 @@ export default function Testimonials() {
           {/* Featured: the one inverted card on the page.
               The quote lights up word by word as it scrolls through. */}
           <Rise className="lg:col-span-3">
-          <figure className="flex flex-col justify-between gap-12 rounded-3xl bg-fg p-8 text-canvas sm:p-12">
+          <figure className="relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-3xl bg-brand p-8 text-white sm:p-12">
+            {/* Brand-blue card: the fluid photo blended in for depth, darkened at the bottom-left behind the text */}
+            <Image
+              src="/assets/img-42.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="-z-20 object-cover opacity-40 mix-blend-soft-light"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_100%_0%,rgba(255,255,255,0.14)_0%,transparent_55%),linear-gradient(160deg,transparent_40%,rgba(20,30,120,0.45)_100%)]"
+            />
             <div>
-              <span className="text-sm text-canvas/60">{featured.tag}</span>
+              <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm text-white/90">
+                {featured.tag}
+              </span>
               <blockquote className="mt-6 max-w-4xl">
                 <ScrollHighlightText
                   text={`\u201C${featured.quote}\u201D`}
@@ -82,12 +97,12 @@ export default function Testimonials() {
               </blockquote>
             </div>
             <figcaption className="flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-canvas/10 text-sm font-medium">
+              <span className="grid size-12 place-items-center rounded-full bg-white text-sm font-medium text-brand">
                 {initials(featured.author)}
               </span>
               <span className="leading-tight">
                 <span className="block text-[15px] font-medium">{featured.author}</span>
-                <span className="mt-1 block text-sm text-canvas/60">{featured.role}</span>
+                <span className="mt-1 block text-sm text-white/75">{featured.role}</span>
               </span>
             </figcaption>
           </figure>

@@ -15,6 +15,7 @@ import {
   Serif,
   wrap,
 } from "@/components/sections/home-ui";
+import Link from "next/link";
 
 const roles = [
   {
@@ -136,9 +137,34 @@ export default function CareersPage() {
               technology feel more human for ambitious businesses.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="#open-roles" className={btnPrimary}>
-                See open positions
-              </a>
+              <Link
+                href="#open-roles"
+                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
+              >
+                {/* Text pill */}
+                <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
+                  See open positions
+                </span>
+                {/* Separate arrow circle. On hover it slides from the right end to the
+                                                                             left end while the padding carries the text pill right, so the
+                                                                             two swap places; the arrow inside swaps too. Width stays the
+                                                                             same (3.375rem = 48px circle + 6px gap). */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
+                >
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={1.75}
+                    className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
+                  />
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={1.75}
+                    className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
+                  />
+                </span>
+              </Link>
               <a href="#apply" className={btnSecondary}>
                 Send a general application
               </a>
@@ -146,7 +172,10 @@ export default function CareersPage() {
           </div>
 
           {/* Quick role list */}
-          <aside aria-label="Open roles" className="rounded-3xl border border-line bg-canvas p-2">
+          <aside
+            aria-label="Open roles"
+            className="rounded-3xl border border-line bg-canvas p-2"
+          >
             <div className="flex items-baseline justify-between px-4 pb-2 pt-4">
               <h2 className="text-[15px] font-medium text-fg">Now hiring</h2>
               <span className="font-mono text-xs tabular-nums text-fg-3">
@@ -162,8 +191,12 @@ export default function CareersPage() {
                     className={`group flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 text-left transition-colors duration-150 hover:bg-sheet ${focusRing}`}
                   >
                     <span>
-                      <span className="block text-[15px] font-medium text-fg">{r.title}</span>
-                      <span className="mt-1 block text-sm text-fg-3">{r.location}</span>
+                      <span className="block text-[15px] font-medium text-fg">
+                        {r.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-fg-3">
+                        {r.location}
+                      </span>
                     </span>
                     <ArrowUpRight
                       size={16}
@@ -209,7 +242,9 @@ export default function CareersPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-6 text-xl font-medium text-fg">{b.title}</h3>
-                <p className="mt-2 text-[15px] leading-[24px] text-fg-2">{b.text}</p>
+                <p className="mt-2 text-[15px] leading-[24px] text-fg-2">
+                  {b.text}
+                </p>
               </li>
             ))}
           </ol>
@@ -219,7 +254,10 @@ export default function CareersPage() {
       {/* =====================================================
           3. OPEN ROLES: with department filter
       ===================================================== */}
-      <section id="open-roles" className={`scroll-mt-24 border-t border-line ${sectionY}`}>
+      <section
+        id="open-roles"
+        className={`scroll-mt-24 border-t border-line ${sectionY}`}
+      >
         <div className={wrap}>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -241,7 +279,9 @@ export default function CareersPage() {
                   onClick={() => setDept(d)}
                   aria-pressed={dept === d}
                   className={`flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150 ${focusRing} ${
-                    dept === d ? "bg-fg text-canvas" : "text-fg-2 hover:bg-raised hover:text-fg"
+                    dept === d
+                      ? "bg-fg text-canvas"
+                      : "text-fg-2 hover:bg-raised hover:text-fg"
                   }`}
                 >
                   {d}
@@ -263,7 +303,9 @@ export default function CareersPage() {
                   <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-fg">
                     {role.title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-[24px] text-fg-2">{role.description}</p>
+                  <p className="mt-3 text-[15px] leading-[24px] text-fg-2">
+                    {role.description}
+                  </p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {role.tags.map((t) => (
                       <li
@@ -317,7 +359,9 @@ export default function CareersPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-[24px] text-canvas/70">{s.text}</p>
+                <p className="mt-2 text-[15px] leading-[24px] text-canvas/70">
+                  {s.text}
+                </p>
               </li>
             ))}
           </ol>
@@ -328,7 +372,9 @@ export default function CareersPage() {
           5. APPLY FORM
       ===================================================== */}
       <section id="apply" className={`scroll-mt-24 ${sectionY}`}>
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24`}>
+        <div
+          className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24`}
+        >
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Label>Apply now</Label>
             <h2 className={`mt-4 ${h2}`}>
@@ -371,8 +417,8 @@ export default function CareersPage() {
                   Application received
                 </h3>
                 <p className="mt-2 max-w-sm text-[15px] leading-[24px] text-fg-2">
-                  Thanks for reaching out. Our team will review your
-                  application and be in touch within 2 to 3 business days.
+                  Thanks for reaching out. Our team will review your application
+                  and be in touch within 2 to 3 business days.
                 </p>
                 <button
                   type="button"
@@ -454,8 +500,14 @@ export default function CareersPage() {
                   </label>
                   <div className="relative flex items-center justify-between gap-4 rounded-[10px] border border-dashed border-fg/20 bg-sheet px-4 py-4 transition-colors duration-150 focus-within:border-brand hover:border-fg/40">
                     <span className="flex min-w-0 items-center gap-3 text-[15px] text-fg-2">
-                      <Upload size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" />
-                      <span className="truncate">{fileName || "PDF, DOC or DOCX"}</span>
+                      <Upload
+                        size={16}
+                        strokeWidth={1.5}
+                        className="shrink-0 text-fg-3"
+                      />
+                      <span className="truncate">
+                        {fileName || "PDF, DOC or DOCX"}
+                      </span>
                     </span>
                     <span className="text-sm font-medium text-fg">Browse</span>
                     <input
@@ -482,7 +534,10 @@ export default function CareersPage() {
                   />
                 </div>
 
-                <button type="submit" className={`${btnPrimary} w-full justify-center`}>
+                <button
+                  type="submit"
+                  className={`${btnPrimary} w-full justify-center`}
+                >
                   Submit application
                   <ArrowRight size={16} strokeWidth={1.75} />
                 </button>

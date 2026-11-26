@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { btnPrimary, h2, Label, sectionY, Serif, wrap } from "./home-ui";
+import { btnPrimary, focusRing, h2, Label, sectionY, Serif, wrap } from "./home-ui";
 import { ClipReveal, Heading, Item, Rise, Stagger } from "../ui/motion-kit";
 
 /* How an engagement runs, taken from the section's own copy. */
@@ -24,8 +24,13 @@ const steps = [
 
 export default function AboutSection() {
   return (
-    <section aria-labelledby="about-heading" className={`border-t border-line ${sectionY}`}>
-      <div className={`${wrap} grid items-center gap-16 lg:grid-cols-2 lg:gap-24`}>
+    <section
+      aria-labelledby="about-heading"
+      className={`border-t border-line ${sectionY}`}
+    >
+      <div
+        className={`${wrap} grid items-center gap-16 lg:grid-cols-2 lg:gap-24`}
+      >
         {/* Text */}
         <div>
           <Label>About us</Label>
@@ -48,7 +53,9 @@ export default function AboutSection() {
                 <span className="font-mono text-sm tabular-nums text-fg-3">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[15px] font-medium text-fg">{s.title}</span>
+                <span className="text-[15px] font-medium text-fg">
+                  {s.title}
+                </span>
                 <span className="col-start-2 text-[15px] leading-[22px] text-fg-2 sm:col-start-3">
                   {s.text}
                 </span>
@@ -57,9 +64,33 @@ export default function AboutSection() {
           </Stagger>
 
           <Rise className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <Link href="/about" className={btnPrimary}>
-              Learn more about us
-              <ArrowUpRight size={16} strokeWidth={1.75} />
+            <Link
+              href="/about"
+              className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
+            >
+              {/* Text pill */}
+              <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
+                Learn more about us
+              </span>
+              {/* Separate arrow circle. On hover it slides from the right end to the
+                                           left end while the padding carries the text pill right, so the
+                                           two swap places; the arrow inside swaps too. Width stays the
+                                           same (3.375rem = 48px circle + 6px gap). */}
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
+              >
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.75}
+                  className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
+                />
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.75}
+                  className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
+                />
+              </span>
             </Link>
 
             {/* Founder. Swap the monogram for a real portrait when one exists. */}
@@ -68,7 +99,9 @@ export default function AboutSection() {
                 R
               </span>
               <span className="leading-tight">
-                <span className="block text-[15px] font-medium text-fg">Rahul</span>
+                <span className="block text-[15px] font-medium text-fg">
+                  Rahul
+                </span>
                 <span className="block text-sm text-fg-2">CEO and founder</span>
               </span>
             </div>

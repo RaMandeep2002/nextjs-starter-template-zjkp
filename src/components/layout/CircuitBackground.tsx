@@ -18,14 +18,21 @@ type Trace = {
   speed: number;
   /** Starting offset so pulses are not in step */
   phase: number;
+  /** Where the silkscreen label sits relative to the end pad */
+  labelAt?: "above" | "below";
 };
+
+/* Silkscreen labels, one per trace (null = no label). Left edge carries
+   Zoho, the right edge Salesforce, matching what we implement. */
+const leftLabels = ["ZOHO CRM", "ZOHO ONE", "ZOHO CREATOR", "ZOHO BOOKS", null, "ZOHO ANALYTICS", null];
+const rightLabels = ["SALES CLOUD", "SERVICE CLOUD", null, "MARKETING CLOUD", "REST API", null, "WEBHOOKS"];
 
 /* Drawn for the left edge of a 1440 x 900 frame: straight runs with 45°
    bends, like PCB traces. The right edge reuses them rotated 180°. */
 const traces: Trace[] = [
   { d: "M0 140 H120 L160 180 H300", pad: [300, 180], speed: 3, phase: 0 },
   { d: "M0 260 H80 L120 300 V420 L160 460 H260", pad: [260, 460], speed: 2.5, phase: 0.35 },
-  { d: "M40 0 V60 L80 100 H200 L240 140 V220", pad: [240, 220], speed: 2, phase: 0.6 },
+  { d: "M40 0 V60 L80 100 H200 L240 140 V220", pad: [240, 220], speed: 2, phase: 0.6, labelAt: "below" },
   { d: "M0 560 H140 L180 600 V700 L220 740 H340", pad: [340, 740], speed: 3.5, phase: 0.15 },
   { d: "M90 900 V820 L130 780 H220", pad: [220, 780], speed: 2, phase: 0.8 },
   { d: "M0 380 H40 L70 410 V520 L100 550 H180", pad: [180, 550], speed: 4, phase: 0.5 },
@@ -93,6 +100,44 @@ function Side({
   );
 }
 
+/* Labels are drawn outside the rotated group so they stay upright.
+   Left: text ends just before the pad, above the trace.
+   Right: the pad is mirrored, so text starts just after it, below the trace. */
+function Labels({ labels, mirrored }: { labels: (string | null)[]; mirrored?: boolean }) {
+  return (
+    <g
+      className="font-mono"
+      fill="currentColor"
+      fillOpacity={0.4}
+      fontSize={9}
+      letterSpacing={1.2}
+    >
+      {traces.map((t, i) => {
+        const text = labels[i];
+        if (!text) return null;
+        const [px, py] = mirrored ? [1440 - t.pad[0], 900 - t.pad[1]] : t.pad;
+        if (t.labelAt === "below") {
+          return (
+            <text key={text} x={px} y={mirrored ? py - 12 : py + 18} textAnchor="middle">
+              {text}
+            </text>
+          );
+        }
+        return (
+          <text
+            key={text}
+            x={mirrored ? px + 8 : px - 8}
+            y={mirrored ? py + 16 : py - 9}
+            textAnchor={mirrored ? "start" : "end"}
+          >
+            {text}
+          </text>
+        );
+      })}
+    </g>
+  );
+}
+
 export function CircuitBackground() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -113,6 +158,8 @@ export function CircuitBackground() {
           showCurrent={!reduce}
           transform="translate(1440 900) rotate(180)"
         />
+        <Labels labels={leftLabels} />
+        <Labels labels={rightLabels} mirrored />
       </svg>
     </div>
   );

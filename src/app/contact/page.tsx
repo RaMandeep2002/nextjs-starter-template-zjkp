@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail, MessageCircle, Phone, Plus } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Plus } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { focusRing, h2, Label, sectionY, Serif, wrap } from "@/components/sections/home-ui";
@@ -80,54 +81,98 @@ export default function ContactPage() {
       {/* =====================================================
           1. HERO: headline + quick contact channels
       ===================================================== */}
-      <section className={`${wrap} pt-12 lg:pt-20`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <Reveal>
-            <p className="inline-flex items-center gap-2 text-sm text-fg-2">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
-              Replying within 24 hours on working days
-            </p>
-            <h1 className="mt-6 max-w-[14ch] text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4.5rem]">
-              Let&apos;s make something <Serif>useful</Serif>
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-[30px] text-fg-2">
-              Tell us what you&apos;re working towards and we&apos;ll help you
-              find the clearest next step.
-            </p>
-            <p className="mt-8 text-sm text-fg-3">Chandigarh, India · Los Angeles, USA</p>
-          </Reveal>
+      <section className={`${wrap} pt-6 lg:pt-10`}>
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-[#1a2a9e] px-6 py-14 text-white sm:px-10 sm:py-16 lg:rounded-[36px] lg:px-16 lg:py-24">
+          {/* Background photo */}
+          <Image
+            src="/assets/img-42.jpg"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 1280px) 1280px, 100vw"
+            className="-z-30 object-cover object-[70%_center]"
+          />
+          {/* Legibility wash: top-down on phones, left-to-right once the text sits beside the card */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(8,14,60,0.88)_0%,rgba(16,28,120,0.7)_55%,rgba(30,48,190,0.45)_100%)] lg:bg-[linear-gradient(100deg,rgba(8,14,60,0.9)_0%,rgba(16,28,120,0.65)_45%,rgba(40,60,220,0.15)_100%)]"
+          />
+          {/* Fine grid, fading out from the top-left */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_15%_10%,black,transparent_65%)]"
+          />
+          {/* Hairline highlight along the top edge */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+          />
 
-          {/* Channels: one card, one row per way to reach us */}
-          <Reveal>
-            <div className="rounded-3xl border border-line bg-canvas p-2">
-              <p className="px-4 pb-2 pt-4 text-sm font-medium text-fg-2">Reach us directly</p>
-              <ul className="divide-y divide-line">
-                {channels.map((c) => (
-                  <li key={c.label}>
-                    <a
-                      href={c.href}
-                      target={c.external ? "_blank" : undefined}
-                      rel={c.external ? "noopener noreferrer" : undefined}
-                      className={`group flex items-center gap-4 rounded-2xl px-4 py-4 transition-colors duration-150 hover:bg-sheet ${focusRing}`}
-                    >
-                      <c.icon size={18} strokeWidth={1.5} className="shrink-0 text-fg-3" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[13px] text-fg-3">{c.label}</span>
-                        <span className="mt-1 block truncate text-[15px] font-medium text-fg">
-                          {c.value}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        size={16}
-                        strokeWidth={1.5}
-                        className="shrink-0 text-fg-3 transition-colors duration-150 group-hover:text-fg"
-                      />
-                    </a>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+            <Reveal>
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm text-white/90 backdrop-blur-md">
+                <span aria-hidden="true" className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                </span>
+                Replying within 24 hours on working days
+              </p>
+              <h1 className="mt-6 max-w-[14ch] text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]">
+                Let&apos;s make something <Serif tone="text-inherit">useful</Serif>
+              </h1>
+              <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-[30px] text-white/75">
+                Tell us what you&apos;re working towards and we&apos;ll help you
+                find the clearest next step.
+              </p>
+              <ul className="mt-8 flex flex-wrap gap-2 text-sm text-white/85">
+                {["Chandigarh, India", "Los Angeles, USA"].map((city) => (
+                  <li
+                    key={city}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 backdrop-blur-md"
+                  >
+                    <MapPin size={14} strokeWidth={1.75} aria-hidden="true" className="text-white/60" />
+                    {city}
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            {/* Channels: frosted glass card over the photo */}
+            <Reveal>
+              <div className="rounded-3xl border border-white/20 bg-white/10 p-2 shadow-[0_30px_80px_-30px_rgba(5,10,40,0.7)] backdrop-blur-2xl">
+                <p className="px-4 pb-2 pt-4 text-sm font-medium text-white/70">Reach us directly</p>
+                <ul className="grid gap-1">
+                  {channels.map((c) => (
+                    <li key={c.label}>
+                      <a
+                        href={c.href}
+                        target={c.external ? "_blank" : undefined}
+                        rel={c.external ? "noopener noreferrer" : undefined}
+                        className="group flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4"
+                      >
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors duration-200 group-hover:border-transparent group-hover:bg-white group-hover:text-brand">
+                          <c.icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[13px] text-white/60">{c.label}</span>
+                          <span className="mt-0.5 block truncate text-[15px] font-medium text-white">
+                            {c.value}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          size={16}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                          className="shrink-0 text-white/40 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

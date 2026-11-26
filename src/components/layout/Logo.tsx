@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export function Logo() {
+/* `size` sets the image height; width follows the logo's aspect ratio. */
+export function Logo({ size = "h-10 sm:h-11" }: { size?: string }) {
   return (
     <Link
       href="/"
@@ -14,7 +15,7 @@ export function Logo() {
         alt="SRG Digi World"
         width={144}
         height={56}
-        className="h-10 w-auto sm:h-11 dark:hidden"
+        className={`${size} w-auto dark:hidden`}
         priority
       />
       {/* Dark mode */}
@@ -23,7 +24,7 @@ export function Logo() {
         alt="SRG Digi World"
         width={144}
         height={56}
-        className="hidden h-10 w-auto sm:h-11 dark:block"
+        className={`hidden ${size} w-auto dark:block`}
         priority
       />
     </Link>

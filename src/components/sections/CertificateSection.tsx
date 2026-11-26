@@ -175,7 +175,7 @@ export function CertificationSection() {
           <div>
             <Label>Certifications</Label>
             <Heading id="certs-heading" className={`mt-4 max-w-3xl ${h2}`}>
-              Active credentials on Zoho and <Serif>Salesforce</Serif>
+              Active credentials on <Serif>Zoho</Serif> and <Serif>Salesforce</Serif>
             </Heading>
           </div>
           <p className="max-w-md text-lg leading-[30px] text-fg-2 lg:justify-self-end">

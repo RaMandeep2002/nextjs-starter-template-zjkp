@@ -6,7 +6,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CountUp, HeroItem, HeroStagger } from "@/components/Motions";
 import FinalCta from "@/components/sections/FinalCTA";
 import {
-  btnPrimary,
   btnSecondary,
   focusRing,
   h2,
@@ -57,8 +56,14 @@ const services = [
 ];
 
 const pillars = [
-  { title: "Inventive", text: "We stay curious and look for the smarter route." },
-  { title: "Purposeful", text: "We keep the work anchored to outcomes that matter." },
+  {
+    title: "Inventive",
+    text: "We stay curious and look for the smarter route.",
+  },
+  {
+    title: "Purposeful",
+    text: "We keep the work anchored to outcomes that matter.",
+  },
   { title: "Human", text: "We build with your people, not around them." },
   { title: "Committed", text: "We stay close enough to make progress stick." },
 ];
@@ -96,7 +101,10 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <HeroStagger>
             <HeroItem>
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-fg-3">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex items-center gap-2 text-sm text-fg-3"
+              >
                 <Link
                   href="/"
                   className={`rounded transition-colors duration-150 hover:text-fg ${focusRing}`}
@@ -125,9 +133,33 @@ export default function AboutPage() {
 
             <HeroItem>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Link href="/contact" className={btnPrimary}>
-                  Work with us
-                  <ArrowUpRight size={16} strokeWidth={1.75} />
+                <Link
+                  href="/contact"
+                  className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
+                >
+                  {/* Text pill */}
+                  <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
+                    Work with us
+                  </span>
+                  {/* Separate arrow circle. On hover it slides from the right end to the
+                                               left end while the padding carries the text pill right, so the
+                                               two swap places; the arrow inside swaps too. Width stays the
+                                               same (3.375rem = 48px circle + 6px gap). */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
+                  >
+                    <ArrowUpRight
+                      size={18}
+                      strokeWidth={1.75}
+                      className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
+                    />
+                    <ArrowUpRight
+                      size={18}
+                      strokeWidth={1.75}
+                      className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
+                    />
+                  </span>
                 </Link>
                 <a href="#story" className={btnSecondary}>
                   Our story
@@ -166,7 +198,9 @@ export default function AboutPage() {
                 i === 2 ? "lg:border-l lg:pl-6" : ""
               }`}
             >
-              <dt className="order-2 text-[15px] text-fg-2">{sentence(s.label)}</dt>
+              <dt className="order-2 text-[15px] text-fg-2">
+                {sentence(s.label)}
+              </dt>
               <dd className="order-1 text-5xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums lg:text-6xl">
                 <CountUp value={`${s.value}${s.suffix}`} />
               </dd>
@@ -180,7 +214,9 @@ export default function AboutPage() {
       ===================================================== */}
       <Reveal>
         <section id="story" className={`scroll-mt-28 ${sectionY}`}>
-          <div className={`${wrap} grid items-center gap-16 lg:grid-cols-2 lg:gap-24`}>
+          <div
+            className={`${wrap} grid items-center gap-16 lg:grid-cols-2 lg:gap-24`}
+          >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-raised">
               <Image
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=900"
@@ -194,7 +230,8 @@ export default function AboutPage() {
             <div>
               <Label>Who we are</Label>
               <h2 className={`mt-4 ${h2}`}>
-                We get close to the work before we touch the <Serif>tools</Serif>
+                We get close to the work before we touch the{" "}
+                <Serif>tools</Serif>
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-[30px] text-fg-2">
                 Our experts help businesses reach their goals with personalised
@@ -243,7 +280,9 @@ export default function AboutPage() {
                     <h3 className="mt-12 text-2xl font-medium tracking-[-0.02em] text-fg">
                       {s.title}
                     </h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-[24px] text-fg-2">{s.text}</p>
+                    <p className="mt-3 flex-1 text-[15px] leading-[24px] text-fg-2">
+                      {s.text}
+                    </p>
                     <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-fg">
                       Learn more
                       <ArrowUpRight
@@ -270,7 +309,8 @@ export default function AboutPage() {
               <div>
                 <Label>What guides us</Label>
                 <h2 className={`mt-4 ${h2}`}>
-                  The right technology changes more than your <Serif>tools</Serif>
+                  The right technology changes more than your{" "}
+                  <Serif>tools</Serif>
                 </h2>
               </div>
               <p className="max-w-md text-lg leading-[30px] text-fg-2 lg:justify-self-end">
@@ -291,8 +331,12 @@ export default function AboutPage() {
                   <span className="font-mono text-sm tabular-nums text-fg-3">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 text-xl font-medium text-fg">{p.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[24px] text-fg-2">{p.text}</p>
+                  <h3 className="mt-6 text-xl font-medium text-fg">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[24px] text-fg-2">
+                    {p.text}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -309,7 +353,7 @@ export default function AboutPage() {
             <div>
               <p className="text-sm font-medium text-canvas/60">Our vision</p>
               <h2 className="mt-4 text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem]">
-                Make meaningful progress feel <Serif>possible</Serif>
+                Make meaningful progress feel <Serif tone="text-inherit">possible</Serif>
               </h2>
               <p className="mt-8 text-[15px] text-canvas/60">
                 Simpler · Relevant · Transformative
@@ -318,8 +362,8 @@ export default function AboutPage() {
             <blockquote className="self-end border-t border-canvas/15 pt-8 text-xl leading-[1.5] lg:text-2xl">
               In the ever-changing digital landscape, we envision and deliver
               solutions that simplify challenges for the user and remain
-              relevant, building digital capabilities that change how a
-              business works.
+              relevant, building digital capabilities that change how a business
+              works.
             </blockquote>
           </div>
         </section>
@@ -352,8 +396,12 @@ export default function AboutPage() {
                       {initials(t.name)}
                     </span>
                     <span className="leading-tight">
-                      <span className="block text-[15px] font-medium text-fg">{t.name}</span>
-                      <span className="mt-1 block text-sm text-fg-2">{t.role}</span>
+                      <span className="block text-[15px] font-medium text-fg">
+                        {t.name}
+                      </span>
+                      <span className="mt-1 block text-sm text-fg-2">
+                        {t.role}
+                      </span>
                     </span>
                   </figcaption>
                 </figure>

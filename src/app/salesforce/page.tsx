@@ -12,6 +12,7 @@ export default function SalesforcePage() {
     <PlatformOverview
       platform="Salesforce"
       logo="/assets/img/salesforce-original.svg"
+      tagline="We implement, customise and integrate Sales Cloud, Service Cloud and Marketing Cloud around the way your teams sell and support."
       intro="Salesforce is a leading CRM platform that helps businesses manage customer engagement and streamline their sales processes. Possessing a range of powerful features and integrations, Salesforce allows businesses to track leads, manage accounts, and collaborate with team members in real-time. Whether a small business or a large enterprise, Salesforce offers a flexible and scalable solution to help a business grow and succeed. With a strong focus on innovation and customer success, Salesforce is one of the most trusted and widely-used CRM platforms worldwide."
       featured={[
         {

@@ -4,7 +4,7 @@
    Every effect plays once, animates only transform, opacity or clip-path,
    uses one easing curve, and is skipped for reduced-motion users. */
 
-import { Children, isValidElement, useRef, type ReactNode } from "react";
+import { Children, isValidElement, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
@@ -33,10 +33,22 @@ const word: Variants = {
 };
 
 function Mask({ children }: { children: ReactNode }) {
+  // The mask only clips while the word rises; once it has landed the clip
+  // comes off, so effects that spill past the glyphs (the neon glow on
+  // <Serif>) are not cut off.
+  const [landed, setLanded] = useState(false);
   return (
     // pb/-mb keep descenders and the serif italic from being clipped
-    <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
-      <motion.span variants={word} className="inline-block">
+    <span
+      className={`inline-block pb-[0.12em] -mb-[0.12em] align-top ${landed ? "" : "overflow-hidden"}`}
+    >
+      <motion.span
+        variants={word}
+        className="inline-block"
+        onAnimationComplete={(def) => {
+          if (def === "show") setLanded(true);
+        }}
+      >
         {children}
       </motion.span>
     </span>
@@ -228,5 +240,42 @@ export function ScrollSettle({
         {children}
       </motion.div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------
+   SectionFlow: page sections ride in on the scroll.
+   As a section's top travels from the bottom of the screen to about
+   two-thirds of the way up, it rises, grows from 96% to full size and
+   fades up. Tied to scroll position, so it reverses when you scroll
+   back. Only transform and opacity change. Reduced motion: static.
+------------------------------------------------------------------ */
+export function SectionFlow({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.62"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [72, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [0.15, 1]);
+
+  if (reduce) return <div className={className}>{children}</div>;
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ y, scale, opacity, transformOrigin: "50% 0%" }}
+    >
+      {children}
+    </motion.div>
   );
 }

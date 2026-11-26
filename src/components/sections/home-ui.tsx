@@ -12,9 +12,9 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 export const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
-export const btnPrimary = `inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
+export const btnPrimary = `btn-swap inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
 
-export const btnSecondary = `inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-[15px] font-medium text-fg transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] ${focusRing}`;
+export const btnSecondary = `btn-swap inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-[15px] font-medium text-fg transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] ${focusRing}`;
 
 /* Section rhythm: 96 on mobile, 128 on desktop; one content width. */
 export const sectionY = "py-24 lg:py-32";
@@ -24,9 +24,16 @@ export const h2 =
   "text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] text-fg sm:text-5xl lg:text-[3.75rem]";
 
 /** The one serif italic word in a headline. */
-export function Serif({ children }: { children: ReactNode }) {
+export function Serif({
+  children,
+  tone = "text-brand dark:text-brand-ink",
+}: {
+  children: ReactNode;
+  /** Colour classes. Brand blue by default; pass "text-inherit" on dark or blue panels. */
+  tone?: string;
+}) {
   return (
-    <span className="font-serif text-[1.08em] font-normal italic tracking-[-0.01em]">
+    <span className={`neon-text font-serif text-[1.08em] font-normal italic tracking-[-0.01em] ${tone}`}>
       {children}
     </span>
   );

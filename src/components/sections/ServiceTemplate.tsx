@@ -74,10 +74,34 @@ export function ServiceTemplate({
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className={btnPrimary}>
-                Book a free consultation
-                <ArrowUpRight size={16} strokeWidth={1.75} />
-              </Link>
+               <Link
+                                                href="/contact"
+                                                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
+                                              >
+                                                {/* Text pill */}
+                                                <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
+                                                  Book a free consultation
+                                                </span>
+                                                {/* Separate arrow circle. On hover it slides from the right end to the
+                                                                             left end while the padding carries the text pill right, so the
+                                                                             two swap places; the arrow inside swaps too. Width stays the
+                                                                             same (3.375rem = 48px circle + 6px gap). */}
+                                                <span
+                                                  aria-hidden="true"
+                                                  className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
+                                                >
+                                                  <ArrowUpRight
+                                                    size={18}
+                                                    strokeWidth={1.75}
+                                                    className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
+                                                  />
+                                                  <ArrowUpRight
+                                                    size={18}
+                                                    strokeWidth={1.75}
+                                                    className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
+                                                  />
+                                                </span>
+                                              </Link>
               <a href="#process" className={btnSecondary}>
                 See how we work
               </a>
@@ -237,10 +261,11 @@ export function ServiceTemplate({
               launch and the refinements after it.
             </p>
           </div>
+        </div>
 
-          <div className="mt-12 lg:mt-16">
-            <ProcessSteps steps={service.process} />
-          </div>
+        {/* Steps break out of the 1280px column so each card gets more room */}
+        <div className="mx-auto mt-12 w-full max-w-[1600px] px-6 lg:mt-16 lg:px-8">
+          <ProcessSteps steps={service.process} />
         </div>
       </section>
 

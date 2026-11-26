@@ -162,7 +162,7 @@ const NAV: NavEntry[] = [
 ];
 
 /* Nav-sized primary button: same accent and shape as the page buttons. */
-const ctaClasses = `inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
+const ctaClasses = `btn-swap inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
 
 /* Round icon button used for the theme toggle and the menu button. */
 const iconBtn = `grid size-12 shrink-0 place-items-center rounded-full border border-line text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg ${focusRing}`;
@@ -263,7 +263,7 @@ export function Navbar() {
           <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-8">
             {/* Logo */}
             <div className="flex shrink-0 items-center xl:flex-1">
-              <Logo />
+              <Logo size="h-12 sm:h-14" />
             </div>
 
             {/* Desktop navigation: plain links, current page on a raised step */}
@@ -346,8 +346,33 @@ export function Navbar() {
             <div className="flex shrink-0 items-center justify-end gap-3 xl:flex-1">
               <ThemeToggle dark={dark} ready={themeReady} onClick={toggleTheme} />
 
-              <Link href="/contact" className={`${ctaClasses} max-xl:hidden`}>
-                Get a free consultation
+              <Link
+                href="/contact"
+                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none max-xl:hidden ${focusRing}`}
+              >
+                {/* Text pill */}
+                <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
+                  Get a free consultation
+                </span>
+                {/* Separate arrow circle. On hover it slides from the right end to the
+                  left end while the padding carries the text pill right, so the
+                  two swap places; the arrow inside swaps too. Width stays the
+                  same (3.375rem = 48px circle + 6px gap). */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
+                >
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={1.75}
+                    className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
+                  />
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={1.75}
+                    className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
+                  />
+                </span>
               </Link>
 
               <button
@@ -387,7 +412,7 @@ export function Navbar() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex h-24 items-center justify-between px-6">
-                <Logo />
+                <Logo size="h-12 sm:h-14" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -436,6 +461,7 @@ export function Navbar() {
                   className={`${ctaClasses} w-full`}
                 >
                   Get a free consultation
+                  <ArrowUpRight size={16} strokeWidth={1.75} />
                 </Link>
 
                 <div className="mt-3 grid grid-cols-2 gap-2">

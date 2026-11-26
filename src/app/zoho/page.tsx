@@ -12,6 +12,7 @@ export default function ZohoPage() {
     <PlatformOverview
       platform="Zoho"
       logo="/assets/img/zoho.svg"
+      tagline="We set up, customise and connect Zoho One, CRM, Creator, Analytics and Books so your whole business runs on one platform."
       intro="With technology redefining how we look at the world, we need something that helps us understand the nuances of running a business. Zoho offers a comprehensive suite of business tools designed to streamline processes and increase productivity. From customer relationship management (CRM) and marketing automation to accounting and project management, Zoho has everything you need to run your business efficiently. With powerful features, intuitive interfaces, and flexible pricing plans, Zoho services are well-trusted by businesses of all sizes and industries everywhere."
       signup={{
         label: "Free Signup",

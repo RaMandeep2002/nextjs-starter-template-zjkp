@@ -114,7 +114,7 @@ export function ProcessSteps({
             <motion.div
               custom={i}
               variants={card}
-              className="rounded-2xl border border-line bg-sheet p-5 transition-colors duration-200 hover:border-fg/20 sm:p-6 xl:mt-6 xl:flex-1 xl:p-7"
+              className="rounded-2xl border border-line bg-sheet p-5 transition-colors duration-200 hover:border-blue-900 sm:p-6 xl:mt-6 xl:flex-1 xl:p-7"
             >
               <p className="font-mono text-xs text-fg-3">
                 Step {String(i + 1).padStart(2, "0")}
