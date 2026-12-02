@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -38,6 +39,11 @@ export function ServiceTemplate({
     text: f.text.trim(),
   }));
   const n = service.process.length;
+  // The page one level up, for the breadcrumb
+  const parent =
+    service.category === "Zoho" || service.category === "Salesforce"
+      ? { label: service.category, href: `/${service.category.toLowerCase()}` }
+      : { label: "Services", href: "/services" };
 
   return (
     <div>
@@ -55,7 +61,12 @@ export function ServiceTemplate({
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <span>{service.category}</span>
+              <Link
+                href={parent.href}
+                className={`rounded transition-colors duration-150 hover:text-fg ${focusRing}`}
+              >
+                {parent.label}
+              </Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page" className="text-fg-2">
                 {title}
@@ -112,7 +123,7 @@ export function ServiceTemplate({
           <Reveal>
             <aside
               aria-label="At a glance"
-              className="rounded-3xl border border-line bg-canvas p-6 sm:p-8"
+              className="rounded-3xl border border-line bg-sheet dark:bg-canvas p-6 sm:p-8"
             >
               <h2 className="text-[15px] font-medium text-fg">What you get</h2>
               <ul className="mt-4 divide-y divide-line">
@@ -201,13 +212,29 @@ export function ServiceTemplate({
             {features.map((feature, i) => (
               <li
                 key={feature.title}
-                className="flex flex-col rounded-3xl border border-line bg-sheet p-6 sm:p-8 sm:[&:last-child:nth-child(odd)]:col-span-2"
+                className="group relative isolate flex flex-col overflow-hidden rounded-3xl border border-line bg-sheet p-6 transition-colors duration-300 hover:border-transparent sm:p-8 sm:[&:last-child:nth-child(odd)]:col-span-2"
               >
-                <span className="font-mono text-sm tabular-nums text-fg-3">
+                {/* Hover colour: brand blue with soft blurred light, fading
+                    in behind the card; the text turns white. Same treatment
+                    as the home services carousel and About page cards. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-brand opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 motion-reduce:transition-none"
+                >
+                  <span className="absolute -right-16 -top-16 size-48 rounded-full bg-sky-300/50 blur-3xl" />
+                  <span className="absolute -bottom-20 -left-12 size-56 rounded-full bg-indigo-900/60 blur-3xl" />
+                  <span className="absolute bottom-6 right-4 size-24 rounded-full bg-white/20 blur-2xl" />
+                </span>
+
+                <span className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover:text-white/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-10 text-xl font-medium leading-snug text-fg">{feature.title}</h3>
-                <p className="mt-3 text-[15px] leading-[24px] text-fg-2">{feature.text}</p>
+                <h3 className="mt-10 text-xl font-medium leading-snug text-fg transition-colors duration-300 group-hover:text-white">
+                  {feature.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[24px] text-fg-2 transition-colors duration-300 group-hover:text-white/85">
+                  {feature.text}
+                </p>
               </li>
             ))}
           </ol>
@@ -218,25 +245,38 @@ export function ServiceTemplate({
           5. BENEFITS: the one inverted panel on the page
       ========================================================= */}
       <section id="benefits" aria-labelledby="benefits-heading" className="scroll-mt-28 px-4 sm:px-6">
-        <div className="mx-auto grid max-w-[1280px] gap-12 rounded-3xl bg-fg px-6 py-20 text-canvas sm:px-12 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-24">
+        <div className="relative isolate mx-auto grid max-w-[1600px] gap-12 overflow-hidden rounded-3xl bg-brand px-6 py-20 text-white sm:px-12 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-24 dark:border dark:border-white/10 dark:bg-[#10183a]">
+          {/* Same treatment as the featured testimonial: brand blue with the
+              fluid photo blended in. Dark mode drops to a deep navy. */}
+          <Image
+            src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75"
+            alt=""
+            fill
+            sizes="(min-width: 1600px) 1600px, 100vw"
+            className="-z-20 object-cover opacity-40 mix-blend-soft-light dark:opacity-30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_100%_0%,rgba(255,255,255,0.14)_0%,transparent_55%),linear-gradient(160deg,transparent_40%,rgba(20,30,120,0.45)_100%)]"
+          />
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-sm font-medium text-canvas/60">The difference it makes</p>
+            <p className="text-sm font-medium text-white/75">The difference it makes</p>
             <h2
               id="benefits-heading"
               className="mt-4 text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl"
             >
               Progress your team can feel
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-[30px] text-canvas/70">
+            <p className="mt-6 max-w-md text-lg leading-[30px] text-white/80">
               We keep the work close to the outcomes your team and customers
               notice day to day.
             </p>
           </div>
 
-          <ul className="divide-y divide-canvas/15 border-y border-canvas/15">
+          <ul className="divide-y divide-white/20 border-y border-white/20">
             {service.benefits.map((benefit) => (
               <li key={benefit} className="flex items-center gap-4 py-6 text-lg sm:text-xl">
-                <Check size={18} strokeWidth={1.5} className="shrink-0 text-canvas/50" />
+                <Check size={18} strokeWidth={1.5} className="shrink-0 text-white/70" />
                 {benefit}
               </li>
             ))}
@@ -263,7 +303,7 @@ export function ServiceTemplate({
           </div>
         </div>
 
-        {/* Steps break out of the 1280px column so each card gets more room */}
+        {/* Steps use the same full width as the shared wrap */}
         <div className="mx-auto mt-12 w-full max-w-[1600px] px-6 lg:mt-16 lg:px-8">
           <ProcessSteps steps={service.process} />
         </div>

@@ -1,13 +1,20 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight, Code2, Globe2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Code2,
+  Globe2,
+  Headphones,
+  Megaphone,
+  TrendingUp,
+} from "lucide-react";
 import FinalCta from "@/components/sections/FinalCTA";
 import { HeroItem, HeroStagger } from "@/components/Motions";
+import { ProductLogoCard, type LogoProduct } from "@/components/ui/ProductLogoCard";
 import { Reveal } from "@/components/ui/Reveal";
 import {
-  btnSecondary,
   focusRing,
   h2,
   Label,
@@ -15,7 +22,11 @@ import {
   Serif,
   wrap,
 } from "@/components/sections/home-ui";
-import { siteConfig } from "@/data/site-config";
+import { services } from "@/data/services";
+import {
+  MoreServicesList,
+  type MoreService,
+} from "@/components/sections/MoreServicesList";
 
 export const metadata: Metadata = {
   // The root layout's template appends the site name.
@@ -31,24 +42,23 @@ type CoreService = {
   description: string;
   points: string[];
   href: string;
-} & (
-  | {
-      logo: string;
-      /** Variant for dark mode, e.g. black wordmark made white. */ darkLogo?: string;
-      icon?: never;
-    }
-  | { icon: LucideIcon; logo?: never; darkLogo?: never }
-);
+  logo?: string;
+  /** Variant for dark mode, e.g. black wordmark made white. */
+  darkLogo?: string;
+  squareLogo?: boolean;
+  /** Stands alone, or sits beside a shared platform logo. */
+  icon?: LucideIcon;
+};
 
-/** The four headline services, shown as big cards. */
+/** The four headline services, shown as cards with their key points. */
 const coreServices: CoreService[] = [
   {
     title: "Zoho",
-    kicker: "Advanced Partner",
+    kicker: "Authorized Partner",
     description:
       "Implement, customise and connect the full Zoho suite, from CRM and Creator to Books and Analytics, so your whole business runs on one platform.",
     points: ["Zoho One rollouts", "Creator apps", "Data migration"],
-    href: "/zoho/zoho-one",
+    href: "/zoho",
     logo: "/assets/img/zoho.svg",
   },
   {
@@ -57,8 +67,9 @@ const coreServices: CoreService[] = [
     description:
       "Sales Cloud, Service Cloud and custom Apex work by certified admins and developers, set up so your team actually adopts it.",
     points: ["Sales and Service Cloud", "Apex and Flows", "Integrations"],
-    href: "/salesforce/sales-cloud",
+    href: "/salesforce",
     logo: "/assets/img/salesforce-original.svg",
+    squareLogo: true,
   },
   {
     title: "Custom development",
@@ -92,7 +103,7 @@ const zohoProducts: CoreService[] = [
       "Data Store and Cron",
       "Custom integrations",
     ],
-    href: "/contact",
+    href: "/zoho/zoho-catalyst",
     logo: "/assets/img/zoho-catalyst.svg",
     darkLogo: "/assets/img/zoho-catalyst-dark.svg",
   },
@@ -102,7 +113,7 @@ const zohoProducts: CoreService[] = [
     description:
       "Point of sale set up for your stores, with inventory, pricing and payments synced to Zoho Books and Inventory in real time.",
     points: ["Store setup", "Inventory sync", "Books integration"],
-    href: "/contact",
+    href: "/zoho/zoho-pos",
     logo: "/assets/img/zoho-pos.svg",
     darkLogo: "/assets/img/zoho-pos-dark.svg",
   },
@@ -112,56 +123,83 @@ const zohoProducts: CoreService[] = [
     description:
       "AI agents built on Zoho Zia that answer, qualify and act inside your CRM and apps, trained on your own data and processes.",
     points: ["Agent design", "Custom actions", "CRM workflows"],
-    href: "/contact",
+    href: "/zoho/zia-agents",
     logo: "/assets/img/zoho-zia.svg",
     darkLogo: "/assets/img/zoho-zia-dark.svg",
   },
 ];
 
+/** Salesforce clouds, shown as a row of small cards under the Zoho products. */
+const salesforceProducts: CoreService[] = [
+  {
+    title: "Sales Cloud",
+    kicker: "Forecasts and automation",
+    description:
+      "Pipelines, forecasts and automation set up around how your team really sells, so reps spend more time closing.",
+    points: ["Pipeline setup", "Forecasting", "Flows"],
+    href: "/salesforce/sales-cloud",
+    logo: "/assets/img/salesforce-original.svg",
+    icon: TrendingUp,
+  },
+  {
+    title: "Service Cloud",
+    kicker: "Customer support",
+    description:
+      "Cases, queues and knowledge connected in one place, so every agent sees the full customer story.",
+    points: ["Case management", "Omni-channel", "Knowledge base"],
+    href: "/salesforce/service-cloud",
+    logo: "/assets/img/salesforce-original.svg",
+    icon: Headphones,
+  },
+  {
+    title: "Marketing Cloud",
+    kicker: "Journeys and campaigns",
+    description:
+      "Personalised journeys and campaigns driven by your CRM data, with reporting that ties spend to pipeline.",
+    points: ["Journey Builder", "Email campaigns", "Reporting"],
+    href: "/salesforce/marketing-cloud",
+    logo: "/assets/img/salesforce-original.svg",
+    icon: Megaphone,
+  },
+];
+
 /** Supporting services, shown as a numbered list. */
-const moreServices: {
-  title: string;
-  description: string;
-  points: string[];
-  href: string;
-  /** Background photo revealed when the row is hovered. */
-  image: string;
-}[] = [
+const moreServices: MoreService[] = [
   {
     title: "CRM implementation and strategy",
     description:
       "Clearer pipelines, connected customer context, and systems your team will use. We map how you sell and support today, then design the CRM around it.",
     points: ["Process mapping", "Pipeline design", "User training"],
-    href: "/salesforce",
+    href: "/services/crm-implementation",
     image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=70",
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=70",
   },
   {
     title: "Data and business intelligence",
     description:
       "Bring scattered data together so every decision is grounded in a sharper picture, with dashboards people open every morning.",
     points: ["Data cleanup", "Dashboards and reports", "KPI tracking"],
-    href: "/zoho",
+    href: "/services/data-intelligence",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=70",
   },
   {
-    title: "Cloud and infrastructure",
+    title: "Integration and automation",
     description:
-      "Reliable foundations that keep your tools, teams, and customers moving. Hosting, deployments and monitoring handled properly.",
-    points: ["Cloud hosting", "CI/CD pipelines", "Monitoring"],
-    href: "/contact",
+      "Connect Zoho, Salesforce and the rest of your tools so data moves on its own and nobody types the same thing twice.",
+    points: ["Zoho and Salesforce sync", "API integrations", "Workflows"],
+    href: "/services/integration-automation",
     image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=70",
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=70",
   },
   {
-    title: "Data security and compliance",
+    title: "Training and managed support",
     description:
-      "Practical safeguards that protect sensitive information without slowing people down: access control, audits and sensible policies.",
-    points: ["Access control", "Security audits", "Backups"],
-    href: "/contact",
+      "Ongoing admin, health checks and training for your Zoho and Salesforce setup, so it keeps up as your business changes.",
+    points: ["Admin on demand", "Health checks", "Team training"],
+    href: "/services/managed-support",
     image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=70",
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=70",
   },
   {
     title: "App development and UI/UX",
@@ -172,30 +210,34 @@ const moreServices: {
       "Design systems",
       "Mobile-ready apps",
     ],
-    href: "/website-development",
+    href: "/services/app-development",
     image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1600&q=70",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=70",
   },
 ];
 
-const projects = siteConfig.stats.find((s) => s.label === "Projects Delivered");
-
-const highlights = [
+/** "On this page" links in the hero; ids match the sections below. */
+const jumpLinks = [
   {
-    value: String(
-      coreServices.length + zohoProducts.length + moreServices.length,
-    ),
-    label: "Service areas",
+    label: "Core services",
+    href: "#core-services",
+    count: coreServices.length,
   },
-  ...(projects
-    ? [
-        {
-          value: `${projects.value}${projects.suffix}`,
-          label: "Projects delivered",
-        },
-      ]
-    : []),
-  { value: "24h", label: "Typical reply time" },
+  {
+    label: "Zoho products",
+    href: "#zoho-products",
+    count: zohoProducts.length,
+  },
+  {
+    label: "Salesforce clouds",
+    href: "#salesforce-clouds",
+    count: salesforceProducts.length,
+  },
+  {
+    label: "More ways we help",
+    href: "#more-services",
+    count: moreServices.length,
+  },
 ];
 
 export default function ServicesPage() {
@@ -205,103 +247,87 @@ export default function ServicesPage() {
           1. HERO
       ===================================================== */}
       <section className={`${wrap} pt-12 lg:pt-20`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <HeroStagger>
-            <HeroItem>
-              <nav
-                aria-label="Breadcrumb"
-                className="flex items-center gap-2 text-sm text-fg-3"
+        <HeroStagger>
+          <HeroItem>
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-sm text-fg-3"
+            >
+              <Link
+                href="/"
+                className={`rounded transition-colors duration-150 hover:text-fg ${focusRing}`}
               >
-                <Link
-                  href="/"
-                  className={`rounded transition-colors duration-150 hover:text-fg ${focusRing}`}
-                >
-                  Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page" className="text-fg-2">
-                  Services
-                </span>
-              </nav>
-            </HeroItem>
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-fg-2">
+                Services
+              </span>
+            </nav>
+          </HeroItem>
 
-            <HeroItem>
-              <h1 className="mt-8 text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4.5rem]">
-                Everything we set up, build and <Serif>support</Serif>
-              </h1>
-            </HeroItem>
+          <HeroItem>
+            <h1 className="mt-8 max-w-5xl text-balance text-[2.75rem] font-medium leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[5.5rem]">
+              Everything we set up, build and <Serif>support</Serif>
+            </h1>
+          </HeroItem>
 
+          <div className="mt-12 grid gap-12 border-t border-line pt-10 lg:mt-16 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <HeroItem>
-              <p className="mt-6 max-w-xl text-lg leading-[30px] text-fg-2">
+              <p className="max-w-lg text-lg leading-[30px] text-fg-2">
                 From the first idea to the systems that keep it running, we
                 bring strategy, design, and technology together around your
                 goals.
               </p>
+              <div className="mt-8"></div>
             </HeroItem>
 
+            {/* Jump links to each group of services on this page */}
             <HeroItem>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact"
-                  className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
-                >
-                  {/* Text pill */}
-                  <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
-                    Talk to our team
-                  </span>
-                  {/* Separate arrow circle. On hover it slides from the right end to the
-                                                               left end while the padding carries the text pill right, so the
-                                                               two swap places; the arrow inside swaps too. Width stays the
-                                                               same (3.375rem = 48px circle + 6px gap). */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
-                  >
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.75}
-                      className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
-                    />
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.75}
-                      className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
-                    />
-                  </span>
-                </Link>
-                <a href="#core-services" className={btnSecondary}>
-                  Browse services
-                </a>
-              </div>
+              <nav aria-labelledby="on-this-page">
+                <h2 id="on-this-page" className="text-sm font-medium text-fg-3">
+                  On this page
+                </h2>
+                <ul className="mt-3 border-t border-line">
+                  {jumpLinks.map((l, i) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        className={`group flex items-center gap-4 border-b border-line py-4 transition-colors duration-150 ${focusRing}`}
+                      >
+                        <span className="w-6 font-mono text-sm tabular-nums text-fg-3">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="flex-1 text-lg font-medium text-fg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none">
+                          {l.label}
+                        </span>
+                        <span className="text-sm tabular-nums text-fg-3">
+                          {l.count}
+                        </span>
+                        <span className="grid size-8 place-items-center rounded-full border border-line text-fg-3 transition-colors duration-150 group-hover:border-transparent group-hover:bg-amber-300 group-hover:text-neutral-900">
+                          <ArrowDown
+                            size={16}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </HeroItem>
-          </HeroStagger>
-
-          <HeroStagger>
-            <HeroItem>
-              <dl className="divide-y divide-line border-y border-line lg:ml-auto lg:max-w-sm">
-                {highlights.map((h) => (
-                  <div
-                    key={h.label}
-                    className="flex items-baseline justify-between gap-6 py-6"
-                  >
-                    <dt className="text-[15px] text-fg-2">{h.label}</dt>
-                    <dd className="text-5xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums">
-                      {h.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </HeroItem>
-          </HeroStagger>
-        </div>
+          </div>
+        </HeroStagger>
       </section>
 
       {/* =====================================================
-          2. CORE SERVICES: big cards
+          2. CORE SERVICES: logo cards
       ===================================================== */}
       <Reveal>
         <section id="core-services" className={`scroll-mt-24 ${sectionY}`}>
-          <div className={wrap}>
+          {/* Same width as the shared wrap; four cards fit in one row. */}
+          <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
             <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
               <div>
                 <Label>Core services</Label>
@@ -315,28 +341,38 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6">
-              {coreServices.map((s) => (
+            <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6 xl:grid-cols-4">
+              {coreServices.map((s, i) => (
                 <li key={s.title}>
-                  <CoreCard service={s} />
+                  <ProductLogoCard
+                    delay={0.15 + i * 0.12}
+                    product={{ ...toProduct(s), points: s.points }}
+                  />
                 </li>
               ))}
             </ul>
 
-            {/* Specialist Zoho products */}
-            <div className="mt-16 flex items-center gap-4 lg:mt-20">
-              <h3 className="shrink-0 text-sm font-medium text-fg-2">
-                Specialist Zoho products
-              </h3>
-              <span aria-hidden="true" className="h-px flex-1 bg-line" />
-            </div>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {zohoProducts.map((s) => (
-                <li key={s.title}>
-                  <CoreCard service={s} />
-                </li>
-              ))}
-            </ul>
+            {/* Specialist products: three logo cards plus a "view all" tile */}
+            <ProductGroup
+              id="zoho-products"
+              title="Specialist Zoho products"
+              products={zohoProducts}
+              viewAll={{
+                label: "View all Zoho services",
+                href: "/zoho",
+                category: "Zoho",
+              }}
+            />
+            <ProductGroup
+              id="salesforce-clouds"
+              title="Salesforce clouds"
+              products={salesforceProducts}
+              viewAll={{
+                label: "View all Salesforce services",
+                href: "/salesforce",
+                category: "Salesforce",
+              }}
+            />
           </div>
         </section>
       </Reveal>
@@ -345,7 +381,10 @@ export default function ServicesPage() {
           3. MORE SERVICES: numbered list
       ===================================================== */}
       <Reveal>
-        <section className={`border-t border-line ${sectionY}`}>
+        <section
+          id="more-services"
+          className={`scroll-mt-24 border-t border-line ${sectionY}`}
+        >
           <div className={wrap}>
             <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
               <div>
@@ -360,64 +399,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <ol className="mt-12 border-t border-line lg:mt-16">
-              {moreServices.map((s, i) => (
-                <li
-                  key={s.title}
-                  /* Hover (or keyboard focus inside) expands the row and fades
-                     in the service photo behind it. */
-                  className="group/row relative isolate grid gap-4 overflow-hidden border-b border-line px-4 py-8 transition-[padding,border-radius,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-3xl hover:border-transparent hover:py-14 focus-within:rounded-3xl focus-within:border-transparent focus-within:py-14 motion-reduce:transition-none lg:grid-cols-[64px_1.1fr_1.4fr_1fr] lg:gap-8 lg:px-8 lg:py-10 lg:hover:py-20 lg:focus-within:py-20"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/row:opacity-100 group-focus-within/row:opacity-100 motion-reduce:transition-none"
-                  >
-                    <Image
-                      src={s.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1280px) 1280px, 100vw"
-                      className="scale-110 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:scale-100 group-focus-within/row:scale-100 motion-reduce:transition-none"
-                    />
-                    {/* Scrim keeps the white text readable on any photo. */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/45" />
-                  </div>
-
-                  <span className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover/row:text-white/70 group-focus-within/row:text-white/70">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-fg transition-[color,font-size] duration-300 group-hover/row:text-white group-focus-within/row:text-white lg:group-hover/row:text-3xl lg:group-focus-within/row:text-3xl">
-                    {s.title}
-                  </h3>
-                  <p className="text-[15px] leading-[24px] text-fg-2 transition-colors duration-300 group-hover/row:text-white/80 group-focus-within/row:text-white/80">
-                    {s.description}
-                  </p>
-                  <div className="flex flex-col gap-4 lg:items-end">
-                    <ul className="flex flex-wrap gap-2 lg:justify-end">
-                      {s.points.map((p) => (
-                        <li
-                          key={p}
-                          className="flex h-8 items-center rounded-full border border-line px-3 text-sm text-fg-2 transition-colors duration-300 group-hover/row:border-white/30 group-hover/row:bg-white/10 group-hover/row:text-white group-focus-within/row:border-white/30 group-focus-within/row:bg-white/10 group-focus-within/row:text-white"
-                        >
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      href={s.href}
-                      className={`group inline-flex items-center gap-2 rounded text-sm font-medium text-fg transition-colors duration-300 group-hover/row:text-white group-focus-within/row:text-white ${focusRing}`}
-                    >
-                      Learn more
-                      <ArrowUpRight
-                        size={16}
-                        strokeWidth={1.5}
-                        className="text-fg-3 transition-[color,transform] duration-300 group-hover:text-fg group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-white group-focus-within/row:text-white"
-                      />
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <MoreServicesList services={moreServices} />
           </div>
         </section>
       </Reveal>
@@ -431,67 +413,117 @@ export default function ServicesPage() {
 }
 
 /* ---------------- Pieces ---------------- */
-function CoreCard({ service }: { service: CoreService }) {
-  const Icon = service.icon;
-  return (
-    <Link
-      href={service.href}
-      className={`group flex h-full flex-col rounded-3xl border border-line bg-sheet p-2 transition-colors duration-150 hover:border-fg/20 ${focusRing}`}
-    >
-      {/* Visual panel: the platform's own logo, or a plain line icon */}
-      <div className="relative flex h-56 items-center justify-center rounded-2xl bg-canvas sm:h-64">
-        <span className="absolute right-4 top-4 text-sm text-fg-3">
-          {service.kicker}
-        </span>
-        {service.logo ? (
-          <>
-            <Image
-              src={service.logo}
-              alt={`${service.title} logo`}
-              width={200}
-              height={90}
-              className={`h-16 w-auto object-contain sm:h-20 ${service.darkLogo ? "dark:hidden" : ""}`}
-            />
-            {service.darkLogo && (
-              <Image
-                src={service.darkLogo}
-                alt={`${service.title} logo`}
-                width={200}
-                height={90}
-                className="hidden h-16 w-auto object-contain dark:block sm:h-20"
-              />
-            )}
-          </>
-        ) : (
-          Icon && <Icon size={48} strokeWidth={1.25} className="text-fg-2" />
-        )}
-      </div>
+/** A service in the shape the logo card takes. */
+function toProduct(s: CoreService): LogoProduct {
+  return {
+    title: s.title,
+    desc: s.description,
+    link: s.href,
+    eyebrow: s.kicker,
+    logo: s.logo,
+    darkLogo: s.darkLogo,
+    squareLogo: s.squareLogo,
+    icon: s.icon,
+  };
+}
 
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-3xl font-medium tracking-[-0.02em] text-fg">
-            {service.title}
-          </h3>
-          <ArrowUpRight
-            size={20}
-            strokeWidth={1.5}
-            className="mt-2 shrink-0 text-fg-3 transition-colors duration-150 group-hover:text-fg"
-          />
-        </div>
-        <p className="mt-3 flex-1 text-[15px] leading-[24px] text-fg-2">
-          {service.description}
-        </p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {service.points.map((p) => (
-            <li
-              key={p}
-              className="flex h-8 items-center rounded-full border border-line px-3 text-sm text-fg-2"
-            >
-              {p}
-            </li>
-          ))}
-        </ul>
+function ProductGroup({
+  id,
+  title,
+  products,
+  viewAll,
+}: {
+  id: string;
+  title: string;
+  products: CoreService[];
+  viewAll: { label: string; href: string; category: string };
+}) {
+  /* Products in this platform that the row above does not already show. */
+  const shown = new Set(products.map((p) => p.title));
+  const all = services.filter((s) => s.category === viewAll.category);
+  const others = all.filter((s) => !shown.has(s.title)).map((s) => s.title);
+
+  return (
+    <>
+      {/* A full-width rule and a large heading, so each group reads as its own
+          section */}
+      <div
+        id={id}
+        className="mt-20 scroll-mt-24 border-t border-line pt-12 lg:mt-28 lg:pt-16"
+      >
+        <h3 className="text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
+          {title}
+        </h3>
       </div>
-    </Link>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-6 xl:grid-cols-4">
+        {products.map((s, i) => (
+          <li key={s.title}>
+            <ProductLogoCard
+              heading="h4"
+              delay={0.15 + i * 0.12}
+              product={toProduct(s)}
+            />
+          </li>
+        ))}
+        <li>
+          <Link
+            href={viewAll.href}
+            className={`group relative isolate flex h-full min-h-64 flex-col overflow-hidden rounded-3xl bg-brand p-6 text-white transition-colors duration-300 hover:bg-brand-hover sm:p-7 ${focusRing}`}
+          >
+            {/* Oversized outline arrow as a quiet backdrop; drifts on hover. */}
+            <ArrowUpRight
+              aria-hidden="true"
+              size={220}
+              strokeWidth={0.75}
+              className="pointer-events-none absolute -bottom-12 -right-12 -z-10 text-white/10 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:translate-x-3 motion-reduce:transition-none"
+            />
+
+            <span className="flex items-baseline gap-2">
+              <span className="text-5xl font-medium leading-none tracking-[-0.03em] tabular-nums">
+                {all.length}
+              </span>
+              <span className="text-sm text-white/70">
+                {viewAll.category} services
+              </span>
+            </span>
+
+            {others.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {others.map((t) => (
+                  <li
+                    key={t}
+                    className="flex h-7 items-center rounded-full bg-white/10 px-2.5 text-[13px] text-white/90"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <span className="mt-auto flex items-end justify-between gap-4 pt-8">
+              <span className="text-xl font-medium leading-tight tracking-[-0.02em]">
+                {viewAll.label}
+              </span>
+              {/* Arrow circle; the arrow exits top-right and a new one enters. */}
+              <span
+                aria-hidden="true"
+                className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-colors duration-300 group-hover:bg-amber-400"
+              >
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.75}
+                  className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6 motion-reduce:transition-none"
+                />
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.75}
+                  className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:transition-none"
+                />
+              </span>
+            </span>
+          </Link>
+        </li>
+      </ul>
+    </>
   );
 }

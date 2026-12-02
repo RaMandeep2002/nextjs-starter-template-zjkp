@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site-config";
-import { services } from "@/data/services";
+import { services, supportServices } from "@/data/services";
+import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -50,6 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/case-studies`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/careers`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -75,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => {
+  const serviceRoutes: MetadataRoute.Sitemap = [...services, ...supportServices].map((s) => {
     const parent = s.category.toLowerCase().replace(/\s+/g, "-");
     return {
       url: `${baseUrl}/${parent}/${s.slug}`,
@@ -85,6 +92,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...serviceRoutes];
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
+    url: `${baseUrl}/case-studies/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
 }
 

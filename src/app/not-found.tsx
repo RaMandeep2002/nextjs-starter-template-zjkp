@@ -16,13 +16,13 @@ const PAGES = [
   { href: "/salesforce", label: "Salesforce", note: "Setup and integrations" },
   { href: "/website-development", label: "Website development", note: "Design and build" },
   { href: "/custom-development", label: "Custom development", note: "Apps and tooling" },
-  { href: "/digital-marketing", label: "Digital marketing", note: "Campaigns and SEO" },
+  { href: "/case-studies", label: "Case studies", note: "Projects and results" },
   { href: "/careers", label: "Careers", note: "Open roles" },
 ] as const;
 
 export default function NotFound() {
   return (
-    <section className="mx-auto w-full max-w-[1400px] px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20 lg:px-14">
+    <section className="mx-auto w-full max-w-[1600px] px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20 lg:px-14">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-16">
         {/* Message */}
         <div className="max-w-xl">

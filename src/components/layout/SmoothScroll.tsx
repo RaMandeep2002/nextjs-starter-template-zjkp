@@ -1,7 +1,72 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import Lenis from "lenis";
+import Lenis, { type VirtualScrollData } from "lenis";
+
+/* ------------------------------------------------------------------
+   Section snap: elements marked data-snap catch the scroll.
+   Once the wheel goes quiet, the page glides on to the next snap point
+   if it is close enough. It only ever moves the way the visitor was
+   scrolling, so it never pulls them back, and sections taller than the
+   screen can still be read through. Desktop wheel and trackpad only;
+   scroll-margin-top on a section shifts where it lands.
+------------------------------------------------------------------ */
+const SNAP_IDLE = 180; // ms without wheel input before snapping
+const SNAP_REACH = 0.5; // how far it reaches, as a share of the screen
+const SNAP_MEDIA = "(min-width: 1024px)";
+
+/** Document position, ignoring transforms (sections move as they enter). */
+function layoutTop(el: HTMLElement) {
+  let top = 0;
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) {
+    top += n.offsetTop;
+  }
+  return top;
+}
+
+function snapPoints(limit: number) {
+  const vh = window.innerHeight;
+  const points: number[] = [];
+  document.querySelectorAll<HTMLElement>("[data-snap]").forEach((el) => {
+    const top = layoutTop(el);
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    points.push(top - margin);
+    // Taller than the screen: its last screenful is a resting point too
+    if (el.offsetHeight > vh - margin) points.push(top + el.offsetHeight - vh);
+  });
+  return points.map((p) => Math.round(Math.min(Math.max(p, 0), limit)));
+}
+
+function attachSnap(lenis: Lenis) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const snap = (direction: number) => {
+    if (lenis.isStopped || !window.matchMedia(SNAP_MEDIA).matches) return;
+    if (document.body.style.overflow === "hidden") return; // menu open
+
+    const from = lenis.targetScroll; // where the glide would end
+    const ahead = snapPoints(lenis.limit)
+      .map((point) => ({ point, distance: (point - from) * direction }))
+      .filter(({ distance }) => distance > 2 && distance <= window.innerHeight * SNAP_REACH)
+      .sort((a, b) => a.distance - b.distance)[0];
+
+    if (ahead) lenis.scrollTo(ahead.point, { lerp: 0.07 });
+  };
+
+  const onInput = ({ deltaX, deltaY, event }: VirtualScrollData) => {
+    clearTimeout(timer);
+    if (event.type !== "wheel" || (event as WheelEvent).ctrlKey) return;
+    if (Math.abs(deltaX) >= Math.abs(deltaY)) return; // sideways, e.g. a carousel
+    if ((event.target as Element | null)?.closest?.("[data-lenis-prevent]")) return;
+    timer = setTimeout(() => snap(Math.sign(deltaY)), SNAP_IDLE);
+  };
+
+  const off = lenis.on("virtual-scroll", onInput);
+  return () => {
+    clearTimeout(timer);
+    off();
+  };
+}
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -26,7 +91,12 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       autoRaf: true,
     });
 
-    return () => lenis.destroy();
+    const detachSnap = attachSnap(lenis);
+
+    return () => {
+      detachSnap();
+      lenis.destroy();
+    };
   }, []);
 
   return <>{children}</>;

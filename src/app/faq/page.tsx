@@ -40,7 +40,7 @@ export default function FaqPage() {
 
       <section className="px-2 pb-6 pt-4 sm:px-5 sm:pt-6 lg:pt-10">
         <div className="rounded-[24px] py-12 sm:rounded-[28px] sm:py-20 lg:rounded-[36px] lg:py-28">
-          <div className={`mx-auto w-full max-w-[1430px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16 xl:gap-24`}>
+          <div className={`mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16 xl:gap-24`}>
             {/* Left: heading + help card, sticky on desktop */}
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Reveal>
@@ -80,7 +80,7 @@ function HelpCard() {
   return (
     <div className="relative isolate mt-8 max-w-md overflow-hidden sm:mt-10 rounded-3xl border border-line bg-white p-6 text-center sm:p-8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.25)] dark:bg-sheet lg:mt-14">
       <Image
-        src="/assets/img-42.jpg"
+        src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75"
         alt=""
         fill
         sizes="448px"

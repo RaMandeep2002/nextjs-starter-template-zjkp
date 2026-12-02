@@ -1,64 +1,23 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
-import { SectionHeading } from "../ui/SectionHeading";
-import { ServicesCarousel } from "../ui/ServicesCarousel";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import Hero from "./Hero";
 import AboutSection from "./About";
-import { CertificationSection } from "./CertificateSection";
+// import VisionSection from "./VisionSection";
+import {
+  CertificationSection,
+  featuredCerts,
+  otherCerts,
+  type CertBrand,
+} from "./CertificateSection";
 import TestimonialsMarquee from "./testimonialsSection";
-import { Container } from "../layout/layoutsection";
+import { ServicesCarousel } from "../ui/ServicesCarousel";
 import FinalCta from "./FinalCTA";
 import StatsSection from "./StatsSection";
 import TextMarquee from "./TextMarquee";
-import { DriftBlob, StaggerGroup, StaggerItem } from "../Motions";
-import { h2, Label, sectionY, Serif, wrap } from "./home-ui";
+import { focusRing, h2, Label, sectionY, Serif, wrap } from "./home-ui";
 import { Heading, Item, SectionFlow, Stagger } from "../ui/motion-kit";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F56F1] dark:focus-visible:outline-[#a3ff12]";
-
-/* =====================================================================
-   TRUST STRIP
-===================================================================== */
-export function TrustStrip() {
-  return (
-    <Container className="relative">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-slate-200 py-7 text-sm dark:border-slate-800">
-        <motion.span
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="font-semibold text-slate-500"
-        >
-          Trusted by teams building what’s next
-        </motion.span>
-        <StaggerGroup className="flex flex-wrap gap-x-8 gap-y-3 font-display text-lg font-bold tracking-tight text-slate-400">
-          {["ZOHO", "salesforce", "Next.js", "HubSpot"].map((name) => (
-            <StaggerItem
-              key={name}
-              className="transition-colors duration-300 hover:text-slate-700 dark:hover:text-white"
-            >
-              {name}
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </div>
-    </Container>
-  );
-}
-
 
 /* =====================================================================
    PARTNERS
@@ -66,57 +25,140 @@ export function TrustStrip() {
 ===================================================================== */
 
 type Brand = {
+  id: CertBrand;
   name: string;
   src: string;
   tier: string;
+  /** Platform colour, used for the soft glow and the tier icon. */
+  accent: string;
 };
 
 const brands: Brand[] = [
-  { name: "Zoho", src: "/assets/img/zoho.svg", tier: "Advanced Partner" },
   {
+    id: "zoho",
+    name: "Zoho",
+    src: "/assets/img/zoho.svg",
+    tier: "Authorized Partner",
+    accent: "#E42527",
+  },
+  {
+    id: "salesforce",
     name: "Salesforce",
     src: "/assets/img/salesforce-original.svg",
     tier: "Certified experts",
+    accent: "#00A1E0",
   },
 ];
 
-/* Mirrors the credentials shown in CertificationSection. */
-const credentials: { brand: Brand["name"]; label: string }[] = [
-  { brand: "Zoho", label: "Advanced Partner" },
-  { brand: "Salesforce", label: "Platform Administrator" },
-  { brand: "Zoho", label: "AI Enabled Partner" },
-  { brand: "Salesforce", label: "Platform Developer I" },
-  { brand: "Zoho", label: "CRM Certified Administrator" },
-  { brand: "Salesforce", label: "Platform Developer II" },
-  { brand: "Zoho", label: "Creator Certified Developer" },
-  { brand: "Salesforce", label: "Advanced Administrator" },
-];
+/* Read from the same list as CertificationSection, so the two never drift.
+   "Zoho CRM" + "Certified Administrator" reads as "CRM Certified Administrator". */
+const allCerts = [...featuredCerts, ...otherCerts];
+
+function credentialsFor(brand: Brand) {
+  return allCerts
+    .filter((c) => c.brand === brand.id)
+    .map((c) => {
+      const product = c.title.replace(brand.name, "").trim();
+      return {
+        label: product ? `${product} ${c.subtitle}` : c.subtitle,
+        image: c.image,
+        /* Wide product wordmarks (they carry a darkImage) don't fit a round
+           badge plate, so only true badges go in the badge row. */
+        isBadge: !c.darkImage,
+      };
+    });
+}
 
 function PartnerCard({ brand }: { brand: Brand }) {
-  const held = credentials.filter((c) => c.brand === brand.name);
+  const held = credentialsFor(brand);
+  const badges = held.filter((c) => c.isBadge);
+  /* The tier is already the card's subtitle, so don't list it twice. */
+  // const chips = held.filter((c) => c.label !== brand.tier);
 
   return (
-    <Item as="li" className="flex h-full flex-col rounded-2xl border border-line bg-sheet p-6">
-      <div className="flex h-12 items-center">
-        <Image
-          src={brand.src}
-          alt={`${brand.name} logo`}
-          width={120}
-          height={48}
-          style={{ height: 40, width: "auto" }}
+    <Item as="li" className="h-full">
+      <div className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-sheet p-6 transition-[border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-fg/15 hover:shadow-[0_24px_48px_-24px_rgba(10,20,60,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+        {/* Soft glow in the platform's colour, brighter on hover */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-20 -z-10 size-56 rounded-full opacity-[0.12] blur-3xl transition-opacity duration-500 group-hover:opacity-25 dark:opacity-20 dark:group-hover:opacity-35"
+          style={{ backgroundColor: brand.accent }}
         />
-      </div>
-      <p className="mt-6 text-lg font-medium text-fg">{brand.name}</p>
-      <p className="mt-1 text-sm text-fg-2">{brand.tier}</p>
 
-      <ul className="mt-6 space-y-2 border-t border-line pt-4">
-        {held.map((c) => (
-          <li key={c.label} className="flex items-center gap-2 text-sm text-fg-2">
-            <Check size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" />
-            {c.label}
-          </li>
-        ))}
-      </ul>
+        {/* Logo tile + credential count */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex h-16 min-w-20 items-center justify-center">
+            <Image
+              src={brand.src}
+              alt={`${brand.name} logo`}
+              width={120}
+              height={48}
+              style={{ height: 40, width: "auto" }}
+            />
+          </div>
+          {/* <div className="text-right">
+            <p className="text-4xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums">
+              {held.length}
+            </p>
+            <p className="mt-1 text-xs text-fg-3">credentials</p>
+          </div> */}
+        </div>
+
+        <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-fg">
+          {brand.name}
+        </h3>
+        <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-fg-2">
+          <BadgeCheck
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            style={{ color: brand.accent }}
+          />
+          {brand.tier}
+        </p>
+
+        {/* The real badges, overlapping like an avatar stack */}
+        {badges.length > 0 && (
+          <div className="mt-6 flex -space-x-3" aria-hidden="true">
+            {badges.map((c, i) => (
+              <span
+                key={c.label}
+                className="relative grid size-12 place-items-center rounded-full bg-white shadow-sm ring-2 ring-sheet transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[calc(var(--i)*4px)] motion-reduce:transition-none"
+                style={{ ["--i" as string]: i, zIndex: badges.length - i }}
+              >
+                <span className="relative size-9">
+                  <Image src={c.image} alt="" fill sizes="36px" className="object-contain" />
+                </span>
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Credentials as chips */}
+        {/* <ul className="mt-6 flex flex-wrap gap-2">
+          {chips.map((c) => (
+            <li
+              key={c.label}
+              className="rounded-full border border-line bg-canvas/60 px-3 py-1 text-[13px] text-fg-2"
+            >
+              {c.label}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#certifications"
+          className={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-6 text-sm font-medium text-fg transition-colors hover:text-brand ${focusRing}`}
+        >
+          View certifications
+          <ArrowUpRight
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </a> */}
+      </div>
     </Item>
   );
 }
@@ -147,176 +189,6 @@ export function BrandCarousel() {
 }
 
 /* =====================================================================
-   FAQ (animated accordion)
-===================================================================== */
-const faqs = [
-  {
-    q: "How quickly can SRG Digi World begin our implementation or custom build?",
-    a: "Typically within 5 to 7 business days following our initial discovery call and scope alignment. We dedicate a senior architect and engineering pod from day one so there is no handoff lag.",
-  },
-  {
-    q: "We have messy legacy data in spreadsheets or old CRMs. Can you clean and migrate it?",
-    a: "Yes. Data hygiene and migration are core to our service. We build custom extraction, deduplication, and transformation scripts to ensure clean, structured imports into Zoho or Salesforce with zero data loss.",
-  },
-  {
-    q: "Are your developers certified in Zoho and Salesforce?",
-    a: "Yes, our team holds active certifications in Salesforce (Administrator, Platform Developer I & II, CPQ Specialist) and Zoho (Advanced Partner & Implementation Specialist), ensuring compliance with official best practices.",
-  },
-  {
-    q: "What happens after our project launches? Do you provide ongoing maintenance?",
-    a: "We offer tailored SLA support packages including 24/7 emergency error monitoring, ongoing feature additions, periodic schema optimizations, and quarterly workflow audits.",
-  },
-  {
-    q: "Can you build custom web applications that integrate bi-directionally with our CRM?",
-    a: "Absolutely. We specialize in building Next.js web applications, client portals, and e-commerce storefronts that communicate in real-time with your CRM and backend databases via secure REST APIs and webhooks.",
-  },
-];
-
-export function FaqSection() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-  const reduce = useReducedMotion();
-
-  return (
-    <section
-      aria-label="Frequently asked questions"
-      className="px-3 py-4 sm:px-5"
-    >
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#f7f6f2] py-20 dark:bg-[#090d18] sm:py-24 lg:py-32">
-        <DriftBlob className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#3F56F1]/10 blur-3xl dark:bg-[#3F56F1]/20" />
-        <DriftBlob className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-[#a3ff12]/10 blur-[120px] dark:bg-[#a3ff12]/5" />
-
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-            {/* Left: sticky heading */}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: EASE }}
-              className="lg:sticky lg:top-28 lg:self-start"
-            >
-              <SectionHeading
-                eyebrow="Frequently Asked Questions"
-                title="Everything you need to know about partnering with us."
-                text="Have a specific challenge? Here are answers to the most common questions leaders ask before kicking off an engagement."
-              />
-
-              <Link
-                href="/contact"
-                className={`group mt-8 inline-flex items-center gap-2 rounded-full text-sm font-bold text-[#3F56F1] dark:text-[#a3ff12] ${focusRing}`}
-              >
-                Still have questions? Talk to us
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
-                />
-              </Link>
-            </motion.div>
-
-            {/* Right: accordion */}
-            <StaggerGroup className="space-y-3.5">
-              {faqs.map((faq, idx) => {
-                const isOpen = openIdx === idx;
-                const buttonId = `faq-button-${idx}`;
-                const panelId = `faq-panel-${idx}`;
-
-                return (
-                  <StaggerItem key={faq.q}>
-                    <div
-                      className={`overflow-hidden rounded-3xl border transition-all duration-300 ${
-                        isOpen
-                          ? "border-[#3F56F1]/40 bg-white shadow-xl shadow-[#3F56F1]/5 dark:border-[#a3ff12]/40 dark:bg-[#0c1022] dark:shadow-none"
-                          : "border-black/5 bg-white/70 hover:border-black/10 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20"
-                      }`}
-                    >
-                      <h3>
-                        <button
-                          id={buttonId}
-                          type="button"
-                          onClick={() => setOpenIdx(isOpen ? null : idx)}
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          className={`group flex w-full items-center gap-4 p-5 text-left sm:gap-6 sm:p-6 ${focusRing}`}
-                        >
-                          <span
-                            className={`text-sm font-bold tabular-nums transition-colors duration-300 ${
-                              isOpen
-                                ? "text-[#3F56F1] dark:text-[#a3ff12]"
-                                : "text-slate-400"
-                            }`}
-                          >
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-
-                          <span className="flex-1 text-base font-bold text-slate-950 transition-transform duration-300 group-hover:translate-x-1 dark:text-white sm:text-lg">
-                            {faq.q}
-                          </span>
-
-                          <motion.span
-                            animate={{ rotate: isOpen ? 45 : 0 }}
-                            transition={
-                              reduce
-                                ? { duration: 0 }
-                                : {
-                                    type: "spring",
-                                    stiffness: 300,
-                                    damping: 20,
-                                  }
-                            }
-                            className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-300 ${
-                              isOpen
-                                ? "border-transparent bg-[#3F56F1] text-white dark:bg-[#a3ff12] dark:text-slate-950"
-                                : "border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400"
-                            }`}
-                          >
-                            <Plus size={18} />
-                          </motion.span>
-                        </button>
-                      </h3>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            id={panelId}
-                            role="region"
-                            aria-labelledby={buttonId}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{
-                              duration: reduce ? 0 : 0.4,
-                              ease: EASE,
-                            }}
-                            className="overflow-hidden"
-                          >
-                            <motion.p
-                              initial={reduce ? false : { y: -8 }}
-                              animate={{ y: 0 }}
-                              transition={{
-                                duration: 0.4,
-                                ease: EASE,
-                                delay: 0.05,
-                              }}
-                              className="border-t border-black/5 px-5 pb-6 pt-4 text-sm leading-relaxed text-slate-600 dark:border-white/10 dark:text-neutral-400 sm:px-6 sm:pl-[4.5rem] sm:pr-20 sm:text-base"
-                            >
-                              {faq.a}
-                            </motion.p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-          </div>
-        </Container>
-      </div>
-    </section>
-  );
-}
-
-/* =====================================================================
    PAGE
 ===================================================================== */
 export default function HomePage() {
@@ -324,43 +196,42 @@ export default function HomePage() {
     <div className="overflow-hidden">
       {/* The hero plays its own load animation. Every section after it
           rides in on the scroll (SectionFlow), and its headline, cards and
-          photos then animate inside it. */}
-      <Hero />
-      <SectionFlow>
+          photos then animate inside it. `snap` sections catch the scroll;
+          the thin marquees between them do not. */}
+      <div data-snap className="scroll-mt-(--banner-h)">
+        <Hero />
+      </div>
+      <SectionFlow snap watermark="Partners">
         <BrandCarousel />
       </SectionFlow>
-      <SectionFlow>
+      <SectionFlow snap watermark="About">
         <AboutSection />
       </SectionFlow>
+      {/* <SectionFlow>
+        <VisionSection />
+      </SectionFlow> */}
       <SectionFlow>
         <TextMarquee ariaLabel="What we work on" />
       </SectionFlow>
-      <SectionFlow>
+      <SectionFlow snap watermark="Services">
         <ServicesCarousel />
       </SectionFlow>
-      <SectionFlow>
-        <TextMarquee
-          items={["Strategy", "Design", "Integrations", "Automation", "Analytics", "Support"]}
-          direction="right"
-          ariaLabel="Our capabilities"
-        />
-      </SectionFlow>
-      <SectionFlow>
+      <SectionFlow snap watermark="Certified">
         <CertificationSection />
       </SectionFlow>
-      <SectionFlow>
+      <SectionFlow snap watermark="Impact">
         <StatsSection />
       </SectionFlow>
-      <SectionFlow>
+      {/* <SectionFlow>
         <TextMarquee
           items={["Sales", "Support", "Finance", "One record"]}
           ariaLabel="Sales, support and finance in one record"
         />
-      </SectionFlow>
-      <SectionFlow>
+      </SectionFlow> */}
+      <SectionFlow snap watermark="Clients">
         <TestimonialsMarquee />
       </SectionFlow>
-      <SectionFlow>
+      <SectionFlow snap watermark="Contact" className="scroll-mt-24">
         <FinalCta />
       </SectionFlow>
     </div>

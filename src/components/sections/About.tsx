@@ -111,10 +111,10 @@ export default function AboutSection() {
         {/* One large photo. Replace with a photo of the real team. */}
         <ClipReveal className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-raised">
           <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
-            alt="Team working together"
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1000"
+            alt="Hands sketching notes beside two laptops"
             fill
-            sizes="(min-width: 1024px) 36rem, 90vw"
+            sizes="(min-width: 1024px) 46rem, 90vw"
             className="object-cover"
           />
         </ClipReveal>

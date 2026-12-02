@@ -3,7 +3,14 @@
 import { KeyboardEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Globe2,
+} from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
 import { motion, useReducedMotion } from "framer-motion";
@@ -31,12 +38,33 @@ type Category = (typeof services)[number]["category"];
 const categoryLabel: Record<Category, string> = {
   zoho: "Zoho",
   salesforce: "Salesforce",
+  development: "Development",
 };
+
+/* What fills each card's visual panel: the platform's own logo, or a line
+   icon for our own development services. A service can override the
+   platform logo by adding a `logo` path to its entry in site-config. */
+const platformLogo: Partial<Record<Category, string>> = {
+  zoho: "/assets/img/zoho.svg",
+  salesforce: "/assets/img/salesforce-original.svg",
+};
+const serviceIcon: Record<string, LucideIcon> = {
+  "website-development": Globe2,
+  "custom-development": Code2,
+};
+
+/** The service's own logo (with an optional dark-mode version), else the platform logo. */
+function logoFor(s: (typeof services)[number]) {
+  const own = "logo" in s ? (s.logo as string) : undefined;
+  const dark = "darkLogo" in s ? (s.darkLogo as string) : undefined;
+  return { light: own ?? platformLogo[s.category], dark };
+}
 
 const tabs = [
   { id: "all", label: "All services" },
   { id: "zoho", label: "Zoho" },
   { id: "salesforce", label: "Salesforce" },
+  { id: "development", label: "Development" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -73,7 +101,7 @@ export function ServicesCarousel() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className={`scroll-mt-4 border-t border-line ${sectionY}`}
+      className={`scroll-mt-4 overflow-x-clip border-t border-line ${sectionY}`}
     >
       <div className={wrap}>
         {/* Header */}
@@ -110,16 +138,37 @@ export function ServicesCarousel() {
                   aria-controls="services-panel"
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(t.id)}
-                  className={`flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-150 ${focusRing} ${
-                    selected
-                      ? "bg-fg text-canvas"
-                      : "text-fg-2 hover:bg-raised hover:text-fg"
+                  className={`relative isolate flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${focusRing} ${
+                    selected ? "text-white" : "text-fg-2 hover:bg-raised hover:text-fg"
                   }`}
                 >
+                  {/* Liquid pill: one blue blob shared by every tab. It
+                      slides to the selected tab on a soft spring, and the
+                      inner layer squashes and stretches as it lands. */}
+                  {selected && (
+                    <motion.span
+                      aria-hidden="true"
+                      layoutId="services-tab-pill"
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 320, damping: 24, mass: 0.9 }
+                      }
+                      className="absolute inset-0 -z-10"
+                    >
+                      <motion.span
+                        key={t.id}
+                        initial={reduce ? false : { scaleX: 1.12, scaleY: 0.82 }}
+                        animate={{ scaleX: 1, scaleY: 1 }}
+                        transition={{ type: "spring", stiffness: 260, damping: 11, mass: 0.6 }}
+                        className="block size-full rounded-full bg-brand"
+                      />
+                    </motion.span>
+                  )}
                   {t.label}
                   <span
-                    className={`font-mono text-xs tabular-nums ${
-                      selected ? "text-canvas/70" : "text-fg-3"
+                    className={`font-mono text-xs tabular-nums transition-colors duration-200 ${
+                      selected ? "text-white/75" : "text-fg-3"
                     }`}
                   >
                     {countFor(t.id)}
@@ -130,10 +179,18 @@ export function ServicesCarousel() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button type="button" aria-label="Previous services" className={`svc-prev ${navBtn}`}>
+            <button
+              type="button"
+              aria-label="Previous services"
+              className={`svc-prev ${navBtn}`}
+            >
               <ArrowLeft size={16} strokeWidth={1.5} />
             </button>
-            <button type="button" aria-label="Next services" className={`svc-next ${navBtn}`}>
+            <button
+              type="button"
+              aria-label="Next services"
+              className={`svc-next ${navBtn}`}
+            >
               <ArrowRight size={16} strokeWidth={1.5} />
             </button>
             <Link
@@ -153,9 +210,12 @@ export function ServicesCarousel() {
           aria-labelledby={`services-tab-${active}`}
           className="mt-8"
         >
-          {/* key remounts Swiper when the tab changes so slides/nav reset cleanly */}
+          {/* key remounts Swiper when the tab changes so slides/nav reset cleanly.
+              The track starts on the content column and runs out to the
+              viewport's right edge, so there's always a card peeking in. */}
           <motion.div
             key={active}
+            className="mr-[calc(50%-50vw)]"
             initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
@@ -167,52 +227,62 @@ export function ServicesCarousel() {
               autoplay={
                 reduce
                   ? false
-                  : { delay: 3500, pauseOnMouseEnter: true, disableOnInteraction: false }
+                  : {
+                      delay: 3500,
+                      pauseOnMouseEnter: true,
+                      disableOnInteraction: false,
+                    }
               }
-              slidesPerView={1.1}
+              slidesPerView={1.3}
               spaceBetween={16}
               speed={700}
               grabCursor
-              loop
+              // Loop needs enough slides to fill both sides; short tabs don't loop
+              loop={visible.length > 4}
               navigation={{ prevEl: ".svc-prev", nextEl: ".svc-next" }}
               pagination={{ clickable: true, el: ".svc-pagination" }}
               breakpoints={{
-                640: { slidesPerView: 1.5, spaceBetween: 16 },
-                900: { slidesPerView: 2, spaceBetween: 24 },
-                1280: { slidesPerView: 2.5, spaceBetween: 24 },
-                1600: { slidesPerView: 3, spaceBetween: 24 },
+                640: { slidesPerView: 2.2, spaceBetween: 16 },
+                900: { slidesPerView: 3.2, spaceBetween: 16 },
+                1280: { slidesPerView: 4.2, spaceBetween: 20 },
+                1600: { slidesPerView: 4.8, spaceBetween: 20 },
+                1920: { slidesPerView: 5.6, spaceBetween: 20 },
               }}
-              className="!overflow-visible"
             >
               {visible.map((s) => (
                 <SwiperSlide key={s.id} className="!h-auto">
                   <Link
                     href={s.link}
-                    className={`group flex h-full flex-col rounded-3xl border border-line bg-sheet p-2 transition-colors duration-150 hover:border-fg/20 ${focusRing}`}
+                    className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-sheet p-1.5 transition-colors duration-300 hover:border-transparent focus-visible:border-transparent ${focusRing}`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-raised">
-                      <Image
-                        src={s.image}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1600px) 30vw, (min-width: 1280px) 36vw, (min-width: 900px) 45vw, 90vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col px-4 pb-4 pt-6">
-                      <span className="text-sm text-fg-3">{categoryLabel[s.category]}</span>
-                      <h3 className="mt-1 text-2xl font-medium tracking-[-0.02em] text-fg">
+                    {/* Hover colour: brand blue with soft blurred light,
+                        fading in behind the card; the text turns white */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-brand opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    >
+                      <span className="absolute -right-16 -top-16 size-48 rounded-full bg-sky-300/50 blur-3xl" />
+                      <span className="absolute -bottom-20 -left-12 size-56 rounded-full bg-indigo-900/60 blur-3xl" />
+                      <span className="absolute bottom-6 right-4 size-24 rounded-full bg-white/20 blur-2xl" />
+                    </span>
+
+                    <LogoPanel service={s} />
+                    <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+                      <span className="text-[13px] text-fg-3 transition-colors duration-300 group-hover:text-white/70 group-focus-visible:text-white/70">
+                        {categoryLabel[s.category]}
+                      </span>
+                      <h3 className="mt-1 text-lg font-medium tracking-[-0.01em] text-fg transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
                         {s.title}
                       </h3>
-                      <p className="mt-3 max-w-sm text-[15px] leading-[22px] text-fg-2">
+                      <p className="mt-2 text-sm leading-[21px] text-fg-2 transition-colors duration-300 group-hover:text-white/85 group-focus-visible:text-white/85">
                         {s.desc}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-fg">
+                      <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-fg transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
                         Learn more
                         <ArrowUpRight
                           size={16}
                           strokeWidth={1.5}
-                          className="text-fg-3 transition-colors duration-150 group-hover:text-fg"
+                          className="text-fg-3 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white group-focus-visible:text-white"
                         />
                       </span>
                     </div>
@@ -245,5 +315,71 @@ export function ServicesCarousel() {
         }
       `}</style>
     </section>
+  );
+}
+
+/* Visual panel: the service's logo (or icon) centred on a quiet surface. */
+function LogoPanel({ service }: { service: (typeof services)[number] }) {
+  const logo = logoFor(service);
+  const Icon = serviceIcon[service.id];
+  return (
+    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[14px] bg-canvas">
+      <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none">
+        {service.category === "salesforce" && !("logo" in service) ? (
+          /* Salesforce doesn't publish per-cloud logo files, so build a
+             lockup like Zoho's: the official cloud mark + the product name */
+          <span className="flex items-center gap-2.5">
+            <Image
+              src={platformLogo.salesforce!}
+              alt=""
+              width={140}
+              height={98}
+              className="h-18 w-auto object-contain"
+            />
+            <span className="flex flex-col leading-none text-fg">
+              <span className="text-xs font-medium">Salesforce</span>
+              <span className="mt-0.5 text-base font-semibold tracking-[-0.01em]">
+                {service.title}
+              </span>
+            </span>
+          </span>
+        ) : logo.light ? (
+          <>
+            <Image
+              src={logo.light}
+              alt={`${service.title} logo`}
+              width={240}
+              height={90}
+              className={`h-18 w-auto object-contain ${logo.dark ? "dark:hidden" : ""}`}
+            />
+            {logo.dark && (
+              <Image
+                src={logo.dark}
+                alt={`${service.title} logo`}
+                width={240}
+                height={90}
+                className="hidden h-18 w-auto object-contain dark:block"
+              />
+            )}
+          </>
+        ) : (
+          /* Our own services have no product logo, so build a lockup at the
+             same size as the platform ones: brand-tinted icon tile + name */
+          Icon && (
+            <span className="flex items-center gap-3">
+              <span className="grid size-16 place-items-center rounded-2xl bg-brand text-white">
+                <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <span className="flex flex-col leading-none text-fg">
+                <span className="text-xs font-medium">SRG Digi World</span>
+                <span className="mt-0.5 text-base font-semibold tracking-[-0.01em]">
+                  {service.title}
+                </span>
+              </span>
+            </span>
+          )
+        )}
+      </div>
+    </div>
   );
 }

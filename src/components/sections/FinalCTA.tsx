@@ -17,9 +17,10 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="cta-heading"
+      data-final-cta
       className="px-4 pb-24 pt-8 sm:px-6 lg:pb-32"
     >
-      <div className="mx-auto max-w-[1280px] rounded-3xl border border-line bg-canvas px-6 py-20 sm:px-12 lg:px-16 lg:py-28">
+      <div className="mx-auto max-w-[1600px] rounded-3xl border border-line bg-sheet dark:bg-canvas px-6 py-20 sm:px-12 lg:px-16 lg:py-28">
         <div className="grid items-end gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <Heading
             id="cta-heading"

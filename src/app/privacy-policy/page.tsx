@@ -55,7 +55,7 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white">
+    <div className="bg-canvas dark:bg-[#111c2e]">
       {/* Header */}
       <section className="border-b border-slate-200 bg-slate-50 mt-30">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">

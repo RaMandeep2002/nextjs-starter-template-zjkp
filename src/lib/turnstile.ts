@@ -1,0 +1,108 @@
+import { siteConfig } from "@/data/site-config";
+
+/**
+ * Server-side check of a Cloudflare Turnstile token.
+ * Tokens work once and expire after five minutes.
+ */
+const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const TIMEOUT_MS = 10_000;
+const MAX_TOKEN = 2048;
+
+/** Cloudflare's public "always passes" key. Development only. */
+const TEST_SECRET = "1x0000000000000000000000000000000AA";
+
+export type CaptchaResult = "ok" | "rejected" | "unavailable";
+
+/**
+ * Hostnames a token may be issued on. TURNSTILE_HOSTNAMES (comma-separated)
+ * wins; otherwise the site's own domain, with and without www.
+ * Never list localhost in production.
+ */
+function allowedHostnames(): string[] {
+  const fromEnv = (process.env.TURNSTILE_HOSTNAMES ?? "")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  if (fromEnv.length) return fromEnv;
+  const host = new URL(siteConfig.url).hostname.replace(/^www\./, "");
+  return [host, `www.${host}`];
+}
+
+export async function verifyCaptcha(
+  token: string,
+  {
+    action,
+    remoteIp,
+  }: {
+    /** The `action` the widget was rendered with; the token must match it. */
+    action: string;
+    remoteIp?: string | null;
+  },
+): Promise<CaptchaResult> {
+  if (typeof token !== "string" || !token || token.length > MAX_TOKEN)
+    return "rejected";
+
+  // In development, pair with the test site key when no real site key is set.
+  const usingTestKey =
+    !process.env.TURNSTILE_SECRET_KEY && process.env.NODE_ENV === "development";
+  const secret = process.env.TURNSTILE_SECRET_KEY || (usingTestKey ? TEST_SECRET : "");
+  if (!secret) {
+    console.error("[turnstile] Not configured: set TURNSTILE_SECRET_KEY.");
+    return "unavailable";
+  }
+
+  const hostnames = allowedHostnames();
+  if (!hostnames.length) {
+    console.error("[turnstile] No allowed hostnames: set TURNSTILE_HOSTNAMES.");
+    return "unavailable";
+  }
+
+  try {
+    const params = new URLSearchParams({ secret, response: token });
+    if (remoteIp) params.set("remoteip", remoteIp);
+
+    const response = await fetch(VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      console.error("[turnstile] siteverify HTTP", response.status);
+      return "unavailable";
+    }
+    const body = await response.json();
+
+    if (body?.success !== true) {
+      const codes: string[] = body?.["error-codes"] ?? [];
+      const visitorError = codes.some(
+        (c) =>
+          c === "invalid-input-response" ||
+          c === "timeout-or-duplicate" ||
+          c === "missing-input-response",
+      );
+      if (visitorError) return "rejected";
+      console.error("[turnstile] Verification failed:", codes.join(", "));
+      return "unavailable";
+    }
+
+    // A valid token from another form or another site is still a rejection.
+    // Cloudflare's test keys answer with placeholder values, so these two
+    // checks only apply to real keys.
+    if (!usingTestKey) {
+      if (body.action !== action) {
+        console.error("[turnstile] Action mismatch:", body.action);
+        return "rejected";
+      }
+      const host = String(body.hostname ?? "").toLowerCase();
+      if (!hostnames.includes(host)) {
+        console.error("[turnstile] Hostname not allowed:", host);
+        return "rejected";
+      }
+    }
+    return "ok";
+  } catch (error) {
+    console.error("[turnstile]", error instanceof Error ? error.message : error);
+    return "unavailable";
+  }
+}

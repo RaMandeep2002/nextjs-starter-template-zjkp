@@ -1,8 +1,15 @@
 "use client";
 
-/* A small, quiet strip of words that scrolls between homepage sections.
-   One slow linear loop, pauses on hover, static for reduced motion.
-   Every other item is set in the serif italic, the page's signature. */
+import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
+import { AppWindow, Code2, Globe2 } from "lucide-react";
+
+/* A strip of what we work on, scrolling between homepage sections.
+   Each item carries its mark: the platform's own logo on a white chip, or a
+   line icon for our own build work. Items are joined by a small connector
+   (node, wire, node), since connecting systems is the job. One slow linear
+   loop; it pauses on hover and the hovered item lights up. Static for
+   reduced motion. */
 
 type TextMarqueeProps = {
   items?: string[];
@@ -14,6 +21,41 @@ type TextMarqueeProps = {
 };
 
 const DEFAULT_ITEMS = ["Zoho", "Salesforce", "Web development", "Custom apps"];
+
+/* Marks for known labels. Anything else shows text only. */
+const logos: Record<string, string> = {
+  Zoho: "/assets/img/zoho.svg",
+  Salesforce: "/assets/img/salesforce-original.svg",
+};
+const icons: Record<string, LucideIcon> = {
+  "Web development": Globe2,
+  "Custom apps": AppWindow,
+  Integrations: Code2,
+};
+
+const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+function Mark({ label }: { label: string }) {
+  const logo = logos[label];
+  const Icon = icons[label];
+  if (logo) {
+    return (
+      <span className="flex h-11 items-center rounded-full border border-black/5 bg-white px-3.5 sm:h-12">
+        <Image src={logo} alt="" width={72} height={28} className="h-5 w-auto sm:h-6" />
+      </span>
+    );
+  }
+  if (Icon) {
+    return (
+      <span
+        className={`grid size-11 place-items-center rounded-full border border-line bg-sheet text-fg-2 transition-[border-color,color] duration-300 ${ease} group-hover/item:border-brand/50 group-hover/item:text-brand sm:size-12 dark:group-hover/item:text-brand-ink`}
+      >
+        <Icon size={20} strokeWidth={1.5} />
+      </span>
+    );
+  }
+  return null;
+}
 
 export default function TextMarquee({
   items = DEFAULT_ITEMS,
@@ -32,7 +74,7 @@ export default function TextMarquee({
   return (
     <section
       aria-label={ariaLabel ?? items.join(", ")}
-      className={`group/marquee overflow-hidden border-t border-line py-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${className}`}
+      className={`group/marquee overflow-hidden border-y border-line py-8 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] lg:py-10 ${className}`}
     >
       <ul
         className={`marquee-strip flex w-max items-center group-hover/marquee:[animation-play-state:paused] ${
@@ -44,18 +86,28 @@ export default function TextMarquee({
           <li
             key={`${label}-${i}`}
             aria-hidden={i >= items.length || undefined}
-            className="flex shrink-0 items-center gap-8 pr-8"
+            className="group/item flex shrink-0 items-center"
           >
-            <span
-              className={`whitespace-nowrap text-2xl leading-none text-fg-2 sm:text-[2rem] ${
-                (i % half.length) % 2 === 1
-                  ? "font-serif text-[1.08em] italic"
-                  : "font-medium tracking-[-0.02em]"
-              }`}
-            >
-              {label}
+            <span className="flex items-center gap-4">
+              <Mark label={label} />
+              <span
+                className={`whitespace-nowrap text-[1.75rem] font-medium leading-none tracking-[-0.02em] text-fg transition-colors duration-300 ${ease} group-hover/item:text-brand sm:text-[2.25rem] dark:group-hover/item:text-brand-ink`}
+              >
+                {label}
+              </span>
             </span>
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-fg-3" />
+
+            {/* Connector to the next item: node, wire, node. The wire
+                fills with brand blue from the hovered item. */}
+            <span aria-hidden="true" className="mx-6 flex items-center sm:mx-8">
+              <span className="size-1.5 rounded-full border border-fg-3/60" />
+              <span className="relative h-px w-10 overflow-hidden bg-line sm:w-14">
+                <span
+                  className={`absolute inset-0 origin-left scale-x-0 bg-brand transition-transform duration-500 ${ease} group-hover/item:scale-x-100 motion-reduce:transition-none`}
+                />
+              </span>
+              <span className="size-1.5 rounded-full border border-fg-3/60" />
+            </span>
           </li>
         ))}
       </ul>

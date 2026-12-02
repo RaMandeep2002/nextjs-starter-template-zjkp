@@ -12,6 +12,7 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
+import type { MotionValue } from "framer-motion";
 import { EASE } from "@/components/sections/home-ui";
 import { useSplashReady } from "@/components/Motions";
 
@@ -250,11 +251,36 @@ export function ScrollSettle({
    fades up. Tied to scroll position, so it reverses when you scroll
    back. Only transform and opacity change. Reduced motion: static.
 ------------------------------------------------------------------ */
+/* Large, soft word behind a section: blurred, a few percent of the text
+   colour, drifting slightly sideways as the section scrolls past. Purely
+   decorative, so it is hidden from assistive tech and never takes clicks. */
+function Watermark({ text, drift }: { text: string; drift?: MotionValue<string> }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none"
+    >
+      <motion.span
+        style={drift ? { x: drift } : undefined}
+        className="absolute inset-x-0 top-4 block whitespace-nowrap text-center text-[22vw] font-medium leading-[0.8] tracking-[-0.05em] text-fg/[0.045] blur-[3px] lg:top-8 lg:text-[16rem] dark:text-fg/[0.05]"
+      >
+        {text}
+      </motion.span>
+    </div>
+  );
+}
+
 export function SectionFlow({
   className,
   children,
+  snap = false,
+  watermark,
 }: {
   className?: string;
+  /** Catch the scroll here (see SmoothScroll). */
+  snap?: boolean;
+  /** Big blurred word behind the section. */
+  watermark?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -266,15 +292,31 @@ export function SectionFlow({
   const y = useTransform(scrollYProgress, [0, 1], [72, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [0.15, 1]);
+  // Watermark drift over the whole time the section is on screen
+  const { scrollYProgress: pass } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const drift = useTransform(pass, [0, 1], ["4%", "-4%"]);
 
-  if (reduce) return <div className={className}>{children}</div>;
+  const cls = `relative isolate ${className ?? ""}`;
+
+  if (reduce)
+    return (
+      <div className={cls} data-snap={snap || undefined}>
+        {watermark && <Watermark text={watermark} />}
+        {children}
+      </div>
+    );
 
   return (
     <motion.div
       ref={ref}
-      className={className}
+      className={cls}
+      data-snap={snap || undefined}
       style={{ y, scale, opacity, transformOrigin: "50% 0%" }}
     >
+      {watermark && <Watermark text={watermark} drift={drift} />}
       {children}
     </motion.div>
   );

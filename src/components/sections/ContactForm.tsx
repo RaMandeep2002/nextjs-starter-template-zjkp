@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 // zod/mini: same validation, a fraction of the client bundle of full "zod".
 // (The API route keeps full zod: it runs on the server.)
 import * as z from "zod/mini";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
+import { Turnstile } from "@/components/ui/Turnstile";
 import { siteConfig } from "@/data/site-config";
 import { btnPrimary, btnSecondary, fieldLabel, inputBase } from "./home-ui";
 
@@ -18,27 +19,55 @@ const services = [
   "Something else",
 ] as const;
 
+/* Limits match the API route */
+const MAX_MESSAGE = 2000;
+
 const schema = z.object({
-  name: z.string().check(z.minLength(2, "Please enter your name")),
+  name: z.string().check(
+    z.trim(),
+    z.minLength(2, "Please enter your name"),
+    z.maxLength(400, "Please use a shorter name"),
+  ),
   email: z.email("Please enter a valid email"),
   phone: z.string().check(z.minLength(7, "Please enter a phone number")),
+  // Optional. Loose on purpose: "company.com" is as good as a full URL.
+  website: z.string().check(
+    z.trim(),
+    z.maxLength(400, "Please use a shorter address"),
+    z.regex(/^$|^\S+\.\S{2,}$/, "Please enter a valid website, like company.com"),
+  ),
   service: z.string().check(z.minLength(1, "Please choose a service")),
-  message: z.string().check(z.minLength(10, "Tell us a little more about your project")),
+  message: z.string().check(
+    z.trim(),
+    z.minLength(10, "Tell us a little more about your project"),
+    z.maxLength(MAX_MESSAGE, `Please keep it under ${MAX_MESSAGE} characters`),
+  ),
+  captchaToken: z.string().check(z.minLength(1, "Please complete the security check")),
 });
 type FormData = z.infer<typeof schema>;
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "captcha">("idle");
+  // Bumped to remount the captcha: each token only works once.
+  const [captchaKey, setCaptchaKey] = useState(0);
   const {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { service: "" },
+    defaultValues: { service: "", website: "", captchaToken: "" },
   });
+
+  const onCaptchaToken = useCallback(
+    (token: string) =>
+      // Only re-validate on a pass, so it clears the error but never raises one.
+      setValue("captchaToken", token, { shouldValidate: token !== "" }),
+    [setValue],
+  );
 
   const messageLength = watch("message")?.length ?? 0;
 
@@ -50,12 +79,18 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error("Unable to send");
-      setStatus("success");
-      reset();
+      if (response.ok) {
+        setStatus("success");
+        reset();
+        return;
+      }
+      const body = await response.json().catch(() => null);
+      setStatus(body?.code === "captcha" ? "captcha" : "error");
     } catch {
       setStatus("error");
     }
+    // That token is spent, so a retry needs a new one.
+    setCaptchaKey((k) => k + 1);
   };
 
   /* ---------- Success state replaces the form ---------- */
@@ -113,7 +148,7 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="phone" label="Phone number" error={errors.phone?.message} full>
+        <Field id="phone" label="Phone number" error={errors.phone?.message}>
           <input
             id="phone"
             type="tel"
@@ -123,6 +158,27 @@ export function ContactForm() {
             aria-describedby={errors.phone ? "phone-error" : undefined}
             className={inputBase}
             {...register("phone")}
+          />
+        </Field>
+
+        <Field
+          id="website"
+          label="Website link"
+          hint="Optional"
+          error={errors.website?.message}
+        >
+          <input
+            id="website"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={400}
+            placeholder="company.com"
+            aria-invalid={!!errors.website}
+            aria-describedby={errors.website ? "website-error" : undefined}
+            className={inputBase}
+            {...register("website")}
           />
         </Field>
 
@@ -167,11 +223,12 @@ export function ContactForm() {
           label="Tell us about the project"
           error={errors.message?.message}
           full
-          hint={`${messageLength} characters`}
+          hint={`${messageLength} / ${MAX_MESSAGE}`}
         >
           <textarea
             id="message"
             rows={5}
+            maxLength={MAX_MESSAGE}
             placeholder="What are you working towards?"
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
@@ -179,7 +236,36 @@ export function ContactForm() {
             {...register("message")}
           />
         </Field>
+
+        <div className="sm:col-span-2">
+          <Turnstile
+            key={captchaKey}
+            action="contact"
+            onToken={onCaptchaToken}
+          />
+          {errors.captchaToken && (
+            <p
+              role="alert"
+              className="mt-2 flex items-center gap-2 text-sm text-red-600 dark:text-red-400"
+            >
+              <AlertCircle size={16} strokeWidth={1.5} /> {errors.captchaToken.message}
+            </p>
+          )}
+        </div>
       </div>
+
+      {status === "captcha" && (
+        <p
+          role="alert"
+          className="mt-6 flex items-start gap-3 rounded-[10px] border border-red-500/30 p-4 text-sm text-red-700 dark:text-red-300"
+        >
+          <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
+          <span>
+            The security check expired. Please complete it again and resend your
+            message.
+          </span>
+        </p>
+      )}
 
       {status === "error" && (
         <p

@@ -5,6 +5,7 @@ import Script from "next/script";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { bannerScript } from "@/components/layout/banner";
 import { siteConfig } from "@/data/site-config";
 import {
   SplashScreen,
@@ -12,6 +13,7 @@ import {
 } from "@/components/layout/SplashScreen";
 import { CustomCursor } from "@/components/customeCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import { SalesIQ } from "@/components/layout/SalesIQ";
 import { bodyfonts2, headingfonts2, monofont, serifdisplay } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -56,6 +58,10 @@ export default function RootLayout({
     logo: `${siteConfig.url}/favicon.ico`,
     email: siteConfig.email,
     telephone: siteConfig.phoneIndia,
+    address: Object.values(siteConfig.offices).map((o) => ({
+      "@type": "PostalAddress",
+      ...o.postal,
+    })),
     sameAs: Object.values(siteConfig.socials),
   } as const;
 
@@ -69,6 +75,8 @@ export default function RootLayout({
       <head>
         {/* Must run before first paint: skips the splash on repeat views */}
         <script dangerouslySetInnerHTML={{ __html: splashSessionScript }} />
+        {/* Same, for a banner the visitor already closed */}
+        <script dangerouslySetInnerHTML={{ __html: bannerScript }} />
       </head>
       <body>
         {/* JSON-LD structured data */}
@@ -84,11 +92,13 @@ export default function RootLayout({
         <ThemeProvider>
           <Analytics />
           <SplashScreen />
-          <CustomCursor />
+          {/* <CustomCursor /> */}
           <SiteShell>
             <SmoothScroll>{children}</SmoothScroll>
           </SiteShell>
         </ThemeProvider>
+
+        <SalesIQ />
       </body>
     </html>
   );

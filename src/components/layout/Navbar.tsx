@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import {
   ArrowUpRight,
   BarChart3,
+  Bot,
   Calculator,
   ChevronDown,
   Code2,
@@ -18,6 +19,8 @@ import {
   Menu,
   Moon,
   Phone,
+  Server,
+  ShoppingCart,
   Sun,
   TrendingUp,
   Users,
@@ -35,6 +38,7 @@ import {
 import { siteConfig } from "@/data/site-config";
 import { btnSecondary, EASE, focusRing } from "@/components/sections/home-ui";
 import { Logo } from "./Logo";
+import { NavBanner } from "./NavBanner";
 
 /* ---------------- Data ---------------- */
 type MenuLink = {
@@ -87,6 +91,24 @@ const zohoLinks: MenuLink[] = [
     href: "/zoho/zoho-books",
     desc: "Accounting and invoicing",
     icon: Calculator,
+  },
+  {
+    label: "Zoho Catalyst",
+    href: "/zoho/zoho-catalyst",
+    desc: "Serverless apps and backends",
+    icon: Server,
+  },
+  {
+    label: "Zoho POS",
+    href: "/zoho/zoho-pos",
+    desc: "Retail and billing",
+    icon: ShoppingCart,
+  },
+  {
+    label: "Zia Agents",
+    href: "/zoho/zia-agents",
+    desc: "AI agents inside Zoho",
+    icon: Bot,
   },
 ];
 
@@ -158,6 +180,7 @@ const NAV: NavEntry[] = [
   },
   { id: "web", label: "Web Dev", href: "/website-development" },
   { id: "custom", label: "Custom Dev", href: "/custom-development" },
+  { id: "projects", label: "Projects", href: "/case-studies" },
   { id: "careers", label: "Careers", href: "/careers", hiring: true },
 ];
 
@@ -253,29 +276,35 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
+      {/* Slides up by the banner's height once the page scrolls */}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 motion-reduce:transition-none ${
+          scrolled ? "-translate-y-(--banner-h)" : ""
+        }`}
+      >
+        <NavBanner hidden={scrolled} />
         {/* Band behind the bar once the page scrolls: only colours transition */}
         <div
           className={`border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${
-            scrolled ? "border-line bg-white/85 dark:bg-canvas/85" : "border-transparent bg-transparent"
+            scrolled ? "border-line bg-canvas/85" : "border-transparent bg-transparent"
           }`}
         >
-          <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-8">
+          <div className="mx-auto flex h-24 max-w-[1600px] items-center justify-between gap-6 px-6 lg:px-8">
             {/* Logo */}
             <div className="flex shrink-0 items-center xl:flex-1">
               <Logo size="h-12 sm:h-14" />
             </div>
 
             {/* Desktop navigation: plain links, current page on a raised step */}
-            <nav ref={navRef} aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+            <nav ref={navRef} aria-label="Main navigation" className="hidden items-center gap-1 max-[1439px]:gap-0 xl:flex">
               {NAV.map((entry) => {
                 const active = isActive(entry);
                 const isMenu = "menu" in entry;
                 const menuOpen = mega === entry.id;
 
-                const itemClasses = `inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-150 ${focusRing} ${
+                const itemClasses = `inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-150 max-[1439px]:px-2.5 max-[1439px]:text-[15px] ${focusRing} ${
                   active
-                    ? "bg-raised text-fg"
+                    ? "bg-brand text-white"
                     : menuOpen
                       ? "text-fg"
                       : "text-fg-2 hover:text-fg"
@@ -307,12 +336,12 @@ export function Navbar() {
                           aria-expanded={menuOpen}
                           aria-haspopup="true"
                           onClick={() => setMega(menuOpen ? null : entry.id)}
-                          className={`grid size-6 place-items-center rounded-full hover:bg-raised ${focusRing}`}
+                          className={`grid size-6 place-items-center rounded-full ${active ? "hover:bg-white/15" : "hover:bg-raised"} ${focusRing}`}
                         >
                           <ChevronDown
                             size={16}
                             strokeWidth={1.5}
-                            className={`text-fg-3 transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
+                            className={`transition-transform duration-150 ${active ? "text-white/80" : "text-fg-3"} ${menuOpen ? "rotate-180" : ""}`}
                           />
                         </button>
                       </span>
@@ -325,7 +354,7 @@ export function Navbar() {
                       >
                         {entry.label}
                         {entry.hiring && (
-                          <span className="ml-1 size-2 rounded-full bg-brand" title="We're hiring">
+                          <span className={`ml-1 size-2 rounded-full ${active ? "bg-white" : "bg-brand"}`} title="We're hiring">
                             <span className="sr-only">We&apos;re hiring</span>
                           </span>
                         )}
@@ -538,7 +567,7 @@ function MegaMenu({
       transition={{ duration: 0.18, ease: EASE }}
       className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
     >
-      <div className="grid w-[min(640px,90vw)] grid-cols-[1.4fr_1fr] gap-2 rounded-[20px] border border-line bg-sheet p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+      <div className="grid max-h-[calc(100dvh-10rem)] w-[min(640px,90vw)] overflow-y-auto overscroll-contain grid-cols-[1.4fr_1fr] gap-2 rounded-[20px] border border-line bg-sheet p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
         {/* Links */}
         <div>
           <div className="px-3 pb-2 pt-3">
@@ -615,13 +644,13 @@ function DrawerLink({
         onClick={close}
         aria-current={active ? "page" : undefined}
         className={`flex h-12 items-center gap-2 rounded-[12px] px-4 text-[17px] transition-colors duration-150 ${focusRing} ${
-          active ? "bg-raised text-fg" : "text-fg-2 hover:bg-raised hover:text-fg"
+          active ? "bg-brand text-white" : "text-fg-2 hover:bg-raised hover:text-fg"
         }`}
       >
         {label}
         {hiring && (
-          <span className="ml-1 inline-flex items-center gap-2 text-sm text-fg-3">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
+          <span className={`ml-1 inline-flex items-center gap-2 text-sm ${active ? "text-white/80" : "text-fg-3"}`}>
+            <span aria-hidden="true" className={`size-1.5 rounded-full ${active ? "bg-white" : "bg-brand"}`} />
             Hiring
           </span>
         )}
@@ -651,14 +680,14 @@ function DrawerAccordion({
       {/* Label opens the platform page; chevron expands the product links */}
       <div
         className={`flex h-12 items-center rounded-[12px] transition-colors duration-150 ${
-          active ? "bg-raised text-fg" : expanded ? "text-fg" : "text-fg-2"
+          active ? "bg-brand text-white" : expanded ? "text-fg" : "text-fg-2"
         }`}
       >
         <Link
           href={href}
           onClick={close}
           aria-current={active ? "page" : undefined}
-          className={`flex h-full flex-1 items-center rounded-[12px] px-4 text-[17px] hover:bg-raised hover:text-fg ${focusRing}`}
+          className={`flex h-full flex-1 items-center rounded-[12px] px-4 text-[17px] ${active ? "hover:bg-white/10" : "hover:bg-raised hover:text-fg"} ${focusRing}`}
         >
           {label}
         </Link>
@@ -667,12 +696,12 @@ function DrawerAccordion({
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           aria-label={`${expanded ? "Hide" : "Show"} ${label} links`}
-          className={`grid size-12 place-items-center rounded-[12px] hover:bg-raised ${focusRing}`}
+          className={`grid size-12 place-items-center rounded-[12px] ${active ? "hover:bg-white/10" : "hover:bg-raised"} ${focusRing}`}
         >
           <ChevronDown
             size={18}
             strokeWidth={1.5}
-            className={`text-fg-3 transition-transform duration-150 ${expanded ? "rotate-180" : ""}`}
+            className={`${active ? "text-white/80" : "text-fg-3"} transition-transform duration-150 ${expanded ? "rotate-180" : ""}`}
           />
         </button>
       </div>

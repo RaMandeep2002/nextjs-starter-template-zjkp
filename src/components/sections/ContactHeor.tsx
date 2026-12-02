@@ -80,7 +80,7 @@ export default function ContactHero({
         className="absolute inset-0 -z-30 bg-[radial-gradient(120%_90%_at_0%_0%,#6277ff_0%,#3F56F1_42%,#2634b0_100%)]"
       />
       <Image
-        src="/images/hero-1.jpg"
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=75"
         alt=""
         fill
         preload

@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { ChatLauncher } from "./ChatLauncher";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { CircuitBackground } from "./CircuitBackground";
 import { ScrollProgress } from "../Motions";
@@ -21,7 +22,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col bg-white text-fg antialiased dark:bg-canvas">
+    <div className="relative isolate flex min-h-screen flex-col bg-canvas text-fg antialiased">
       {/* Skip link: first focusable element on every page */}
       <a
         href="#main-content"
@@ -32,7 +33,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <ScrollProgress />
 
-      {/* Circuit traces on the page edges; current moves with scroll */}
+      {/* Grid on the page edges; current moves with scroll */}
       <CircuitBackground />
 
       {/*
@@ -44,6 +45,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       */}
       <div className="relative mx-auto flex w-full max-w-550 grow flex-col overflow-x-clip ">
         <Navbar />
+        {/* Room for the banner above the navbar; 0 once it is closed */}
+        <div aria-hidden="true" className="h-(--banner-h) shrink-0" />
 
         <motion.main
           id="main-content"
@@ -68,6 +71,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <Footer />
       </div>
 
+      <ChatLauncher />
       <WhatsAppButton />
       <CookieConsent />
     </div>

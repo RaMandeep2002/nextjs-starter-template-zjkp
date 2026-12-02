@@ -85,12 +85,12 @@ export default function ContactPage() {
         <div className="relative isolate overflow-hidden rounded-[28px] bg-[#1a2a9e] px-6 py-14 text-white sm:px-10 sm:py-16 lg:rounded-[36px] lg:px-16 lg:py-24">
           {/* Background photo */}
           <Image
-            src="/assets/img-42.jpg"
+            src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75"
             alt=""
             fill
             loading="eager"
             fetchPriority="high"
-            sizes="(min-width: 1280px) 1280px, 100vw"
+            sizes="(min-width: 1600px) 1600px, 100vw"
             className="-z-30 object-cover object-[70%_center]"
           />
           {/* Legibility wash: top-down on phones, left-to-right once the text sits beside the card */}

@@ -18,15 +18,16 @@ import { Logo } from "./Logo";
 /* ---------------- Data ---------------- */
 const exploreLinks = [
   { label: "About us", href: "/about" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/faq" },
+  // { label: "FAQ", href: "/faq" },
   { label: "Privacy policy", href: "/privacy-policy" },
 ];
 
 const capabilityLinks = [
-  { label: "Zoho ecosystem", href: "/zoho/zoho-one" },
-  { label: "Salesforce", href: "/salesforce/sales-cloud" },
+  { label: "Zoho ecosystem", href: "/zoho" },
+  { label: "Salesforce", href: "/salesforce" },
   { label: "Web development", href: "/website-development" },
   { label: "Custom development", href: "/custom-development" },
 ];
@@ -51,9 +52,11 @@ export function Footer() {
         SRG DIGI WORLD
       </p>
 
-      <div className="mx-auto w-full max-w-[1280px] px-6 pb-[9vw] lg:px-8">
-        {/* ---------- CTA band ---------- */}
-        <div className="flex flex-col gap-8 border-b border-line py-16 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mx-auto w-full max-w-[1600px] px-6 pb-[9vw] lg:px-8">
+        {/* ---------- CTA band ----------
+            Hidden on pages that already close with the large FinalCta
+            (marked data-final-cta), so the two never sit back to back. */}
+        <div className="flex flex-col gap-8 border-b border-line py-16 lg:flex-row lg:items-end lg:justify-between [body:has([data-final-cta])_&]:hidden">
           <div>
             <p className="inline-flex items-center gap-2 text-sm text-fg-2">
               <span
@@ -189,7 +192,21 @@ export function Footer() {
               />
               <div className="grid grid-cols-[72px_1fr] gap-4 border-b border-line py-3">
                 <dt className="text-fg-3">Offices</dt>
-                <dd className="text-fg-2">Chandigarh · Los Angeles</dd>
+                <dd className="grid gap-4">
+                  {[siteConfig.offices.usa, siteConfig.offices.india].map((o) => (
+                    <div key={o.name}>
+                      <p className="text-fg">{o.name}</p>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`mt-1 block leading-[22px] ${linkClass}`}
+                      >
+                        {o.address}
+                      </a>
+                    </div>
+                  ))}
+                </dd>
               </div>
             </dl>
           </div>

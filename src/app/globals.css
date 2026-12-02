@@ -94,6 +94,19 @@ h4 {
    Light: warm paper ramp. Dark: ink ramp. #3F56F1 is the only
    accent; brand-ink is the shade used when the accent is text.
    ============================================================ */
+/* Banner above the navbar: one height, 0 once it is closed. */
+html {
+  --banner-h: 2.5rem;
+}
+
+html[data-banner="closed"] {
+  --banner-h: 0px;
+}
+
+html[data-banner="closed"] .nav-banner {
+  display: none;
+}
+
 :root {
   --srg-canvas: #f7f6f2;
   --srg-sheet: #fdfcf9;
@@ -464,7 +477,7 @@ html {
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-canvas text-foreground;
   }
 
   html {
@@ -689,14 +702,31 @@ html[data-splash="seen"] .splash-root {
   50% { opacity: 0; }
 }
 
-/* Hero scroll indicator: wheel dot rolls down and fades, chevron nudges */
-@keyframes scroll-wheel {
-  0% { transform: translate(-50%, 0); opacity: 0; }
-  20% { opacity: 1; }
-  70% { transform: translate(-50%, 8px); opacity: 0; }
-  100% { transform: translate(-50%, 8px); opacity: 0; }
+/* Zoho's own chat button; ChatLauncher.tsx replaces it. */
+.zsiq_floatmain {
+  display: none !important;
 }
-@keyframes scroll-nudge {
-  0%, 100% { transform: translateY(-1px); opacity: 0.6; }
-  50% { transform: translateY(2px); opacity: 1; }
+
+/* Hero stage: a short dash of light runs along each trace, then rests. */
+.stage-flow {
+  stroke-dasharray: 10 110;
+  stroke-dashoffset: 10;
+  opacity: 0;
+  animation: stage-flow 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes stage-flow {
+  0% {
+    stroke-dashoffset: 10;
+    opacity: 0;
+  }
+  4%,
+  26% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
 }
