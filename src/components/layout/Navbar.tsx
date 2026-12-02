@@ -278,6 +278,8 @@ export function Navbar() {
     <>
       {/* Slides up by the banner's height once the page scrolls */}
       <header
+        // Pinned during route transitions: only the page content animates
+        style={{ viewTransitionName: "site-header" }}
         className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 motion-reduce:transition-none ${
           scrolled ? "-translate-y-(--banner-h)" : ""
         }`}

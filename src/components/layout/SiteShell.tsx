@@ -1,8 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -11,15 +10,12 @@ import { CookieConsent } from "@/components/ui/CookieConsent";
 import { CircuitBackground } from "./CircuitBackground";
 import { ScrollProgress } from "../Motions";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 /**
  * Global page frame: navbar, page content, footer and floating widgets. Pages should NOT render their own <main>
  * or <ScrollProgress /> — both live here.
  */
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
 
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-canvas text-fg antialiased">
@@ -48,19 +44,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {/* Room for the banner above the navbar; 0 once it is closed */}
         <div aria-hidden="true" className="h-(--banner-h) shrink-0" />
 
-        <motion.main
+        <main
           id="main-content"
           tabIndex={-1}
-          key={pathname}
-          // One quiet change of page: a short fade. Each page animates
-          // its own headline and content.
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, ease: EASE }}
           className="relative flex-1 pt-24 focus:outline-none"
         >
-          {children}
-        </motion.main>
+          {/* Route change: a view transition keyed on the path. The old page
+              lifts away quickly; the new one rises in a beat later. The
+              navbar is pinned (see Navbar) so only the content moves.
+              Animations live in globals.css (.page-exit / .page-enter). */}
+          <ViewTransition
+            key={pathname}
+            enter="page-enter"
+            exit="page-exit"
+            default="none"
+          >
+            <div>{children}</div>
+          </ViewTransition>
+        </main>
 
         {/* Soft divider that blends the last section into the footer */}
         {/* <div
