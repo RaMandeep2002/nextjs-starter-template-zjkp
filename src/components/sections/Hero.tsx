@@ -43,16 +43,22 @@ export default function Hero() {
         {/* Full-bleed photo behind the whole hero, washed with the page
             colour so the headline stays readable, then faded into the page
             at the bottom edge */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
+        {/* Faded out at the left and right so wide screens never show a
+            hard-edged box. In dark mode the light photo is inverted into
+            faint dark lines on near-black instead of a grey haze. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]"
+        >
           <Image
             src={HERO_BG.src}
             alt=""
             fill
             preload
             sizes="100vw"
-            className={`object-cover ${HERO_BG.className}`}
+            className={`object-cover ${HERO_BG.className} dark:opacity-60 dark:invert`}
           />
-          <div className="absolute inset-0 bg-canvas/75 dark:bg-canvas/70" />
+          <div className="absolute inset-0 bg-canvas/75 dark:bg-canvas/80" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-canvas" />
         </div>
 
@@ -228,7 +234,8 @@ const STAGE_IMAGES: Record<"services" | "projects", StageImage> = {
 
 /* Background for the whole hero section. Swap src to change the photo. */
 const HERO_BG: StageImage = {
-  src: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75",
+  // Soft white flowing lines (free Unsplash photo)
+  src: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=2400&q=75",
   className: "object-center",
 };
 
@@ -373,76 +380,60 @@ function ServicesCard() {
   );
 }
 
-/* ---------- Typewriter headline ----------
-   Every character is rendered from the start (invisible), so the layout
-   never shifts while typing; a blinking caret sits after the last typed
-   character. Screen readers get the plain sentence once, via the sr-only copy. */
-type Seg = {
-  text: string;
-  /** Highlighter behind the word */
-  mark?: boolean;
-  /** Colour classes for this run */
-  tone?: string;
-  /** Line break after this run on large screens */
-  br?: boolean;
-};
-
-/* Broad on purpose: CRM (Zoho, Salesforce) and websites/custom builds */
-const HEADLINE: Seg[] = [
-  { text: "CRMs", mark: true },
-  { text: " and " },
-  { text: "websites", mark: true },
-  { text: " ", br: true },
-  { text: "built around how", tone: "text-brand dark:text-brand-ink" },
-  { text: " ", br: true },
-  { text: "you " },
-];
-/* The last word is typed, held, backspaced and swapped for the next one */
-const WORDS = ["work", "sell", "support", "grow"];
-// Plain sentence for screen readers and search, built from the same parts
-const HEADLINE_TEXT = HEADLINE.map((s) => s.text).join("") + WORDS[0];
-const BASE = HEADLINE.reduce((n, s) => n + s.text.length, 0);
-
-/* ms. Slower, steadier typing; letters also fade in (see LETTER) so each
-   keystroke eases on instead of popping */
-const TIMING = {
-  start: 400,
-  /** First pass through the fixed headline: quicker so it lands sooner */
-  first: 45,
-  type: 90,
-  jitter: 20,
-  hold: 3200,
-  erase: 60,
-  swap: 500,
-};
-const LETTER =
-  "transition-opacity duration-300 ease-out motion-reduce:transition-none";
-
+/* ---------- Headline ----------
+   Static: the whole sentence is there from the start. The two marked words
+   carry a highlighter stroke and the last word is the serif signature. */
 function TypedHeadline() {
+  return (
+    <HeroItem>
+      <h1 className="text-left text-[2.75rem] font-medium leading-[1.04] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[4.5rem] lg:leading-[1.02] xl:text-[5.25rem]">
+        <span className="relative isolate inline-block">
+          <Highlight show />
+          CRMs
+        </span>{" "}
+        and{" "}
+        <span className="relative isolate inline-block">
+          <Highlight show />
+          websites
+        </span>{" "}
+        <br className="hidden lg:inline" />
+        <span className="text-brand dark:text-brand-ink">built around how</span>{" "}
+        <br className="hidden lg:inline" />
+        you <TypingWord />
+      </h1>
+    </HeroItem>
+  );
+}
+
+/* ---------- Typing word ----------
+   Only the last word of the headline types: each word is typed, held,
+   erased and swapped for the next. Every word sits stacked in one grid cell,
+   so the slot is always as wide as the longest word and the lines never
+   re-balance. Screen readers get the first word only. Static for reduced
+   motion. Starts once the splash has gone. */
+const WORDS = ["work", "sell", "support", "grow"];
+const TIMING = { start: 600, type: 90, jitter: 20, hold: 2600, erase: 55, swap: 400 };
+
+function TypingWord() {
   const reduce = useReducedMotion();
   const ready = useSplashReady();
-  const [typed, setTyped] = useState(0); // progress through the fixed part
   const [word, setWord] = useState(0);
-  const [len, setLen] = useState(0); // letters of the current word showing
+  const [len, setLen] = useState(WORDS[0].length); // starts fully shown
   const [erasing, setErasing] = useState(false);
-
-  const count = reduce ? BASE : typed;
-  const current = WORDS[reduce ? 0 : word];
-  const shown = reduce ? current.length : len;
-  const holding =
-    !reduce && typed >= BASE && !erasing && len === current.length;
+  const [started, setStarted] = useState(false);
+  const current = WORDS[word];
 
   useEffect(() => {
     if (!ready || reduce) return;
     let delay: number;
     let step: () => void;
-
-    if (typed < BASE) {
-      delay =
-        typed === 0
-          ? TIMING.start
-          : TIMING.first + Math.random() * TIMING.jitter;
-      step = () => setTyped((n) => n + 1);
+    if (!started) {
+      // Hold the first word for a moment, then begin the cycle
+      delay = TIMING.start + TIMING.hold;
+      step = () => {
+        setStarted(true);
+        setErasing(true);
+      };
     } else if (erasing) {
       if (len > 0) {
         delay = TIMING.erase;
@@ -461,88 +452,36 @@ function TypedHeadline() {
       delay = TIMING.hold;
       step = () => setErasing(true);
     }
-
     const t = setTimeout(step, delay);
     return () => clearTimeout(t);
-  }, [ready, reduce, typed, len, erasing, current]);
+  }, [ready, reduce, started, erasing, len, current]);
 
-  // Caret after the last visible character; blinks while waiting
-  const caretAt = count < BASE ? count - 1 : BASE + shown - 1;
-  const blink = reduce || holding || (typed >= BASE && erasing && len === 0);
-  const caret = (
-    <span
-      aria-hidden="true"
-      className="relative inline-block w-0 align-baseline"
-    >
-      <span
-        className={`absolute -top-[0.78em] left-[0.03em] h-[0.9em] w-[0.06em] rounded-full bg-brand ${
-          blink ? "animate-[caret-blink_1s_steps(1)_infinite]" : ""
-        }`}
-      />
-    </span>
-  );
-
-  let idx = 0;
-  const chars = (text: string) =>
-    Array.from(text).map((ch) => {
-      const i = idx++;
-      return (
-        <span key={i}>
-          <span className={`${LETTER} ${i < count ? "" : "opacity-0"}`}>
-            {ch}
-          </span>
-          {i === caretAt && caret}
-        </span>
-      );
-    });
+  const shown = reduce ? current.length : len;
+  // Blink while holding or waiting; solid while typing or erasing
+  const blink =
+    reduce || !started || (!erasing && len === current.length) || (erasing && len === 0);
 
   return (
-    <h1 className="text-left text-[2.75rem] font-medium leading-[1.04] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[4.5rem] lg:leading-[1.02] xl:text-[5.25rem]">
-      <span className="sr-only">{HEADLINE_TEXT}</span>
-      <span aria-hidden="true">
-        {caretAt === -1 && caret}
-        {HEADLINE.map((s, k) => {
-          if (s.mark) {
-            // Highlighter swipes across once the whole word is typed
-            const typedOut = idx + s.text.length <= count;
-            return (
-              <span key={k} className="relative isolate inline-block">
-                <Highlight show={typedOut} />
-                {chars(s.text)}
-              </span>
-            );
-          }
-          return (
-            <span key={k} className={s.tone}>
-              {chars(s.text)}
-              {s.br && <br className="hidden lg:inline" />}
-            </span>
-          );
-        })}
-        {/* Rotating word: letters not yet typed (or erased) keep their space */}
-        <Serif glow={false}>
-          {/* Every word is stacked in one grid cell, so the slot is always as
-              wide as the longest word and the lines never re-balance */}
-          <span className="inline-grid text-left">
-            {WORDS.filter((w) => w !== current).map((w) => (
-              <span key={w} className="invisible col-start-1 row-start-1">
-                {w}
-              </span>
-            ))}
-            <span className="col-start-1 row-start-1">
-              {Array.from(current).map((ch, j) => (
-                <span key={`${word}-${j}`}>
-                  <span className={`${LETTER} ${j < shown ? "" : "opacity-0"}`}>
-                    {ch}
-                  </span>
-                  {BASE + j === caretAt && caret}
-                </span>
-              ))}
-            </span>
+    <Serif glow={false}>
+      <span className="sr-only">{WORDS[0]}</span>
+      <span aria-hidden="true" className="inline-grid text-left">
+        {WORDS.filter((w) => w !== current).map((w) => (
+          <span key={w} className="invisible col-start-1 row-start-1">
+            {w}
           </span>
-        </Serif>
+        ))}
+        <span className="col-start-1 row-start-1 whitespace-nowrap">
+          {current.slice(0, shown)}
+          <span className="relative inline-block w-0 align-baseline">
+            <span
+              className={`absolute -top-[0.78em] left-[0.04em] h-[0.9em] w-[0.06em] rounded-full bg-brand ${
+                blink ? "animate-[caret-blink_1s_steps(1)_infinite]" : ""
+              }`}
+            />
+          </span>
+        </span>
       </span>
-    </h1>
+    </Serif>
   );
 }
 

@@ -27,12 +27,12 @@ export const h2 =
 export function Serif({
   children,
   tone = "text-brand dark:text-brand-ink",
-  glow = true,
+  glow = false,
 }: {
   children: ReactNode;
   /** Colour classes. Brand blue by default; pass "text-inherit" on dark or blue panels. */
   tone?: string;
-  /** Neon glow and flicker. Pass false for a plain serif word. */
+  /** Neon glow and flicker. Off everywhere; kept only as an opt-in. */
   glow?: boolean;
 }) {
   return (
