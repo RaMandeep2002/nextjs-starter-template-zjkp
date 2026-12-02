@@ -4,10 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AlertCircle } from "lucide-react";
 
-/** Cloudflare's public "always passes" key is used in development only. */
+/* The site key is public, so production falls back to the real one if the
+   build ran without NEXT_PUBLIC_TURNSTILE_SITE_KEY (NEXT_PUBLIC_ values are
+   fixed at build time). Development uses Cloudflare's "always passes" key. */
+const PRODUCTION_SITE_KEY = "0x4AAAAAAGcg0Q-XjDrKZaEY";
 const SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-  (process.env.NODE_ENV === "development" ? "1x00000000000000000000AA" : "");
+  (process.env.NODE_ENV === "development"
+    ? "1x00000000000000000000AA"
+    : PRODUCTION_SITE_KEY);
 
 const SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -96,8 +101,11 @@ export function Turnstile({
           "expired-callback": () => {
             if (!cancelled) onToken("");
           },
-          "error-callback": () => {
+          "error-callback": (code) => {
             if (cancelled) return;
+            // 110200 = this domain isn't on the widget's domain list in the
+            // Cloudflare dashboard. Codes: developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/
+            console.warn(`[turnstile] Widget error ${code ?? "unknown"} on ${location.hostname}`);
             setFailed(true);
             onToken("");
           },
@@ -105,6 +113,7 @@ export function Turnstile({
         if (id) remove = () => api.remove(id);
       })
       .catch(() => {
+        console.warn("[turnstile] Script failed to load (blocked by a CSP, ad blocker or network).");
         if (!cancelled) setFailed(true);
       });
 

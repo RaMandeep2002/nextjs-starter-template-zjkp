@@ -15,17 +15,20 @@ export type CaptchaResult = "ok" | "rejected" | "unavailable";
 
 /**
  * Hostnames a token may be issued on. TURNSTILE_HOSTNAMES (comma-separated)
- * wins; otherwise the site's own domain, with and without www.
- * Never list localhost in production.
+ * wins. Without it: the site's own domain (with and without www) plus the
+ * host the request arrived on, so a deploy on a platform domain (Slate,
+ * previews) works without extra config. Cloudflare's domain list on the
+ * widget is still the gate for where tokens can be issued at all.
  */
-function allowedHostnames(): string[] {
+function allowedHostnames(requestHost?: string | null): string[] {
   const fromEnv = (process.env.TURNSTILE_HOSTNAMES ?? "")
     .split(",")
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
   if (fromEnv.length) return fromEnv;
-  const host = new URL(siteConfig.url).hostname.replace(/^www\./, "");
-  return [host, `www.${host}`];
+  const site = new URL(siteConfig.url).hostname.replace(/^www\./, "");
+  const own = requestHost?.split(":")[0].trim().toLowerCase();
+  return [site, `www.${site}`, ...(own ? [own] : [])];
 }
 
 export async function verifyCaptcha(
@@ -33,10 +36,13 @@ export async function verifyCaptcha(
   {
     action,
     remoteIp,
+    host,
   }: {
     /** The `action` the widget was rendered with; the token must match it. */
     action: string;
     remoteIp?: string | null;
+    /** Host the request arrived on (used when TURNSTILE_HOSTNAMES is unset). */
+    host?: string | null;
   },
 ): Promise<CaptchaResult> {
   if (typeof token !== "string" || !token || token.length > MAX_TOKEN)
@@ -51,7 +57,7 @@ export async function verifyCaptcha(
     return "unavailable";
   }
 
-  const hostnames = allowedHostnames();
+  const hostnames = allowedHostnames(host);
   if (!hostnames.length) {
     console.error("[turnstile] No allowed hostnames: set TURNSTILE_HOSTNAMES.");
     return "unavailable";

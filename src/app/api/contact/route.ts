@@ -44,6 +44,9 @@ export async function POST(request: Request) {
         remoteIp:
           request.headers.get("cf-connecting-ip") ??
           request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
+        host:
+          request.headers.get("x-forwarded-host")?.split(",")[0] ??
+          request.headers.get("host"),
       })
     : "rejected";
   if (verdict === "rejected")
