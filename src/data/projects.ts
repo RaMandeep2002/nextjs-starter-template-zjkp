@@ -58,7 +58,7 @@ export const projects: Project[] = [
     summary:
       "We designed and built the site you are reading, then wired its enquiry form and live chat into the Zoho tools our team works in.",
     image: {
-      src: "/assets/case-studies/srg-website.jpg",
+      src: "/assets/case-studies/srg-website.webp",
       alt: "The SRG Digi World homepage",
     },
     stack: ["Next.js", "React", "Tailwind CSS", "Zoho CRM", "Zoho SalesIQ", "Zoho PageSense"],

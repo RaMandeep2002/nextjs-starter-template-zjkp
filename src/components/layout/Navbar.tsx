@@ -6,9 +6,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   ArrowUpRight,
-  BarChart3,
-  Bot,
-  Calculator,
   ChevronDown,
   Code2,
   Headphones,
@@ -20,7 +17,6 @@ import {
   Moon,
   Phone,
   Server,
-  ShoppingCart,
   Sun,
   TrendingUp,
   Users,
@@ -56,12 +52,12 @@ type Menu = {
 };
 
 const zohoLinks: MenuLink[] = [
-  {
-    label: "Zoho overview",
-    href: "/zoho",
-    desc: "All Zoho products and services",
-    icon: LayoutGrid,
-  },
+  // {
+  //   label: "All Zoho services",
+  //   href: "/zoho",
+  //   desc: "Every Zoho app we set up and support",
+  //   icon: LayoutGrid,
+  // },
   {
     label: "Zoho One",
     href: "/zoho/zoho-one",
@@ -81,44 +77,20 @@ const zohoLinks: MenuLink[] = [
     icon: Code2,
   },
   {
-    label: "Zoho Analytics",
-    href: "/zoho/zoho-analytics",
-    desc: "Dashboards and reports",
-    icon: BarChart3,
-  },
-  {
-    label: "Zoho Books",
-    href: "/zoho/zoho-books",
-    desc: "Accounting and invoicing",
-    icon: Calculator,
-  },
-  {
     label: "Zoho Catalyst",
     href: "/zoho/zoho-catalyst",
     desc: "Serverless apps and backends",
     icon: Server,
   },
-  {
-    label: "Zoho POS",
-    href: "/zoho/zoho-pos",
-    desc: "Retail and billing",
-    icon: ShoppingCart,
-  },
-  {
-    label: "Zia Agents",
-    href: "/zoho/zia-agents",
-    desc: "AI agents inside Zoho",
-    icon: Bot,
-  },
 ];
 
 const salesforceLinks: MenuLink[] = [
-  {
-    label: "Salesforce overview",
-    href: "/salesforce",
-    desc: "All Salesforce clouds and services",
-    icon: LayoutGrid,
-  },
+  // {
+  //   label: "All Salesforce services",
+  //   href: "/salesforce",
+  //   desc: "Every Salesforce cloud we work with",
+  //   icon: LayoutGrid,
+  // },
   {
     label: "Sales Cloud",
     href: "/salesforce/sales-cloud",

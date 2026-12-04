@@ -48,7 +48,7 @@ export function FeaturedServices({
               onPointerEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
-              className={`group relative flex min-h-[22rem] cursor-default flex-col overflow-hidden rounded-3xl border p-6 outline-none transition-[background-color,border-color,color] duration-300 ${ease} focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transition-none sm:p-8 ${
+              className={`group relative flex cursor-default flex-col overflow-hidden rounded-3xl border p-6 outline-none transition-[background-color,border-color,color] duration-300 ${ease} focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transition-none sm:p-8 ${
                 on
                   ? "border-brand bg-brand text-white"
                   : "border-line bg-sheet text-fg hover:border-brand/40"
@@ -77,7 +77,9 @@ export function FeaturedServices({
                 </span>
               </div>
 
-              <div className="mt-auto pt-16">
+              {/* Title sits at the top under the number, text right below,
+                  so every card's heading lines up across the row */}
+              <div className="pt-10">
                 <h3 className="text-2xl font-medium tracking-[-0.02em]">
                   {f.title}
                 </h3>

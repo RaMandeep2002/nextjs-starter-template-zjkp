@@ -8,12 +8,7 @@
  * The page itself stays a Server Component (it exports `metadata`),
  * so every animated piece lives here behind "use client".
  */
-import {
-  useEffect,
-  useRef,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import {
   animate,
   motion,
@@ -313,7 +308,7 @@ export function StaggerGroup({
 }: {
   children: ReactNode;
   className?: string;
-  as?: "div" | "dl" | "ul";
+  as?: "div" | "dl" | "ul" | "ol";
 }) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
@@ -333,14 +328,17 @@ export function StaggerGroup({
 export function StaggerItem({
   children,
   className,
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
+  as?: "div" | "li";
 }) {
+  const Comp = motion[as];
   return (
-    <motion.div variants={childVariants} className={className}>
+    <Comp variants={childVariants} className={className}>
       {children}
-    </motion.div>
+    </Comp>
   );
 }
 
@@ -356,10 +354,10 @@ export function Lift({
   className?: string;
   y?: number;
 }) {
-    const reduce = useReducedMotion();
+  const reduce = useReducedMotion();
   return (
     <motion.div
-     className={className}
+      className={className}
       whileHover={reduce ? undefined : { y }}
       whileTap={reduce ? undefined : { scale: 0.98 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -393,9 +391,7 @@ export function DriftBlob({ className }: { className?: string }) {
     <motion.div
       aria-hidden="true"
       className={className}
-      animate={
-        reduce ? undefined : { x: [0, 30, -20, 0], y: [0, -25, 20, 0] }
-      }
+      animate={reduce ? undefined : { x: [0, 30, -20, 0], y: [0, -25, 20, 0] }}
       transition={{ duration: 18, ease: "easeInOut", repeat: Infinity }}
     />
   );
@@ -424,6 +420,39 @@ export function SlideIn({
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -15% 0px" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------
+   11. Scroll zoom: a photo eases from slightly zoomed in to rest while
+   its frame passes through the viewport. Wrap the <Image fill> in it,
+   inside an overflow-hidden frame.
+------------------------------------------------------------------ */
+export function ScrollZoom({
+  children,
+  className,
+  from = 1.15,
+}: {
+  children: ReactNode;
+  className?: string;
+  from?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 0.6], [from, 1]);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={reduce ? undefined : { scale }}
+      className={`absolute inset-0 ${className ?? ""}`}
     >
       {children}
     </motion.div>

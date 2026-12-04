@@ -10,6 +10,7 @@ import {
 } from "@/components/sections/home-ui";
 import Image from "next/image";
 import Link from "next/link";
+import { CareerFormPreview } from "@/components/sections/CareerFormPreview";
 
 export const metadata: Metadata = {
   // The root layout's template appends the site name.
@@ -238,10 +239,19 @@ export default function CareersPage() {
             </div>
           </div>
 
+          {/* DESIGN PREVIEW: the same fields in the site's own style, for
+              comparison. It doesn't submit; the Zoho form below is still the
+              live one. Remove whichever design you don't keep. */}
+          {/* <CareerFormPreview /> */}
+
+          <p className="mx-auto mt-16 max-w-[760px] text-sm font-medium text-fg-3 lg:mt-20">
+            Current form (Zoho Creator embed)
+          </p>
+
           {/* Zoho Creator form: submissions go straight into the recruitment app.
               The form draws its own white background, so the card stays white
               in dark mode too. On phones Zoho serves a taller mobile layout. */}
-          <div className="mx-auto mt-12 max-w-[760px] overflow-hidden rounded-3xl border border-line bg-white text-neutral-900 shadow-[0_24px_64px_-32px_rgba(15,23,42,0.25)] lg:mt-16">
+          <div className="mx-auto mt-4 max-w-[760px] overflow-hidden rounded-3xl border border-line bg-white text-neutral-900 shadow-[0_24px_64px_-32px_rgba(15,23,42,0.25)] lg:mt-16">
             <div className="border-b border-neutral-200 bg-neutral-50 px-6 py-6 sm:px-10 sm:py-8">
               <h3 className="text-2xl font-medium tracking-[-0.02em]">
                 Job application

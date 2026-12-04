@@ -11,8 +11,17 @@ import {
   TrendingUp,
 } from "lucide-react";
 import FinalCta from "@/components/sections/FinalCTA";
-import { HeroItem, HeroStagger } from "@/components/Motions";
-import { ProductLogoCard, type LogoProduct } from "@/components/ui/ProductLogoCard";
+import {
+  HeroItem,
+  HeroStagger,
+  SlideIn,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/Motions";
+import {
+  ProductLogoCard,
+  type LogoProduct,
+} from "@/components/ui/ProductLogoCard";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   focusRing,
@@ -184,6 +193,19 @@ const moreServices: MoreService[] = [
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=70",
   },
   {
+    title: "App development and UI/UX",
+    description:
+      "Useful, intuitive products designed around the people who rely on them every day, from first wireframe to shipped app.",
+    points: [
+      "Wireframes and prototypes",
+      "Design systems",
+      "Mobile-ready apps",
+    ],
+    href: "/services/app-development",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=70",
+  },
+  {
     title: "Integration and automation",
     description:
       "Connect Zoho, Salesforce and the rest of your tools so data moves on its own and nobody types the same thing twice.",
@@ -200,19 +222,6 @@ const moreServices: MoreService[] = [
     href: "/services/managed-support",
     image:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=70",
-  },
-  {
-    title: "App development and UI/UX",
-    description:
-      "Useful, intuitive products designed around the people who rely on them every day, from first wireframe to shipped app.",
-    points: [
-      "Wireframes and prototypes",
-      "Design systems",
-      "Mobile-ready apps",
-    ],
-    href: "/services/app-development",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=70",
   },
 ];
 
@@ -341,16 +350,19 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6 xl:grid-cols-4">
+            <StaggerGroup
+              as="ul"
+              className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6 xl:grid-cols-4"
+            >
               {coreServices.map((s, i) => (
-                <li key={s.title}>
+                <StaggerItem as="li" key={s.title}>
                   <ProductLogoCard
                     delay={0.15 + i * 0.12}
                     product={{ ...toProduct(s), points: s.points }}
                   />
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerGroup>
 
             {/* Specialist products: three logo cards plus a "view all" tile */}
             <ProductGroup
@@ -451,21 +463,26 @@ function ProductGroup({
         id={id}
         className="mt-20 scroll-mt-24 border-t border-line pt-12 lg:mt-28 lg:pt-16"
       >
-        <h3 className="text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
-          {title}
-        </h3>
+        <SlideIn from="left">
+          <h3 className="text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
+            {title}
+          </h3>
+        </SlideIn>
       </div>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-6 xl:grid-cols-4">
+      <StaggerGroup
+        as="ul"
+        className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-6 xl:grid-cols-4"
+      >
         {products.map((s, i) => (
-          <li key={s.title}>
+          <StaggerItem as="li" key={s.title}>
             <ProductLogoCard
               heading="h4"
               delay={0.15 + i * 0.12}
               product={toProduct(s)}
             />
-          </li>
+          </StaggerItem>
         ))}
-        <li>
+        <StaggerItem as="li">
           <Link
             href={viewAll.href}
             className={`group relative isolate flex h-full min-h-64 flex-col overflow-hidden rounded-3xl bg-brand p-6 text-white transition-colors duration-300 hover:bg-brand-hover sm:p-7 ${focusRing}`}
@@ -522,8 +539,8 @@ function ProductGroup({
               </span>
             </span>
           </Link>
-        </li>
-      </ul>
+        </StaggerItem>
+      </StaggerGroup>
     </>
   );
 }

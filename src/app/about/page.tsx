@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  Anchor,
+  ArrowUpRight,
+  Lightbulb,
+  Target,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { CountUp, HeroItem, HeroStagger } from "@/components/Motions";
+import {
+  CountUp,
+  HeroItem,
+  HeroStagger,
+  ImageReveal,
+  ScrollZoom,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/Motions";
 import FinalCta from "@/components/sections/FinalCTA";
 import { AboutServiceCards } from "@/components/sections/AboutServiceCards";
 import {
@@ -62,17 +77,27 @@ const services = [
   },
 ];
 
-const pillars = [
+const pillars: { title: string; text: string; icon: LucideIcon }[] = [
   {
     title: "Inventive",
     text: "We stay curious and look for the smarter route.",
+    icon: Lightbulb,
   },
   {
     title: "Purposeful",
     text: "We keep the work anchored to outcomes that matter.",
+    icon: Target,
   },
-  { title: "Human", text: "We build with your people, not around them." },
-  { title: "Committed", text: "We stay close enough to make progress stick." },
+  {
+    title: "Human",
+    text: "We build with your people, not around them.",
+    icon: Users,
+  },
+  {
+    title: "Committed",
+    text: "We stay close enough to make progress stick.",
+    icon: Anchor,
+  },
 ];
 
 export default function AboutPage() {
@@ -152,29 +177,31 @@ export default function AboutPage() {
             </HeroItem>
           </HeroStagger>
 
-          <HeroStagger>
-            <HeroItem>
-              {/* Replace with a photo of the real team */}
-              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-raised">
-                <Image
-                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1400"
-                  alt="A bright open office with a long meeting table"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 40rem, 92vw"
-                  className="object-cover"
-                />
-              </div>
-            </HeroItem>
-          </HeroStagger>
+          {/* Photo wipes up after the headline, then drifts gently on scroll */}
+          <ImageReveal delay={0.2} parallax={24}>
+            {/* Replace with a photo of the real team */}
+            <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-raised">
+              <Image
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1400"
+                alt="A bright open office with a long meeting table"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40rem, 92vw"
+                className="object-cover"
+              />
+            </div>
+          </ImageReveal>
         </div>
 
         {/* =====================================================
             2. NUMBERS
         ===================================================== */}
-        <dl className="mt-16 grid grid-cols-2 border-y border-line lg:mt-24 lg:grid-cols-4">
+        <StaggerGroup
+          as="dl"
+          className="mt-16 grid grid-cols-2 border-y border-line lg:mt-24 lg:grid-cols-4"
+        >
           {siteConfig.stats.map((s, i) => (
-            <div
+            <StaggerItem
               key={s.label}
               className={`flex flex-col gap-3 py-8 ${
                 i % 2 === 1 ? "border-l border-line pl-6" : "pr-6"
@@ -188,9 +215,9 @@ export default function AboutPage() {
               <dd className="order-1 text-5xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums lg:text-6xl">
                 <CountUp value={`${s.value}${s.suffix}`} />
               </dd>
-            </div>
+            </StaggerItem>
           ))}
-        </dl>
+        </StaggerGroup>
       </section>
 
       {/* =====================================================
@@ -202,13 +229,15 @@ export default function AboutPage() {
             className={`${wrap} grid items-center gap-16 lg:grid-cols-2 lg:gap-24`}
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-raised">
-              <Image
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=900"
-                alt="Two developers reviewing code on a laptop"
-                fill
-                sizes="(min-width: 1024px) 36rem, 90vw"
-                className="object-cover"
-              />
+              <ScrollZoom>
+                <Image
+                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=900"
+                  alt="Two developers reviewing code on a laptop"
+                  fill
+                  sizes="(min-width: 1024px) 36rem, 90vw"
+                  className="object-cover"
+                />
+              </ScrollZoom>
             </div>
 
             <div>
@@ -277,26 +306,45 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <ol className="mt-12 grid border-t border-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-              {pillars.map((p, i) => (
-                <li
-                  key={p.title}
-                  className={`border-b border-line py-8 sm:pr-8 lg:border-b-0 ${
-                    i > 0 ? "lg:border-l lg:pl-8" : ""
-                  } ${i % 2 === 1 ? "sm:border-l sm:pl-8" : ""}`}
-                >
-                  <span className="font-mono text-sm tabular-nums text-fg-3">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-6 text-xl font-medium text-fg">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-[24px] text-fg-2">
-                    {p.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            {/* Each value is one wide row: number, big word, the line that
+                explains it, and its mark. Hovering a row slides the word in,
+                fills the rule beneath it and turns the mark brand blue. */}
+            <StaggerGroup
+              as="ol"
+              className="mt-12 border-t border-line lg:mt-16"
+            >
+              {pillars.map((p, i) => {
+                const Icon = p.icon;
+                return (
+                  <StaggerItem
+                    as="li"
+                    key={p.title}
+                    className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-3 border-b border-line py-8 sm:gap-x-10 lg:grid-cols-[4rem_1.1fr_1fr_auto] lg:py-10"
+                  >
+                    {/* Rule that fills brand blue on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-brand transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+                    />
+                    <span className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover:text-brand dark:group-hover:text-brand-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-[2.25rem] font-medium leading-none tracking-[-0.03em] text-fg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 motion-reduce:transition-none sm:text-5xl lg:text-[3.5rem]">
+                      {p.title}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="grid size-12 place-items-center rounded-full border border-line text-fg-2 transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white lg:order-last sm:size-14"
+                    >
+                      <Icon size={20} strokeWidth={1.5} />
+                    </span>
+                    <p className="col-span-3 max-w-md text-pretty text-lg leading-[28px] text-fg-2 transition-colors duration-300 group-hover:text-fg lg:col-span-1">
+                      {p.text}
+                    </p>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
           </div>
         </section>
       </Reveal>
@@ -324,7 +372,10 @@ export default function AboutPage() {
             <div>
               <p className="text-sm font-medium text-white/75">Our vision</p>
               <h2 className="mt-4 text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem]">
-                Make meaningful progress feel <Serif glow={false} tone="text-inherit">possible</Serif>
+                Make meaningful progress feel{" "}
+                <Serif glow={false} tone="text-inherit">
+                  possible
+                </Serif>
               </h2>
               <p className="mt-8 text-[15px] text-white/75">
                 Simpler · Relevant · Transformative
@@ -358,8 +409,8 @@ export default function AboutPage() {
               </div>
               <div className="lg:justify-self-end">
                 <p className="max-w-md text-lg leading-[30px] text-fg-2">
-                  Long-term partners across logistics, operations and retail,
-                  in their own words.
+                  Long-term partners across logistics, operations and retail, in
+                  their own words.
                 </p>
                 <Link
                   href="/case-studies"
@@ -376,68 +427,74 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[1.25fr_1fr_1fr] lg:gap-6">
+            <StaggerGroup className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[1.25fr_1fr_1fr] lg:gap-6">
               {testimonials.map((t, i) => {
                 const featured = i === 0;
                 return (
-                  <figure
+                  <StaggerItem
                     key={t.id}
-                    className={`group relative isolate flex flex-col justify-between gap-10 overflow-hidden rounded-3xl border p-8 transition-[border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(10,20,60,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10 ${
-                      featured
-                        ? "border-brand/15 bg-brand/[0.05] hover:border-brand/35 lg:row-span-2 dark:border-white/10 dark:bg-white/[0.04]"
-                        : "border-line bg-sheet hover:border-brand/30"
-                    } ${i === 1 ? "lg:col-span-2" : ""}`}
+                    className={`${featured ? "lg:row-span-2" : ""} ${
+                      i === 1 ? "lg:col-span-2" : ""
+                    }`}
                   >
-                    {/* Featured: a large serif quote mark watermarks the card */}
-                    {featured && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-4 -top-16 -z-10 select-none font-serif text-[20rem] leading-none text-brand/[0.07] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:rotate-3 motion-reduce:transition-none dark:text-white/[0.04]"
-                      >
-                        &ldquo;
-                      </span>
-                    )}
-
-                    <div>
-                      <span
-                        aria-hidden="true"
-                        className="block h-7 origin-bottom-left font-serif text-[4.5rem] leading-[0.9] text-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 motion-reduce:transition-none dark:text-brand-ink"
-                      >
-                        &ldquo;
-                      </span>
-                      <blockquote
-                        className={`mt-5 text-pretty text-fg ${
-                          featured
-                            ? "text-xl leading-[1.55] tracking-[-0.01em] xl:text-2xl xl:leading-[1.5]"
-                            : "text-[17px] leading-[28px]"
-                        }`}
-                      >
-                        {t.quote}
-                      </blockquote>
-                    </div>
-
-                    <figcaption className="flex items-center gap-3 border-t border-line pt-6">
-                      <span
-                        aria-hidden="true"
-                        className={`grid shrink-0 place-items-center rounded-full text-sm font-medium transition-colors duration-300 ${
-                          featured
-                            ? "size-12 bg-brand text-white"
-                            : "size-10 bg-raised text-fg group-hover:bg-brand group-hover:text-white"
-                        }`}
-                      >
-                        {initials(t.author)}
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-[15px] font-medium text-fg">
-                          {t.author}
+                    <figure
+                      className={`group relative isolate flex h-full flex-col justify-between gap-10 overflow-hidden rounded-3xl border p-8 transition-[border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(10,20,60,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10 ${
+                        featured
+                          ? "border-brand/15 bg-brand/[0.05] hover:border-brand/35 dark:border-white/10 dark:bg-white/[0.04]"
+                          : "border-line bg-sheet hover:border-brand/30"
+                      }`}
+                    >
+                      {/* Featured: a large serif quote mark watermarks the card */}
+                      {featured && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -right-4 -top-16 -z-10 select-none font-serif text-[20rem] leading-none text-brand/[0.07] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:rotate-3 motion-reduce:transition-none dark:text-white/[0.04]"
+                        >
+                          &ldquo;
                         </span>
-                        <span className="text-[13px] text-fg-3">Client</span>
-                      </span>
-                    </figcaption>
-                  </figure>
+                      )}
+
+                      <div>
+                        <span
+                          aria-hidden="true"
+                          className="block h-7 origin-bottom-left font-serif text-[4.5rem] leading-[0.9] text-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 motion-reduce:transition-none dark:text-brand-ink"
+                        >
+                          &ldquo;
+                        </span>
+                        <blockquote
+                          className={`mt-5 text-pretty text-fg ${
+                            featured
+                              ? "text-xl leading-[1.55] tracking-[-0.01em] xl:text-2xl xl:leading-[1.5]"
+                              : "text-[17px] leading-[28px]"
+                          }`}
+                        >
+                          {t.quote}
+                        </blockquote>
+                      </div>
+
+                      <figcaption className="flex items-center gap-3 border-t border-line pt-6">
+                        <span
+                          aria-hidden="true"
+                          className={`grid shrink-0 place-items-center rounded-full text-sm font-medium transition-colors duration-300 ${
+                            featured
+                              ? "size-12 bg-brand text-white"
+                              : "size-10 bg-raised text-fg group-hover:bg-brand group-hover:text-white"
+                          }`}
+                        >
+                          {initials(t.author)}
+                        </span>
+                        <span className="flex flex-col">
+                          <span className="text-[15px] font-medium text-fg">
+                            {t.author}
+                          </span>
+                          <span className="text-[13px] text-fg-3">Client</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       </Reveal>

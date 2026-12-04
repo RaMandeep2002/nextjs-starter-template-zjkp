@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { focusRing } from "./home-ui";
 
 export type MoreService = {
@@ -20,14 +21,37 @@ export type MoreService = {
  * photo behind it. The first row starts open so visitors see the effect
  * straight away; hovering, focusing or tapping another row opens that one.
  */
+/* Rows rise in one after another the first time the list scrolls into view. */
+const listVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+
+const rowVariants: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export function MoreServicesList({ services }: { services: MoreService[] }) {
   const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
 
   return (
-    <ol className="mt-12 border-t border-line lg:mt-16">
+    <motion.ol
+      className="mt-12 border-t border-line lg:mt-16"
+      variants={listVariants}
+      initial={reduce ? "show" : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, margin: "-10% 0px" }}
+    >
       {services.map((s, i) => (
-        <li
+        <motion.li
           key={s.title}
+          variants={rowVariants}
           data-open={active === i}
           onMouseEnter={() => setActive(i)}
           onFocus={() => setActive(i)}
@@ -83,8 +107,8 @@ export function MoreServicesList({ services }: { services: MoreService[] }) {
               />
             </Link>
           </div>
-        </li>
+        </motion.li>
       ))}
-    </ol>
+    </motion.ol>
   );
 }
