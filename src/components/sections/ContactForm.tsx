@@ -1,23 +1,36 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 // zod/mini: same validation, a fraction of the client bundle of full "zod".
 // (The API route keeps full zod: it runs on the server.)
 import * as z from "zod/mini";
+import Link from "next/link";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/ui/Turnstile";
 import { siteConfig } from "@/data/site-config";
-import { btnPrimary, btnSecondary, fieldLabel, inputBase } from "./home-ui";
+import { readAttribution } from "@/lib/attribution";
+import { isInternationalPhone, phoneHint } from "@/lib/phone";
+import { btnPrimary, btnSecondary, fieldLabel, focusRing, inputBase } from "./home-ui";
 
 const services = [
   "Zoho",
   "Salesforce",
+  "Custom software",
+  "Business automation",
+  "AI-powered solutions",
   "Website development",
-  "Custom development",
   "Digital marketing",
   "Something else",
 ] as const;
+
+/* Older links still say ?service=Custom development */
+const serviceAliases: Record<string, (typeof services)[number]> = {
+  "custom development": "Custom software",
+  "custom software development": "Custom software",
+  automation: "Business automation",
+  ai: "AI-powered solutions",
+};
 
 /* Limits match the API route */
 const MAX_MESSAGE = 2000;
@@ -28,13 +41,16 @@ const schema = z.object({
     z.minLength(2, "Please enter your name"),
     z.maxLength(400, "Please use a shorter name"),
   ),
-  email: z.email("Please enter a valid email"),
-  phone: z.string().check(z.minLength(7, "Please enter a phone number")),
-  // Optional. Loose on purpose: "company.com" is as good as a full URL.
-  website: z.string().check(
+  email: z.email("Please enter a valid email address, like jane@company.com"),
+  phone: z.string().check(
     z.trim(),
-    z.maxLength(400, "Please use a shorter address"),
-    z.regex(/^$|^\S+\.\S{2,}$/, "Please enter a valid website, like company.com"),
+    z.minLength(1, "Please enter your phone number"),
+    z.refine(isInternationalPhone, phoneHint),
+  ),
+  company: z.string().check(
+    z.trim(),
+    z.minLength(2, "Please enter your company name"),
+    z.maxLength(100, "Please use a shorter name"),
   ),
   service: z.string().check(z.minLength(1, "Please choose a service")),
   message: z.string().check(
@@ -59,8 +75,19 @@ export function ContactForm() {
     reset,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { service: "", website: "", captchaToken: "" },
+    defaultValues: { service: "", captchaToken: "" },
   });
+
+  // Preselect the service from the link, e.g. /contact?service=Zoho
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search)
+      .get("service")
+      ?.toLowerCase();
+    if (!wanted) return;
+    const match =
+      services.find((s) => s.toLowerCase() === wanted) ?? serviceAliases[wanted];
+    if (match) setValue("service", match);
+  }, [setValue]);
 
   const onCaptchaToken = useCallback(
     (token: string) =>
@@ -77,7 +104,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, attribution: readAttribution() }),
       });
       if (response.ok) {
         setStatus("success");
@@ -104,10 +131,11 @@ export function ContactForm() {
           <Check size={20} strokeWidth={1.5} />
         </span>
         <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-fg">
-          Message sent
+          Enquiry received
         </h3>
         <p className="mt-2 max-w-sm text-[15px] leading-[24px] text-fg-2">
-          Thanks for reaching out. We&apos;ll reply within 24 hours.
+          Thank you. Our team will review your enquiry and get in touch to
+          understand how we can help. A copy is on its way to your inbox.
         </p>
         <button
           type="button"
@@ -123,7 +151,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="name" label="Your name" error={errors.name?.message}>
+        <Field id="name" label="Full name" error={errors.name?.message}>
           <input
             id="name"
             autoComplete="name"
@@ -135,11 +163,13 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="email" label="Work email" error={errors.email?.message}>
+        <Field id="email" label="Business email" error={errors.email?.message}>
           <input
             id="email"
             type="email"
             autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
             placeholder="jane@company.com"
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
@@ -148,10 +178,16 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="phone" label="Phone number" error={errors.phone?.message}>
+        <Field
+          id="phone"
+          label="Phone number"
+          hint="With country code"
+          error={errors.phone?.message}
+        >
           <input
             id="phone"
             type="tel"
+            inputMode="tel"
             autoComplete="tel"
             placeholder="+1 555 000 0000"
             aria-invalid={!!errors.phone}
@@ -161,31 +197,23 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field
-          id="website"
-          label="Website link"
-          hint="Optional"
-          error={errors.website?.message}
-        >
+        <Field id="company" label="Company name" error={errors.company?.message}>
           <input
-            id="website"
-            inputMode="url"
-            autoComplete="url"
-            autoCapitalize="none"
-            spellCheck={false}
-            maxLength={400}
-            placeholder="company.com"
-            aria-invalid={!!errors.website}
-            aria-describedby={errors.website ? "website-error" : undefined}
+            id="company"
+            autoComplete="organization"
+            maxLength={100}
+            placeholder="Acme Ltd"
+            aria-invalid={!!errors.company}
+            aria-describedby={errors.company ? "company-error" : undefined}
             className={inputBase}
-            {...register("website")}
+            {...register("company")}
           />
         </Field>
 
         {/* Service chips (radio group) */}
         <fieldset className="sm:col-span-2">
           <legend className={`mb-3 ${fieldLabel}`}>
-            I need help with
+            Service of interest
           </legend>
           <div className="flex flex-wrap gap-2">
             {services.map((s) => (
@@ -199,7 +227,7 @@ export function ContactForm() {
                 <span
                   className={
                     "inline-flex h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-fg-2 transition-colors duration-150 hover:border-fg/20 hover:text-fg " +
-                    "peer-checked:border-fg peer-checked:bg-fg peer-checked:text-canvas " +
+                    "peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-checked:hover:bg-brand-hover " +
                     "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
                   }
                 >
@@ -220,7 +248,7 @@ export function ContactForm() {
 
         <Field
           id="message"
-          label="Tell us about the project"
+          label="Brief description of your requirements"
           error={errors.message?.message}
           full
           hint={`${messageLength} / ${MAX_MESSAGE}`}
@@ -229,7 +257,7 @@ export function ContactForm() {
             id="message"
             rows={5}
             maxLength={MAX_MESSAGE}
-            placeholder="What are you working towards?"
+            placeholder="What would you like to improve, and what are you using today?"
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
             className={`${inputBase} min-h-36 resize-y`}
@@ -284,8 +312,16 @@ export function ContactForm() {
       )}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-sm leading-[20px] text-fg-3">
-          We only use your details to reply to this enquiry.
+        <p className="max-w-sm text-sm leading-[20px] text-fg-3">
+          We will use the information you provide to respond to your enquiry
+          and handle your request in accordance with our{" "}
+          <Link
+            href="/privacy-policy"
+            className={`rounded text-fg-2 underline decoration-fg/20 underline-offset-2 transition-colors hover:decoration-fg ${focusRing}`}
+          >
+            Privacy Policy
+          </Link>
+          .
         </p>
         <button
           type="submit"

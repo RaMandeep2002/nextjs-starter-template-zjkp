@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowDown,
   ArrowUpRight,
+  Bot,
   Code2,
   Globe2,
   Headphones,
@@ -14,7 +15,6 @@ import FinalCta from "@/components/sections/FinalCTA";
 import {
   HeroItem,
   HeroStagger,
-  SlideIn,
   StaggerGroup,
   StaggerItem,
 } from "@/components/Motions";
@@ -22,6 +22,7 @@ import {
   ProductLogoCard,
   type LogoProduct,
 } from "@/components/ui/ProductLogoCard";
+import { ProductCarousel } from "@/components/ui/ProductCarousel";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   focusRing,
@@ -31,17 +32,17 @@ import {
   Serif,
   wrap,
 } from "@/components/sections/home-ui";
-import { services } from "@/data/services";
 import {
   MoreServicesList,
   type MoreService,
 } from "@/components/sections/MoreServicesList";
+import { AppsMark, WebMark, type IconLike } from "@/components/ui/ServiceMarks";
 
 export const metadata: Metadata = {
   // The root layout's template appends the site name.
   title: "Services",
   description:
-    "Zoho, Salesforce, Zoho Catalyst, Zoho POS, Zia Agents, custom software and website development, plus data, cloud, security and app design services from SRG Digi World.",
+    "Zoho and Salesforce solutions, custom software development, website development, and business automation and AI from SRG Digi World.",
 };
 
 /* ---------------- Data ---------------- */
@@ -59,48 +60,124 @@ type CoreService = {
   icon?: LucideIcon;
 };
 
-/** The four headline services, shown as cards with their key points. */
-const coreServices: CoreService[] = [
+/* The five service lines. Each card answers three questions: the problem
+   it solves, what we do, and the result for the business; then lists what
+   it includes and links to its own detail page.
+   Digital Marketing is left out: add it back only if it is a current
+   service line. */
+type ServiceLine = {
+  title: string;
+  href: string;
+  logo?: string;
+  icon?: IconLike;
+  problem: string;
+  service: string;
+  benefit: string;
+  includes: string[];
+};
+
+const serviceLines: ServiceLine[] = [
   {
-    title: "Zoho",
-    kicker: "Authorized Partner",
-    description:
-      "Implement, customise and connect the full Zoho suite, from CRM and Creator to Books and Analytics, so your whole business runs on one platform.",
-    points: ["Zoho One rollouts", "Creator apps", "Data migration"],
+    title: "Zoho Solutions",
     href: "/zoho",
     logo: "/assets/img/zoho.svg",
+    problem:
+      "Sales, finance and operations run in separate tools, so data is re-entered and nobody sees the full picture.",
+    service:
+      "We implement, customise and connect the Zoho apps you need, plus the integrations that tie them to the rest of your stack.",
+    benefit:
+      "One connected platform, less manual work and reports you can trust.",
+    includes: [
+      "CRM",
+      "Creator",
+      "Books",
+      "Analytics",
+      "Desk",
+      "Projects",
+      "Flow",
+      "Inventory",
+      "Catalyst",
+      "Integrations",
+    ],
   },
   {
-    title: "Salesforce",
-    kicker: "Certified experts",
-    description:
-      "Sales Cloud, Service Cloud and custom Apex work by certified admins and developers, set up so your team actually adopts it.",
-    points: ["Sales and Service Cloud", "Apex and Flows", "Integrations"],
+    title: "Salesforce Solutions",
     href: "/salesforce",
     logo: "/assets/img/salesforce-original.svg",
-    squareLogo: true,
+    problem:
+      "Your CRM holds data but not your process: teams work around it and reports don't match reality.",
+    service:
+      "We implement and configure Salesforce around how you sell and serve, automate the routine steps, connect it to your other systems and migrate your data.",
+    benefit:
+      "A CRM your team adopts, with clean data and reporting leaders can rely on.",
+    includes: [
+      "CRM implementation",
+      "Configuration",
+      "Automation",
+      "Integrations",
+      "Data migration",
+      "Reporting",
+    ],
   },
   {
-    title: "Custom development",
-    kicker: "Built for your workflow",
-    description:
-      "Purpose-built software, portals and integrations that turn complex processes into a competitive advantage.",
-    points: ["Web apps and portals", "API integrations", "Automation"],
+    title: "Custom Software Development",
     href: "/custom-development",
-    icon: Code2,
+    icon: AppsMark,
+    problem:
+      "Off-the-shelf tools don't fit how you operate, so work ends up in spreadsheets and email.",
+    service:
+      "We design and build applications, portals and APIs around your workflows, connected to the systems you already use.",
+    benefit: "Software that fits your process and grows with your business.",
+    includes: [
+      "Web applications",
+      "Customer and partner portals",
+      "ERP and operations apps",
+      "APIs",
+      "Integrations",
+      "Mobile apps",
+    ],
   },
   {
-    title: "Website development",
-    kicker: "Design and engineering",
-    description:
-      "Fast, accessible Next.js websites that look sharp, rank well and make your business easier to choose.",
-    points: ["UI and UX design", "Next.js builds", "SEO and performance"],
+    title: "Website Development",
     href: "/website-development",
-    icon: Globe2,
+    icon: WebMark,
+    problem:
+      "An outdated or slow website loses visitors and is hard for your team to keep up to date.",
+    service:
+      "We design, build and look after responsive websites and online stores on a CMS your team can manage.",
+    benefit:
+      "A fast, easy-to-manage site that makes your business easier to find and choose.",
+    includes: [
+      "Corporate websites",
+      "E-commerce",
+      "CMS",
+      "Responsive design",
+      "Redesigns",
+      "Maintenance",
+      "Performance",
+    ],
+  },
+  {
+    title: "Business Automation & AI",
+    href: "/business-automation",
+    icon: Bot,
+    problem:
+      "Repetitive tasks, manual handoffs and documents that someone has to re-type take up your team's time.",
+    service:
+      "We automate workflows and add AI where it does useful work, from AI agents to document processing.",
+    benefit:
+      "Faster processes, fewer errors and more time for work that needs people.",
+    includes: [
+      "Workflow automation",
+      "AI-enabled apps",
+      "AI agents",
+      "Document automation",
+    ],
   },
 ];
 
-/** Specialist Zoho products, shown as a row of three cards under the core four. */
+/** Zoho products, shown as a carousel under the service lines. Zoho POS is
+    left out of this row on purpose. */
 const zohoProducts: CoreService[] = [
   {
     title: "Zoho Catalyst",
@@ -117,14 +194,14 @@ const zohoProducts: CoreService[] = [
     darkLogo: "/assets/img/zoho-catalyst-dark.svg",
   },
   {
-    title: "Zoho POS",
-    kicker: "Retail and billing",
+    title: "Zoho One",
+    kicker: "The full suite",
     description:
-      "Point of sale set up for your stores, with inventory, pricing and payments synced to Zoho Books and Inventory in real time.",
-    points: ["Store setup", "Inventory sync", "Books integration"],
-    href: "/zoho/zoho-pos",
-    logo: "/assets/img/zoho-pos.svg",
-    darkLogo: "/assets/img/zoho-pos-dark.svg",
+      "Connect every team, process, and customer touchpoint in one intelligent business suite.",
+    points: [],
+    href: "/zoho/zoho-one",
+    logo: "/assets/img/zoho-one.svg",
+    darkLogo: "/assets/img/zoho-one-dark.svg",
   },
   {
     title: "Zia Agents",
@@ -136,9 +213,50 @@ const zohoProducts: CoreService[] = [
     logo: "/assets/img/zoho-zia.svg",
     darkLogo: "/assets/img/zoho-zia-dark.svg",
   },
+  {
+    title: "Zoho CRM",
+    kicker: "Sales and customers",
+    description:
+      "Give your sales team a clearer pipeline, better context, and more time for the conversations that matter.",
+    points: [],
+    href: "/zoho/zoho-crm",
+    logo: "/assets/img/zoho-crm.svg",
+    darkLogo: "/assets/img/zoho-crm-dark.svg",
+  },
+  {
+    title: "Zoho Creator",
+    kicker: "Low-code apps",
+    description:
+      "Create flexible low-code applications that turn unique processes into a competitive advantage.",
+    points: [],
+    href: "/zoho/zoho-creator",
+    logo: "/assets/img/zoho-creator.svg",
+    darkLogo: "/assets/img/zoho-creator-dark.svg",
+  },
+  {
+    title: "Zoho Analytics",
+    kicker: "Reporting and BI",
+    description:
+      "Turn scattered data into the sharp, visual insight your teams need to move with intent.",
+    points: [],
+    href: "/zoho/zoho-analytics",
+    logo: "/assets/img/zoho-analytics.svg",
+    darkLogo: "/assets/img/zoho-analytics-dark.svg",
+  },
+  {
+    title: "Zoho Books",
+    kicker: "Accounting",
+    description:
+      "Bring order to your finances with a connected, practical accounting experience.",
+    points: [],
+    href: "/zoho/zoho-books",
+    logo: "/assets/img/zoho-books.svg",
+    darkLogo: "/assets/img/zoho-books-dark.svg",
+  },
 ];
 
-/** Salesforce clouds, shown as a row of small cards under the Zoho products. */
+/** Salesforce clouds, shown as a carousel under the Zoho products.
+    VERIFY: keep only the clouds the team actively supports. */
 const salesforceProducts: CoreService[] = [
   {
     title: "Sales Cloud",
@@ -225,30 +343,6 @@ const moreServices: MoreService[] = [
   },
 ];
 
-/** "On this page" links in the hero; ids match the sections below. */
-const jumpLinks = [
-  {
-    label: "Core services",
-    href: "#core-services",
-    count: coreServices.length,
-  },
-  {
-    label: "Zoho products",
-    href: "#zoho-products",
-    count: zohoProducts.length,
-  },
-  {
-    label: "Salesforce clouds",
-    href: "#salesforce-clouds",
-    count: salesforceProducts.length,
-  },
-  {
-    label: "More ways we help",
-    href: "#more-services",
-    count: moreServices.length,
-  },
-];
-
 export default function ServicesPage() {
   return (
     <div>
@@ -281,52 +375,15 @@ export default function ServicesPage() {
             </h1>
           </HeroItem>
 
-          <div className="mt-12 grid gap-12 border-t border-line pt-10 lg:mt-16 lg:grid-cols-[1fr_1fr] lg:gap-20">
-            <HeroItem>
+          <HeroItem>
+            <div className="mt-12 border-t border-line pt-10 lg:mt-16">
               <p className="max-w-lg text-lg leading-[30px] text-fg-2">
                 From the first idea to the systems that keep it running, we
                 bring strategy, design, and technology together around your
                 goals.
               </p>
-              <div className="mt-8"></div>
-            </HeroItem>
-
-            {/* Jump links to each group of services on this page */}
-            <HeroItem>
-              <nav aria-labelledby="on-this-page">
-                <h2 id="on-this-page" className="text-sm font-medium text-fg-3">
-                  On this page
-                </h2>
-                <ul className="mt-3 border-t border-line">
-                  {jumpLinks.map((l, i) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        className={`group flex items-center gap-4 border-b border-line py-4 transition-colors duration-150 ${focusRing}`}
-                      >
-                        <span className="w-6 font-mono text-sm tabular-nums text-fg-3">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="flex-1 text-lg font-medium text-fg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none">
-                          {l.label}
-                        </span>
-                        <span className="text-sm tabular-nums text-fg-3">
-                          {l.count}
-                        </span>
-                        <span className="grid size-8 place-items-center rounded-full border border-line text-fg-3 transition-colors duration-150 group-hover:border-transparent group-hover:bg-amber-300 group-hover:text-neutral-900">
-                          <ArrowDown
-                            size={16}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </HeroItem>
-          </div>
+            </div>
+          </HeroItem>
         </HeroStagger>
       </section>
 
@@ -334,45 +391,50 @@ export default function ServicesPage() {
           2. CORE SERVICES: logo cards
       ===================================================== */}
       <Reveal>
-        <section id="core-services" className={`scroll-mt-24 ${sectionY}`}>
-          {/* Same width as the shared wrap; four cards fit in one row. */}
+        <section
+          id="core-services"
+          className={`scroll-mt-24 overflow-x-clip ${sectionY}`}
+        >
+          {/* Same width as the shared wrap */}
           <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
             <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
               <div>
-                <Label>Core services</Label>
+                <Label>What we do</Label>
                 <h2 className={`mt-4 ${h2}`}>
-                  The four things we do <Serif>best</Serif>
+                  Five service lines, one <Serif>team</Serif>
                 </h2>
               </div>
               <p className="max-w-md text-lg leading-[30px] text-fg-2 lg:justify-self-end">
-                Most of our clients start with one of these. Each is delivered
-                by a certified team.
+                Each one starts with a business problem. Here is what we do
+                about it, and what changes for you.
               </p>
             </div>
 
+            {/* Bento: the two platforms run wide across the top, the three
+                build services share the row below */}
             <StaggerGroup
               as="ul"
-              className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6 xl:grid-cols-4"
+              className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-6"
             >
-              {coreServices.map((s, i) => (
-                <StaggerItem as="li" key={s.title}>
-                  <ProductLogoCard
-                    delay={0.15 + i * 0.12}
-                    product={{ ...toProduct(s), points: s.points }}
-                  />
+              {serviceLines.map((s, i) => (
+                <StaggerItem
+                  as="li"
+                  key={s.title}
+                  className={`${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} md:[&:last-child:nth-child(odd)]:col-span-2`}
+                >
+                  <ServiceLineCard line={s} wide={i < 2} />
                 </StaggerItem>
               ))}
             </StaggerGroup>
 
-            {/* Specialist products: three logo cards plus a "view all" tile */}
+            {/* Product carousels, each with a "View all" link by its arrows */}
             <ProductGroup
               id="zoho-products"
-              title="Specialist Zoho products"
+              title="Zoho products"
               products={zohoProducts}
               viewAll={{
                 label: "View all Zoho services",
                 href: "/zoho",
-                category: "Zoho",
               }}
             />
             <ProductGroup
@@ -382,7 +444,6 @@ export default function ServicesPage() {
               viewAll={{
                 label: "View all Salesforce services",
                 href: "/salesforce",
-                category: "Salesforce",
               }}
             />
           </div>
@@ -425,6 +486,105 @@ export default function ServicesPage() {
 }
 
 /* ---------------- Pieces ---------------- */
+/** One service line: mark, title, problem / what we do / result, includes. */
+function ServiceLineCard({ line, wide }: { line: ServiceLine; wide: boolean }) {
+  const Icon = line.icon;
+  const rows = [
+    { label: "The problem", text: line.problem },
+    { label: "What we do", text: line.service },
+    { label: "The result", text: line.benefit },
+  ];
+  return (
+    <Link
+      href={line.href}
+      className={`group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-sheet p-6 transition-[border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_28px_56px_-30px_rgba(63,86,241,0.55)] focus-visible:border-brand/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${
+        wide ? "lg:p-10" : ""
+      } ${focusRing}`}
+    >
+      {/* Blue light rising from the top edge on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-[radial-gradient(80%_100%_at_50%_0%,rgba(63,86,241,0.14),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-[radial-gradient(80%_100%_at_50%_0%,rgba(99,120,255,0.26),transparent_70%)]"
+      />
+
+      {/* Mark + arrow */}
+      <div className="flex items-start justify-between gap-4">
+        {line.logo ? (
+          <span className="flex h-14 items-center rounded-2xl border border-line bg-white px-4 dark:border-transparent">
+            <Image
+              src={line.logo}
+              alt=""
+              width={96}
+              height={36}
+              className="h-7 w-auto object-contain"
+            />
+          </span>
+        ) : (
+          Icon && (
+            <span className="grid size-14 place-items-center rounded-2xl border border-line bg-white text-brand dark:border-transparent">
+              <Icon size={34} strokeWidth={1.5} aria-hidden="true" />
+            </span>
+          )
+        )}
+        <span
+          aria-hidden="true"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-fg-2 transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white motion-reduce:transition-none"
+        >
+          <ArrowUpRight
+            size={18}
+            strokeWidth={1.75}
+            className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </span>
+      </div>
+
+      <h3
+        className={`mt-8 font-medium tracking-[-0.02em] text-fg ${
+          wide ? "text-2xl lg:text-[2rem] lg:leading-tight" : "text-2xl"
+        }`}
+      >
+        {line.title}
+      </h3>
+
+      {/* Problem, service, result */}
+      <dl className="mt-6 border-t border-line">
+        {rows.map((r, i) => (
+          <div
+            key={r.label}
+            className={`grid gap-1 border-b border-line py-4 ${
+              wide ? "sm:grid-cols-[8.5rem_1fr] sm:gap-4" : ""
+            }`}
+          >
+            <dt className="text-[13px] font-medium text-fg-3">{r.label}</dt>
+            <dd
+              className={`text-[15px] leading-[24px] ${
+                i === 2 ? "font-medium text-fg" : "text-fg-2"
+              }`}
+            >
+              {r.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul aria-label="Includes" className="mt-6 flex flex-wrap gap-2">
+        {line.includes.map((t) => (
+          <li
+            key={t}
+            className="rounded-full border border-line px-3 py-1 text-[13px] text-fg-2"
+          >
+            {t}
+          </li>
+        ))}
+      </ul>
+
+      <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-fg transition-colors duration-300 group-hover:text-brand dark:group-hover:text-brand-ink">
+        Explore {line.title}
+      </span>
+    </Link>
+  );
+}
+
 /** A service in the shape the logo card takes. */
 function toProduct(s: CoreService): LogoProduct {
   return {
@@ -448,99 +608,18 @@ function ProductGroup({
   id: string;
   title: string;
   products: CoreService[];
-  viewAll: { label: string; href: string; category: string };
+  viewAll: { label: string; href: string };
 }) {
-  /* Products in this platform that the row above does not already show. */
-  const shown = new Set(products.map((p) => p.title));
-  const all = services.filter((s) => s.category === viewAll.category);
-  const others = all.filter((s) => !shown.has(s.title)).map((s) => s.title);
+  const slides = products.map((s, i) => (
+    <ProductLogoCard
+      key={s.title}
+      heading="h4"
+      delay={0.15 + Math.min(i, 3) * 0.12}
+      product={toProduct(s)}
+    />
+  ));
 
   return (
-    <>
-      {/* A full-width rule and a large heading, so each group reads as its own
-          section */}
-      <div
-        id={id}
-        className="mt-20 scroll-mt-24 border-t border-line pt-12 lg:mt-28 lg:pt-16"
-      >
-        <SlideIn from="left">
-          <h3 className="text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
-            {title}
-          </h3>
-        </SlideIn>
-      </div>
-      <StaggerGroup
-        as="ul"
-        className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-6 xl:grid-cols-4"
-      >
-        {products.map((s, i) => (
-          <StaggerItem as="li" key={s.title}>
-            <ProductLogoCard
-              heading="h4"
-              delay={0.15 + i * 0.12}
-              product={toProduct(s)}
-            />
-          </StaggerItem>
-        ))}
-        <StaggerItem as="li">
-          <Link
-            href={viewAll.href}
-            className={`group relative isolate flex h-full min-h-64 flex-col overflow-hidden rounded-3xl bg-brand p-6 text-white transition-colors duration-300 hover:bg-brand-hover sm:p-7 ${focusRing}`}
-          >
-            {/* Oversized outline arrow as a quiet backdrop; drifts on hover. */}
-            <ArrowUpRight
-              aria-hidden="true"
-              size={220}
-              strokeWidth={0.75}
-              className="pointer-events-none absolute -bottom-12 -right-12 -z-10 text-white/10 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:translate-x-3 motion-reduce:transition-none"
-            />
-
-            <span className="flex items-baseline gap-2">
-              <span className="text-5xl font-medium leading-none tracking-[-0.03em] tabular-nums">
-                {all.length}
-              </span>
-              <span className="text-sm text-white/70">
-                {viewAll.category} services
-              </span>
-            </span>
-
-            {others.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {others.map((t) => (
-                  <li
-                    key={t}
-                    className="flex h-7 items-center rounded-full bg-white/10 px-2.5 text-[13px] text-white/90"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <span className="mt-auto flex items-end justify-between gap-4 pt-8">
-              <span className="text-xl font-medium leading-tight tracking-[-0.02em]">
-                {viewAll.label}
-              </span>
-              {/* Arrow circle; the arrow exits top-right and a new one enters. */}
-              <span
-                aria-hidden="true"
-                className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-colors duration-300 group-hover:bg-amber-400"
-              >
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={1.75}
-                  className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6 motion-reduce:transition-none"
-                />
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={1.75}
-                  className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:transition-none"
-                />
-              </span>
-            </span>
-          </Link>
-        </StaggerItem>
-      </StaggerGroup>
-    </>
+    <ProductCarousel id={id} title={title} slides={slides} viewAll={viewAll} />
   );
 }

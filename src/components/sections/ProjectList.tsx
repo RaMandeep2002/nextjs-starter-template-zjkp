@@ -40,7 +40,7 @@ export function ProjectList() {
     <>
       <div
         role="group"
-        aria-label="Filter projects by platform"
+        aria-label="Filter examples by platform"
         className="mt-10 inline-flex flex-wrap gap-1 rounded-full border border-line p-1"
       >
         {filters.map((f) => {
@@ -77,7 +77,7 @@ export function ProjectList() {
         })}
       </div>
       <p aria-live="polite" className="sr-only">
-        {shown.length} projects shown
+        {shown.length} examples shown
       </p>
 
       <motion.ul
@@ -120,6 +120,7 @@ export function ProjectList() {
                         style={{ backgroundColor: categoryDot[p.category] }}
                       />
                       {p.category}
+                      <span className="text-fg-3">· Example</span>
                     </span>
                     <div className="flex items-center gap-3">
                       <span

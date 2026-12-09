@@ -14,6 +14,7 @@ import {
 import { CustomCursor } from "@/components/customeCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { SalesIQ } from "@/components/layout/SalesIQ";
+import { AttributionCapture } from "@/components/layout/AttributionCapture";
 import { bodyfonts2, headingfonts2, monofont, serifdisplay } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -91,6 +92,7 @@ export default function RootLayout({
 
         <ThemeProvider>
           <Analytics />
+          <AttributionCapture />
           <SplashScreen />
           {/* <CustomCursor /> */}
           <SiteShell>

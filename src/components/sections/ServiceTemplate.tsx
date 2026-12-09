@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import { CardIconRow, CardWatermark } from "@/components/ui/CardIcon";
+import { HeroImage, type HeroPhoto } from "@/components/ui/HeroImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { ScrollHighlightText } from "@/components/ui/ScrollHighlightText";
@@ -20,6 +22,16 @@ import {
  * Optional extra content. Add any of these to your Service data and the
  * matching section appears; leave them out and that section is skipped.
  */
+/** Zoho reseller sign-up, shown in the hero in place of "See how we work". */
+const SIGN_UP_URL =
+  "https://store.zoho.com/ResellerCustomerSignUp.do?id=6f4fc6ef2db1f72c59e3831e05e3f81c008eff422323fcc42fdf70cadbbcc2be";
+const SIGN_UP_CATEGORIES = [
+  "Zoho",
+  "Salesforce",
+  "Website Development",
+  "Custom Development",
+];
+
 type ServiceExtras = {
   stats?: { value: string; label: string }[];
   tools?: string[];
@@ -28,8 +40,14 @@ type ServiceExtras = {
 
 export function ServiceTemplate({
   service,
+  summary = true,
+  image,
 }: {
   service: Service & ServiceExtras;
+  /** Show the "What you get" card beside the hero. Off: the hero is one column. */
+  summary?: boolean;
+  /** A photo beside the hero text, used when there is no summary card. */
+  image?: HeroPhoto;
 }) {
   const { stats, tools, related } = service;
   const title = service.title.trim();
@@ -39,6 +57,7 @@ export function ServiceTemplate({
     text: f.text.trim(),
   }));
   const n = service.process.length;
+  const hasSignUp = SIGN_UP_CATEGORIES.includes(service.category);
   // The page one level up, for the breadcrumb
   const parent =
     service.category === "Zoho" || service.category === "Salesforce"
@@ -51,7 +70,13 @@ export function ServiceTemplate({
           1. HERO: name and tagline left, what you get right
       ========================================================= */}
       <section className={`${wrap} pt-12 lg:pt-20`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
+        <div
+          className={
+            summary || image
+              ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20"
+              : "max-w-5xl"
+          }
+        >
           <Reveal>
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-fg-3">
               <Link
@@ -113,13 +138,27 @@ export function ServiceTemplate({
                                                   />
                                                 </span>
                                               </Link>
-              <a href="#process" className={btnSecondary}>
-                See how we work
-              </a>
+              {hasSignUp ? (
+                <a
+                  href={SIGN_UP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btnSecondary}
+                >
+                  Sign up now
+                  <span className="sr-only">(opens in a new tab)</span>
+                  <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              ) : (
+                <a href="#process" className={btnSecondary}>
+                  See how we work
+                </a>
+              )}
             </div>
           </Reveal>
 
           {/* Summary card: quick facts pulled from the service data */}
+          {summary && (
           <Reveal>
             <aside
               aria-label="At a glance"
@@ -143,6 +182,13 @@ export function ServiceTemplate({
               </div>
             </aside>
           </Reveal>
+          )}
+
+          {!summary && image && (
+            <Reveal>
+              <HeroImage photo={image} />
+            </Reveal>
+          )}
         </div>
 
         {/* =========================================================
@@ -225,10 +271,9 @@ export function ServiceTemplate({
                   <span className="absolute -bottom-20 -left-12 size-56 rounded-full bg-indigo-900/60 blur-3xl" />
                   <span className="absolute bottom-6 right-4 size-24 rounded-full bg-white/20 blur-2xl" />
                 </span>
+                <CardWatermark icon={feature.icon} />
 
-                <span className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover:text-white/70">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <CardIconRow icon={feature.icon} index={i} />
                 <h3 className="mt-10 text-xl font-medium leading-snug text-fg transition-colors duration-300 group-hover:text-white">
                   {feature.title}
                 </h3>

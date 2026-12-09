@@ -4,9 +4,17 @@
    Every effect plays once, animates only transform, opacity or clip-path,
    uses one easing curve, and is skipped for reduced-motion users. */
 
-import { Children, isValidElement, useRef, useState, type ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -64,7 +72,9 @@ function splitWords(children: ReactNode): ReactNode[] {
         .split(/(\s+)/)
         .filter(Boolean)
         .forEach((part, j) => {
-          out.push(/^\s+$/.test(part) ? " " : <Mask key={`${i}-${j}`}>{part}</Mask>);
+          out.push(
+            /^\s+$/.test(part) ? " " : <Mask key={`${i}-${j}`}>{part}</Mask>,
+          );
         });
     } else if (isValidElement(child)) {
       out.push(<Mask key={i}>{child}</Mask>);
@@ -105,7 +115,13 @@ export function Heading({
     : { whileInView: "show", viewport: VIEWPORT };
 
   return (
-    <Tag id={id} className={className} variants={headingParent} initial="hidden" {...trigger}>
+    <Tag
+      id={id}
+      className={className}
+      variants={headingParent}
+      initial="hidden"
+      {...trigger}
+    >
       {splitWords(children)}
     </Tag>
   );
@@ -237,7 +253,11 @@ export function ScrollSettle({
 
   return (
     <div ref={ref} className={className} style={{ perspective: 1600 }}>
-      <motion.div style={reduce ? undefined : { scale, rotateX, transformOrigin: "50% 0%" }}>
+      <motion.div
+        style={
+          reduce ? undefined : { scale, rotateX, transformOrigin: "50% 0%" }
+        }
+      >
         {children}
       </motion.div>
     </div>
@@ -254,7 +274,13 @@ export function ScrollSettle({
 /* Large, soft word behind a section: blurred, a few percent of the text
    colour, drifting slightly sideways as the section scrolls past. Purely
    decorative, so it is hidden from assistive tech and never takes clicks. */
-function Watermark({ text, drift }: { text: string; drift?: MotionValue<string> }) {
+function Watermark({
+  text,
+  drift,
+}: {
+  text: string;
+  drift?: MotionValue<string>;
+}) {
   return (
     <div
       aria-hidden="true"
@@ -270,15 +296,46 @@ function Watermark({ text, drift }: { text: string; drift?: MotionValue<string> 
   );
 }
 
+/* Light from above: while a section is on screen, a soft beam falls from
+   its top edge, with a thin bright line where the light comes from. It
+   fades out when the section leaves, so each section lights up as it
+   arrives. */
+function TopLight({ target }: { target: RefObject<HTMLElement | null> }) {
+  const lit = useInView(target, { amount: 0.3 });
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(720px,90%)] overflow-hidden"
+    >
+      <motion.span
+        className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_45%_75%_at_50%_0%,rgb(63_86_241/0.1),transparent_70%)] dark:bg-[radial-gradient(ellipse_45%_75%_at_50%_0%,rgb(122_140_255/0.16),transparent_70%)]"
+        initial={false}
+        animate={lit ? { opacity: 1, scaleY: 1 } : { opacity: 0, scaleY: 0.6 }}
+        transition={{ duration: 1.2, ease: EASE }}
+      />
+      <motion.span
+        className="absolute inset-x-1/4 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(63_86_241/0.55),transparent)] dark:bg-[linear-gradient(90deg,transparent,rgb(122_140_255/0.7),transparent)]"
+        initial={false}
+        animate={lit ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0.3 }}
+        transition={{ duration: 0.9, ease: EASE }}
+      />
+    </div>
+  );
+}
+
 export function SectionFlow({
   className,
   children,
   snap = false,
+  spotlight = snap,
   watermark,
 }: {
   className?: string;
   /** Catch the scroll here (see SmoothScroll). */
   snap?: boolean;
+  /** Light the section from above while it's on screen. On by default for
+      full sections (`snap`), off for thin strips like the marquees. */
+  spotlight?: boolean;
   /** Big blurred word behind the section. */
   watermark?: string;
   children: ReactNode;
@@ -316,6 +373,7 @@ export function SectionFlow({
       data-snap={snap || undefined}
       style={{ y, scale, opacity, transformOrigin: "50% 0%" }}
     >
+      {spotlight && <TopLight target={ref} />}
       {watermark && <Watermark text={watermark} drift={drift} />}
       {children}
     </motion.div>

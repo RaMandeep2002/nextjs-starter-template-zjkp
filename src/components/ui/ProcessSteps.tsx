@@ -1,47 +1,34 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-/* The one accent marks progress through the steps. */
-const ACCENT = "var(--srg-brand)";
+const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-/* Each step lights up in turn, then the rail fills toward the next one.
-   Plays once when the list scrolls into view. */
-const STEP = 0.3; // seconds between steps
-
-const nodeFill: Variants = {
-  hidden: { opacity: 0, scale: 0.6 },
-  show: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { delay: i * STEP, duration: 0.3, ease: EASE },
-  }),
-};
-
-const railX: Variants = {
-  hidden: { scaleX: 0 },
-  show: (i: number) => ({
-    scaleX: 1,
-    transition: { delay: i * STEP + 0.15, duration: STEP, ease: EASE },
-  }),
-};
-
-const railY: Variants = {
-  hidden: { scaleY: 0 },
-  show: (i: number) => ({
-    scaleY: 1,
-    transition: { delay: i * STEP + 0.15, duration: STEP, ease: EASE },
-  }),
-};
+/* Four (or however many) identical step cards, in the same style as the
+   site's other card rows (Why us, industries, mission): number tile, a
+   progress bar showing how far through the process the step is, title and
+   text. On hover a card fills brand blue, lifts and draws an amber line.
+   Cards rise in one after another when the list scrolls into view, and each
+   card's progress bar fills as it lands. Arrows between cards from xl up. */
+const STEP = 0.15; // seconds between cards
 
 const card: Variants = {
-  hidden: { opacity: 0, y: 8 },
+  hidden: { opacity: 0, y: 16 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * STEP, duration: 0.4, ease: EASE },
+    transition: { delay: i * STEP, duration: 0.6, ease: EASE },
+  }),
+};
+
+const bar: Variants = {
+  hidden: { scaleX: 0 },
+  show: (i: number) => ({
+    scaleX: 1,
+    transition: { delay: i * STEP + 0.35, duration: 0.6, ease: EASE },
   }),
 };
 
@@ -52,80 +39,99 @@ export function ProcessSteps({
 }) {
   const reduce = useReducedMotion();
   const n = steps.length;
+  const pad = (k: number) => String(k).padStart(2, "0");
 
   return (
     <motion.ol
       initial={reduce ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       style={{ "--steps": n } as CSSProperties}
-      className="grid gap-4 xl:gap-6 xl:[grid-template-columns:repeat(var(--steps),minmax(0,1fr))]"
+      className="grid gap-4 sm:grid-cols-2 xl:gap-6 xl:[grid-template-columns:repeat(var(--steps),minmax(0,1fr))]"
     >
       {steps.map((step, i) => {
         const last = i === n - 1;
         return (
-          <li
+          <motion.li
             key={`${step.title}-${i}`}
-            className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 xl:flex xl:flex-col"
+            custom={i}
+            variants={card}
+            className="relative flex"
           >
-            {/* Rail to the next step: down on small screens, across on xl */}
-            {!last && (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-4 left-[19px] top-12 w-0.5 overflow-hidden rounded-full bg-line xl:hidden"
-                >
-                  <motion.span
-                    custom={i}
-                    variants={railY}
-                    className="block size-full origin-top"
-                    style={{ backgroundColor: ACCENT }}
-                  />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-6 left-12 top-[19px] hidden h-0.5 overflow-hidden rounded-full bg-line xl:block"
-                >
-                  <motion.span
-                    custom={i}
-                    variants={railX}
-                    className="block size-full origin-left"
-                    style={{ backgroundColor: ACCENT }}
-                  />
-                </span>
-              </>
-            )}
-
-            {/* Node: neutral ring underneath, accent fill on top */}
-            <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-line bg-sheet font-mono text-sm tabular-nums text-fg-3">
-              {String(i + 1).padStart(2, "0")}
-              <motion.span
-                aria-hidden="true"
-                custom={i}
-                variants={nodeFill}
-                className="absolute inset-[-1px] grid place-items-center rounded-full font-mono text-sm font-medium tabular-nums text-white"
-                style={{ backgroundColor: ACCENT }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </motion.span>
-            </span>
-
-            {/* Card */}
-            <motion.div
-              custom={i}
-              variants={card}
-              className="rounded-2xl border border-line bg-sheet p-5 transition-colors duration-200 hover:border-blue-900 sm:p-6 xl:mt-6 xl:flex-1 xl:p-7"
+            <div
+              className={`group relative isolate flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-sheet p-6 transition-[border-color,translate,box-shadow] duration-500 ${ease} hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_28px_56px_-28px_rgba(63,86,241,0.6)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8`}
             >
-              <p className="font-mono text-xs text-fg-3">
-                Step {String(i + 1).padStart(2, "0")}
-                <span className="text-fg-3/60"> / {String(n).padStart(2, "0")}</span>
-              </p>
-              <h3 className="mt-3 text-lg font-medium leading-snug text-fg">
+              {/* Hover fill: brand blue with two soft lights */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 -z-10 bg-brand opacity-0 transition-opacity duration-500 ${ease} group-hover:opacity-100 motion-reduce:transition-none`}
+              >
+                <span
+                  className={`absolute -right-24 -top-24 size-48 rounded-full bg-sky-300/50 blur-3xl transition-[translate] duration-700 ${ease} group-hover:-translate-x-8 group-hover:translate-y-8 motion-reduce:transition-none`}
+                />
+                <span
+                  className={`absolute -bottom-28 -left-20 size-56 rounded-full bg-indigo-900/60 blur-3xl transition-[translate] duration-700 ${ease} group-hover:translate-x-8 group-hover:-translate-y-8 motion-reduce:transition-none`}
+                />
+              </span>
+
+              {/* Number tile + "Step 01 / 04" */}
+              <div className="flex items-center justify-between gap-4">
+                <span
+                  aria-hidden="true"
+                  className={`grid size-12 place-items-center rounded-2xl bg-brand font-mono text-sm font-medium tabular-nums text-white transition-[background-color,color,rotate,scale] duration-500 ${ease} group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-white group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100`}
+                >
+                  {pad(i + 1)}
+                </span>
+                <span className="font-mono text-xs tabular-nums text-fg-3 transition-colors duration-300 group-hover:text-white/70">
+                  Step {pad(i + 1)} / {pad(n)}
+                </span>
+              </div>
+
+              {/* Progress through the process: this step and the ones
+                  before it are filled */}
+              <div aria-hidden="true" className="mt-6 flex gap-1.5">
+                {steps.map((_, k) => (
+                  <span
+                    key={k}
+                    className="h-1 flex-1 overflow-hidden rounded-full bg-line transition-colors duration-300 group-hover:bg-white/20"
+                  >
+                    {k <= i && (
+                      <motion.span
+                        custom={i}
+                        variants={bar}
+                        className="block size-full origin-left bg-brand transition-colors duration-300 group-hover:bg-white"
+                      />
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              <h3
+                className={`mt-10 text-xl font-medium leading-snug tracking-[-0.01em] text-fg transition-[color,translate] duration-500 ${ease} group-hover:translate-x-1 group-hover:text-white motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 lg:text-2xl`}
+              >
                 {step.title}
               </h3>
-              <p className="mt-2 text-[15px] leading-7 text-fg-2">{step.text}</p>
-            </motion.div>
-          </li>
+              <p className="mt-3 text-[15px] leading-[24px] text-fg-2 transition-colors duration-300 group-hover:text-white/85">
+                {step.text}
+              </p>
+
+              {/* Amber line that draws along the bottom edge */}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-amber-300 transition-[scale] duration-700 ${ease} group-hover:scale-x-100 motion-reduce:transition-none`}
+              />
+            </div>
+
+            {/* Arrow to the next step, centred in the gap (xl, one row) */}
+            {!last && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-[2rem] top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas text-brand shadow-sm xl:grid dark:text-brand-ink"
+              >
+                <ArrowRight size={16} strokeWidth={2} />
+              </span>
+            )}
+          </motion.li>
         );
       })}
     </motion.ol>

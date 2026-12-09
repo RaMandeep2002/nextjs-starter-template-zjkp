@@ -24,15 +24,14 @@ export default function FinalCta() {
         <div className="grid items-end gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <Heading
             id="cta-heading"
-            className="text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[5.5rem]"
+            className="text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4.5rem]"
           >
-            Tell us where you&apos;re <Serif>headed</Serif>
+            Tell us what you want to <Serif>improve.</Serif>
           </Heading>
 
           <Rise delay={0.2}>
             <p className="max-w-md text-lg leading-[30px] text-fg-2">
-              We&apos;ll help you find the clearest way forward, with
-              architecture that grows with you.
+              We&apos;ll help you find the right technology approach.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -42,7 +41,7 @@ export default function FinalCta() {
               >
                 {/* Text pill */}
                 <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
-                  Book a free consultation
+                  Book a Consultation
                 </span>
                 {/* Separate arrow circle. On hover it slides from the right end to the
                                left end while the padding carries the text pill right, so the

@@ -1,9 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import Hero from "./Hero";
 import AboutSection from "./About";
+// import IntroSection from "./IntroSection";
+import WhySection from "./WhySection";
+import CaseStudiesPreview from "./CaseStudiesPreview";
+import FounderSection from "./FounderSection";
+import ClientLogos from "./ClientLogos";
 // import VisionSection from "./VisionSection";
 import {
   CertificationSection,
@@ -16,7 +21,7 @@ import { ServicesCarousel } from "../ui/ServicesCarousel";
 import FinalCta from "./FinalCTA";
 import StatsSection from "./StatsSection";
 import TextMarquee from "./TextMarquee";
-import { focusRing, h2, Label, sectionY, Serif, wrap } from "./home-ui";
+import { h2, Label, sectionY, Serif, wrap } from "./home-ui";
 import { Heading, Item, SectionFlow, Stagger } from "../ui/motion-kit";
 
 /* =====================================================================
@@ -198,12 +203,21 @@ export default function HomePage() {
           rides in on the scroll (SectionFlow), and its headline, cards and
           photos then animate inside it. `snap` sections catch the scroll;
           the thin marquees between them do not. */}
+      {/* Order tells one story: who trusts us, what we do, why trust us
+          with it, what it achieved, the person behind it, then contact. */}
       <div data-snap className="scroll-mt-(--banner-h)">
         <Hero />
       </div>
-      <SectionFlow snap watermark="Partners">
-        <BrandCarousel />
+      {/* <SectionFlow watermark="Intro">
+        <IntroSection />
+      </SectionFlow> */}
+
+      {/* 1. Proof up front: the businesses we work with */}
+      <SectionFlow snap watermark="Clients">
+        <ClientLogos />
       </SectionFlow>
+
+      {/* 2. What we do */}
       <SectionFlow snap watermark="About">
         <AboutSection />
       </SectionFlow>
@@ -216,9 +230,23 @@ export default function HomePage() {
       <SectionFlow snap watermark="Services">
         <ServicesCarousel />
       </SectionFlow>
+
+      {/* 3. Why trust us with it: platforms, credentials, approach */}
+      <SectionFlow snap watermark="Partners">
+        <BrandCarousel />
+      </SectionFlow>
       <SectionFlow snap watermark="Certified">
         <CertificationSection />
       </SectionFlow>
+      <SectionFlow snap watermark="Why us">
+        <WhySection />
+      </SectionFlow>
+
+      {/* 4. Results: the work, the numbers, the clients' own words */}
+      <SectionFlow snap watermark="Work">
+        <CaseStudiesPreview />
+      </SectionFlow>
+      {/* Hidden until the figures in siteConfig.stats are confirmed */}
       <SectionFlow snap watermark="Impact">
         <StatsSection />
       </SectionFlow>
@@ -228,8 +256,13 @@ export default function HomePage() {
           ariaLabel="Sales, support and finance in one record"
         />
       </SectionFlow> */}
-      <SectionFlow snap watermark="Clients">
+      <SectionFlow snap watermark="Kind words">
         <TestimonialsMarquee />
+      </SectionFlow>
+
+      {/* 5. The person behind the company, then the conversation */}
+      <SectionFlow snap watermark="Founder">
+        <FounderSection />
       </SectionFlow>
       <SectionFlow snap watermark="Contact" className="scroll-mt-24">
         <FinalCta />

@@ -4,6 +4,10 @@ export const siteConfig = {
   url: "https://srgdigiworld.com",
   description:
     "SRG Digi World makes technology simple, connecting ambitious businesses with the right digital tools, platforms, and people.",
+  /* VERIFY before launch: the email, both phone numbers, WhatsApp and both
+     office addresses below were copied from the old live site. Confirm each
+     is current, monitored and approved for public display. They appear on
+     the contact page, in the footer and in the structured data for search. */
   email: "sales@srgdigiworld.com",
   whatsapp: "917986323571",
   /* Zoho SalesIQ chat. The widget code is public (it ships in the page). */
@@ -64,6 +68,8 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Careers", href: "/careers" },
   ],
+  /* UNVERIFIED: not shown on the homepage until each figure is confirmed.
+     Remove any that can't be backed up. (The About page still reads these.) */
   stats: [
     { value: 120, suffix: "+", label: "Projects Delivered" },
     { value: 80, suffix: "+", label: "Happy Clients" },
@@ -171,11 +177,35 @@ export const siteConfig = {
     {
       id: "custom-development",
       category: "development",
-      title: "Custom Development",
+      title: "Custom Software Development",
       desc: "Web apps, portals and APIs built around your workflows and connected to your systems.",
       image:
         "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=1000",
       link: "/custom-development",
+    },
+
+    /* ---- Business Automation & AI ---- */
+    {
+      id: "zia-agents",
+      category: "automation",
+      title: "AI Agents with Zia",
+      desc: "AI agents that answer, update records and hand off to your team, inside the Zoho apps you use.",
+      image:
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000",
+      link: "/zoho/zia-agents",
+      logo: "/assets/img/zoho-zia.svg",
+      darkLogo: "/assets/img/zoho-zia-dark.svg",
+    },
+    {
+      id: "zoho-catalyst",
+      category: "automation",
+      title: "Workflow Automation & Integrations",
+      desc: "Serverless functions and integrations on Zoho Catalyst that move data between systems without manual steps.",
+      image:
+        "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&q=80&w=1000",
+      link: "/zoho/zoho-catalyst",
+      logo: "/assets/img/zoho-catalyst.svg",
+      darkLogo: "/assets/img/zoho-catalyst-dark.svg",
     },
     // {
     //   id: "sf-experience-cloud",

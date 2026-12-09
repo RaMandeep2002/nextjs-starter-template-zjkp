@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import {
   AnimatePresence,
@@ -21,10 +21,9 @@ import {
   Check,
   RotateCcw,
 } from "lucide-react";
-import { siteConfig } from "@/data/site-config";
-import { CountUp, HeroItem, HeroStagger, useSplashReady } from "../Motions";
+import { HeroItem, HeroStagger, useSplashReady } from "../Motions";
 import { CursorTag, type CursorFace } from "../ui/CursorTag";
-import { focusRing, Serif } from "./home-ui";
+import { btnSecondary, focusRing, Serif } from "./home-ui";
 
 /* ---------- Hero ----------
    app/page.tsx pulls the page up under the transparent navbar (-mt-24);
@@ -33,7 +32,6 @@ import { focusRing, Serif } from "./home-ui";
    each with a frosted card (services, track record) on it.
    The interactive pipeline demo follows straight after. */
 export default function Hero() {
-  const stat = siteConfig.stats[0];
   const reduce = useReducedMotion();
   const ready = useSplashReady();
 
@@ -50,14 +48,14 @@ export default function Hero() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]"
         >
-          <Image
+          {/* <Image
             src={HERO_BG.src}
             alt=""
             fill
             preload
             sizes="100vw"
             className={`object-cover ${HERO_BG.className} dark:opacity-60 dark:invert`}
-          />
+          /> */}
           <div className="absolute inset-0 bg-canvas/75 dark:bg-canvas/80" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-canvas" />
         </div>
@@ -75,25 +73,22 @@ export default function Hero() {
           ))}
 
           <HeroStagger>
-            {/* Top row: headline left, pitch + CTA right */}
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
-              {/* Typed out on load, after the splash */}
-              <TypedHeadline />
+            {/* Headline, then one row beneath it: CTAs on the left, pitch on
+                the right. Phones stack them, pitch first. */}
+            <Headline />
 
-              <HeroItem className="lg:justify-self-end lg:pt-3">
-                <p className="max-w-[26rem] text-pretty text-base leading-7 text-fg-2 lg:text-lg lg:leading-[30px]">
-                  We set up Zoho and Salesforce, build the websites and apps
-                  around them, and connect it all, so sales, support and finance
-                  work from one place.
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+            <HeroItem className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
+              <p className="max-w-[46rem] text-pretty text-lg leading-8 text-fg-2 lg:order-2 lg:justify-self-end lg:text-xl lg:leading-[34px]">
+                We help businesses streamline operations, connect systems and accelerate growth through Zoho and Salesforce solutions, custom software development, business automation and AI-powered applications.
+              </p>
+                <div className="flex flex-wrap items-center gap-3 lg:order-1">
                   <Link
                     href="/contact"
                     className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
                   >
                     {/* Text pill */}
                     <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
-                      Get a free consultation
+                      Book a Consultation
                     </span>
                     {/* Arrow circle: slides from the right end to the left while
                         the padding carries the pill right, so the two swap places.
@@ -114,88 +109,24 @@ export default function Hero() {
                       />
                     </span>
                   </Link>
+                  <Link href="/services" className={btnSecondary}>
+                    Explore Our Services
+                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
                 </div>
               </HeroItem>
-            </div>
 
-            {/* Two image panels, 40/60 from md up and stacked below,
-                each with a card resting on its lower edge */}
-            <HeroItem className="relative mt-10 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:mt-14 lg:gap-6">
+            {/* Two photo panels: a wide one and a narrow one side by side from
+                lg up, stacked below. Photos only, no cards. */}
+            <HeroItem className="relative mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-6">
               <CursorTag
                 label="Websites"
                 face="down-left"
                 drift={{ x: -14, y: 4, duration: 11 }}
                 className="absolute -top-12 right-[6%] max-lg:hidden"
               />
-              <Stage image={STAGE_IMAGES.services}>
-                <div className={`${stageInner} justify-start`}>
-                  <HeroItem className="w-full sm:w-auto">
-                    <ServicesCard />
-                  </HeroItem>
-                </div>
-              </Stage>
-
-              <Stage image={STAGE_IMAGES.projects}>
-                <div className={`${stageInner} justify-end`}>
-                  <HeroItem className="w-full sm:w-auto">
-                    {/* Phones: number + logos on one row, line of copy below.
-                      sm+: right-aligned stack. */}
-                    <div
-                      className={`${glass} flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:max-w-xs sm:flex-col sm:flex-nowrap sm:items-end sm:p-5 sm:text-right`}
-                    >
-                      <p className="text-[2rem] font-medium leading-none tracking-[-0.03em] text-fg tabular-nums sm:text-4xl">
-                        {/* Mounted after the splash so the count is seen */}
-                        {ready ? (
-                          <CountUp
-                            value={`${stat.value}${stat.suffix}`}
-                            duration={1.8}
-                          />
-                        ) : (
-                          `${stat.value}${stat.suffix}`
-                        )}{" "}
-                        <span className="text-lg text-fg-2 sm:text-2xl">
-                          projects
-                        </span>
-                      </p>
-                      <div className="flex gap-1.5 sm:order-3 sm:mt-3">
-                        {PLATFORM_LOGOS.map((l, i) => (
-                          <motion.span
-                            key={l.src}
-                            initial={
-                              reduce ? false : { opacity: 0, scale: 0.6, y: 6 }
-                            }
-                            animate={
-                              ready ? { opacity: 1, scale: 1, y: 0 } : undefined
-                            }
-                            transition={{
-                              delay: 1.1 + i * 0.12,
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 22,
-                            }}
-                            whileHover={
-                              reduce ? undefined : { y: -4, zIndex: 1 }
-                            }
-                            className="relative flex h-9 items-center rounded-full border border-black/5 bg-white px-3 shadow-sm sm:h-10 dark:border-white/20 dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.6)]"
-                          >
-                            <Image
-                              src={l.src}
-                              alt={l.alt}
-                              width={80}
-                              height={28}
-                              className="h-4 w-auto sm:h-5"
-                            />
-                          </motion.span>
-                        ))}
-                      </div>
-                      <p className="basis-full text-[13px] leading-5 text-fg-2 sm:order-2 sm:mt-2 sm:basis-auto sm:text-sm sm:leading-6">
-                        delivered for teams from clinics to logistics, across
-                        India and the US
-                      </p>
-                    </div>
-                  </HeroItem>
-                </div>
-              </Stage>
+              <Stage image={STAGE_IMAGES.services} />
+              <Stage image={STAGE_IMAGES.projects} />
             </HeroItem>
           </HeroStagger>
         </div>
@@ -217,18 +148,19 @@ export default function Hero() {
    - reveal: the panel opens from a slightly inset clip once the splash ends
    - drift: the photo settles from a gentle zoom, then parallaxes on scroll
    - light: a soft spotlight follows the pointer across the photo */
-/* One image per panel: the brand render, and city lights seen from orbit
-   behind the "across India and the US" card. */
+/* One photo per panel, both low-key so the white page reads against them:
+   a team talking a project through around their laptops (wide panel), and
+   website wireframes sketched in blue (narrow panel). Free Unsplash photos. */
 type StageImage = { src: string; className: string };
 
 const STAGE_IMAGES: Record<"services" | "projects", StageImage> = {
   services: {
-    src: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75",
-    className: "object-[10%_70%] dark:brightness-[0.8]",
+    src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=2000&q=75",
+    className: "object-[50%_50%]",
   },
   projects: {
-    src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000",
-    className: "object-[50%_70%]",
+    src: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1400&q=75",
+    className: "object-[45%_50%]",
   },
 };
 
@@ -246,7 +178,7 @@ function Stage({
   children,
   image,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   image: StageImage;
 }) {
   const reduce = useReducedMotion();
@@ -283,7 +215,8 @@ function Stage({
         ready ? { clipPath: "inset(0% 0% 0% 0% round 32px)" } : undefined
       }
       transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      className="relative isolate overflow-hidden rounded-[24px] sm:rounded-[32px]"
+      // The panel sets its own height, so it holds its shape with or without content
+      className="relative isolate min-h-[16rem] overflow-hidden rounded-[24px] sm:min-h-[22rem] sm:rounded-[32px] lg:min-h-[30rem]"
     >
       {/* Photo: taller than the panel so the parallax never shows an edge */}
       <motion.div
@@ -302,7 +235,7 @@ function Stage({
             alt=""
             fill
             preload
-            sizes="(min-width: 768px) 1000px, 150vw"
+            sizes="(min-width: 1024px) 66vw, 100vw"
             className={`object-cover ${image.className}`}
           />
         </motion.div>
@@ -381,126 +314,70 @@ function ServicesCard() {
 }
 
 /* ---------- Headline ----------
-   Static: the whole sentence is there from the start. The two marked words
-   carry a highlighter stroke and the last word is the serif signature. */
-function TypedHeadline() {
-  return (
-    <HeroItem>
-      <h1 className="text-left text-[2.75rem] font-medium leading-[1.04] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[4.5rem] lg:leading-[1.02] xl:text-[5.25rem]">
-        <span className="relative isolate inline-block">
-          <Highlight show />
-          CRMs
-        </span>{" "}
-        and{" "}
-        <span className="relative isolate inline-block">
-          <Highlight show />
-          websites
-        </span>{" "}
-        <br className="hidden lg:inline" />
-        <span className="text-brand dark:text-brand-ink">built around how</span>{" "}
-        <br className="hidden lg:inline" />
-        you <TypingWord />
-      </h1>
-    </HeroItem>
-  );
-}
+   Static: "Technology," in brand blue and "AI." in the serif italic.
+   It rises in with the rest of the hero (HeroItem). */
+type HeadlineSeg = { text: string; style?: "brand" | "serif" };
 
-/* ---------- Typing word ----------
-   Only the last word of the headline types: each word is typed, held,
-   erased and swapped for the next. Every word sits stacked in one grid cell,
-   so the slot is always as wide as the longest word and the lines never
-   re-balance. Screen readers get the first word only. Static for reduced
-   motion. Starts once the splash has gone. */
-const WORDS = ["work", "sell", "support", "grow"];
-const TIMING = { start: 600, type: 90, jitter: 20, hold: 2600, erase: 55, swap: 400 };
+/* No forced line breaks: the headline runs the full width of the hero
+   and wraps on its own (two lines on wide screens). */
+const HEADLINE: HeadlineSeg[] = [
+  { text: "Transforming Businesses Through " },
+  { text: "Technology,", style: "brand" },
+  { text: " Automation & " },
+  { text: "AI.", style: "serif" },
+];
 
-function TypingWord() {
+/* Entrance: each word slides up from behind a mask, one after another,
+   once the splash has finished. Reduced motion shows it in place. */
+function Headline() {
   const reduce = useReducedMotion();
   const ready = useSplashReady();
-  const [word, setWord] = useState(0);
-  const [len, setLen] = useState(WORDS[0].length); // starts fully shown
-  const [erasing, setErasing] = useState(false);
-  const [started, setStarted] = useState(false);
-  const current = WORDS[word];
 
-  useEffect(() => {
-    if (!ready || reduce) return;
-    let delay: number;
-    let step: () => void;
-    if (!started) {
-      // Hold the first word for a moment, then begin the cycle
-      delay = TIMING.start + TIMING.hold;
-      step = () => {
-        setStarted(true);
-        setErasing(true);
-      };
-    } else if (erasing) {
-      if (len > 0) {
-        delay = TIMING.erase;
-        step = () => setLen((n) => n - 1);
-      } else {
-        delay = TIMING.swap;
-        step = () => {
-          setWord((w) => (w + 1) % WORDS.length);
-          setErasing(false);
-        };
-      }
-    } else if (len < current.length) {
-      delay = TIMING.type + Math.random() * TIMING.jitter;
-      step = () => setLen((n) => n + 1);
-    } else {
-      delay = TIMING.hold;
-      step = () => setErasing(true);
-    }
-    const t = setTimeout(step, delay);
-    return () => clearTimeout(t);
-  }, [ready, reduce, started, erasing, len, current]);
-
-  const shown = reduce ? current.length : len;
-  // Blink while holding or waiting; solid while typing or erasing
-  const blink =
-    reduce || !started || (!erasing && len === current.length) || (erasing && len === 0);
-
-  return (
-    <Serif glow={false}>
-      <span className="sr-only">{WORDS[0]}</span>
-      <span aria-hidden="true" className="inline-grid text-left">
-        {WORDS.filter((w) => w !== current).map((w) => (
-          <span key={w} className="invisible col-start-1 row-start-1">
-            {w}
-          </span>
-        ))}
-        <span className="col-start-1 row-start-1 whitespace-nowrap">
-          {current.slice(0, shown)}
-          <span className="relative inline-block w-0 align-baseline">
-            <span
-              className={`absolute -top-[0.78em] left-[0.04em] h-[0.9em] w-[0.06em] rounded-full bg-brand ${
-                blink ? "animate-[caret-blink_1s_steps(1)_infinite]" : ""
-              }`}
-            />
-          </span>
-        </span>
-      </span>
-    </Serif>
+  // Every word with the style of the segment it came from
+  const words = HEADLINE.flatMap((seg) =>
+    seg.text
+      .trim()
+      .split(/\s+/)
+      .map((w) => ({ w, style: seg.style })),
   );
-}
 
-/* Marker-pen stroke behind a word: a soft brand-blue band, slightly tilted,
-   drawn left to right */
-function Highlight({ show }: { show: boolean }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.span
-      aria-hidden="true"
-      initial={false}
-      animate={{ scaleX: show ? 1 : 0 }}
-      transition={{
-        duration: reduce ? 0 : 0.7,
-        ease: [0.65, 0, 0.35, 1],
-        delay: reduce ? 0 : 0.15,
-      }}
-      className="absolute -inset-x-[0.08em] bottom-[0.06em] -z-10 h-[0.36em] origin-left -rotate-[1.5deg] rounded-[0.12em_0.2em_0.14em_0.22em] bg-gradient-to-r from-brand/15 via-brand/25 to-brand/20 dark:from-brand-ink/20 dark:via-brand-ink/30 dark:to-brand-ink/25"
-    />
+    <div>
+      {/* Scales with the screen: about 36px on phones, up to 80px on
+          wide screens. Full width, wrapping on its own. */}
+      <h1 className="text-left text-[clamp(2.25rem,4.8vw,5rem)] font-medium leading-[1.05] tracking-[-0.035em] text-fg">
+        {words.map(({ w, style }, i) => {
+          const word =
+            style === "brand" ? (
+              <span className="text-brand dark:text-brand-ink">{w}</span>
+            ) : style === "serif" ? (
+              <Serif glow={false}>{w}</Serif>
+            ) : (
+              w
+            );
+          return (
+            <Fragment key={i}>
+              {/* Mask: padded so descenders and the italic aren't clipped */}
+              <span className="-mb-[0.14em] -mr-[0.1em] inline-block overflow-hidden pb-[0.14em] pr-[0.1em] align-bottom">
+                <motion.span
+                  className="inline-block"
+                  initial={reduce ? false : { y: "110%", rotate: 4, opacity: 0 }}
+                  animate={ready ? { y: "0%", rotate: 0, opacity: 1 } : undefined}
+                  transition={{
+                    duration: 0.9,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: 0.15 + i * 0.07,
+                  }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+              {i < words.length - 1 && " "}
+            </Fragment>
+          );
+        })}
+      </h1>
+    </div>
   );
 }
 

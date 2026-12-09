@@ -107,14 +107,17 @@ html[data-banner="closed"] .nav-banner {
   display: none;
 }
 
+/* Light mode: white page, very light cool-grey cards and raised surfaces,
+   cool neutral text. Contrast on white: fg 18:1, fg-2 8:1, fg-3 5.5:1
+   (fg-3 stays above 4.5:1 on the raised grey too). */
 :root {
-  --srg-canvas: #f7f6f2;
-  --srg-sheet: #fdfcf9;
-  --srg-raised: #efebe3;
-  --srg-fg: #1f1b16;
-  --srg-fg-2: #5e554a;
-  --srg-fg-3: #776e62;
-  --srg-line: rgb(31 27 22 / 0.09);
+  --srg-canvas: #ffffff;
+  --srg-sheet: #f7f8fa;
+  --srg-raised: #eef0f4;
+  --srg-fg: #15171e;
+  --srg-fg-2: #4b5160;
+  --srg-fg-3: #626876;
+  --srg-line: rgb(21 23 30 / 0.09);
   --srg-brand: #3f56f1;
   --srg-brand-hover: #3347d6;
   --srg-brand-ink: #3347d6;

@@ -58,7 +58,7 @@ export function ProcessStack({
               style={{ top: `calc(7rem + ${i * 20}px)` }}
             >
               <article
-                className={`group grid overflow-hidden rounded-3xl border border-line bg-sheet p-2 shadow-[0_-12px_32px_-20px_rgba(31,27,22,0.18)] transition-[border-color] duration-300 ${ease} hover:border-brand/40 motion-reduce:transition-none sm:grid-cols-[1fr_1fr] dark:shadow-[0_-12px_32px_-20px_rgba(0,0,0,0.6)]`}
+                className={`group grid overflow-hidden rounded-3xl border border-line bg-sheet p-2 shadow-[0_-12px_32px_-20px_rgba(21,23,30,0.16)] transition-[border-color] duration-300 ${ease} hover:border-brand/40 motion-reduce:transition-none sm:grid-cols-[1fr_1fr] dark:shadow-[0_-12px_32px_-20px_rgba(0,0,0,0.6)]`}
               >
                 <div className="flex flex-col p-5 sm:p-6">
                   <span className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover:text-brand dark:group-hover:text-brand-ink">

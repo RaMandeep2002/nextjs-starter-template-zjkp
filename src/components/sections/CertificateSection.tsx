@@ -72,24 +72,25 @@ export const otherCerts: Cert[] = [
   },
   {
     title: "Salesforce",
-    subtitle: "Platform Developer II",
-    image:
-      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%202.png",
-    brand: "salesforce",
-  },
-  {
-    title: "Salesforce",
     subtitle: "Advanced Administrator",
     image:
       "https://personal1234-development.zohostratus.in/image%281%29%20%281%29.png",
     brand: "salesforce",
   },
+
   {
     title: "Zoho POS",
     subtitle: "Certified Associate",
     image: "/assets/img/zoho-pos.svg",
     darkImage: "/assets/img/zoho-pos-dark.svg",
     brand: "zoho",
+  },
+   {
+    title: "Salesforce",
+    subtitle: "Platform Developer II",
+    image:
+      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%202.png",
+    brand: "salesforce",
   },
 ];
 

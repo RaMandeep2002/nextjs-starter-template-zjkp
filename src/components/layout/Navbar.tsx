@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Bot,
   ChevronDown,
   Code2,
   Headphones,
@@ -14,14 +14,11 @@ import {
   Mail,
   Megaphone,
   Menu,
-  Moon,
   Phone,
   Server,
-  Sun,
   TrendingUp,
   Users,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import {
   motion,
@@ -31,24 +28,33 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
+import { telHref } from "@/lib/phone";
 import { siteConfig } from "@/data/site-config";
 import { btnSecondary, EASE, focusRing } from "@/components/sections/home-ui";
 import { Logo } from "./Logo";
 import { NavBanner } from "./NavBanner";
+import { AppsMark, type IconLike } from "@/components/ui/ServiceMarks";
 
 /* ---------------- Data ---------------- */
 type MenuLink = {
   label: string;
   href: string;
   desc: string;
-  icon: LucideIcon;
+  icon: IconLike;
 };
 
 type Menu = {
   title: string;
   description: string;
   links: MenuLink[];
-  feature: { title: string; text: string; cta: string; href: string };
+  feature: {
+    /** Small line above the title; defaults to "Certified partner" */
+    eyebrow?: string;
+    title: string;
+    text: string;
+    cta: string;
+    href: string;
+  };
 };
 
 const zohoLinks: MenuLink[] = [
@@ -111,9 +117,31 @@ const salesforceLinks: MenuLink[] = [
   },
 ];
 
+const customDevLinks: MenuLink[] = [
+  {
+    label: "Custom Software Development",
+    href: "/custom-development",
+    desc: "Apps, portals and APIs",
+    icon: AppsMark,
+  },
+  {
+    label: "Business Automation & AI",
+    href: "/business-automation",
+    desc: "Workflows, AI agents and integrations",
+    icon: Bot,
+  },
+];
+
+/* `also`: other paths that should mark the entry as the current page */
 type NavEntry =
-  | { id: string; label: string; href: string; hiring?: boolean }
-  | { id: string; label: string; href: string; menu: Menu };
+  | {
+      id: string;
+      label: string;
+      href: string;
+      hiring?: boolean;
+      also?: string[];
+    }
+  | { id: string; label: string; href: string; menu: Menu; also?: string[] };
 
 const NAV: NavEntry[] = [
   { id: "about", label: "About", href: "/about" },
@@ -150,8 +178,25 @@ const NAV: NavEntry[] = [
       },
     },
   },
-  { id: "web", label: "Web Dev", href: "/website-development" },
-  { id: "custom", label: "Custom Dev", href: "/custom-development" },
+  { id: "web", label: "Web Development", href: "/website-development" },
+  {
+    id: "custom",
+    label: "Custom Development",
+    href: "/custom-development",
+    also: ["/business-automation"],
+    menu: {
+      title: "Custom development",
+      description: "Software and automation built around you",
+      links: customDevLinks,
+      feature: {
+        eyebrow: "Built around your process",
+        title: "Have a process your tools can't handle?",
+        text: "Tell us how the work runs today and we will scope the software or automation to fit.",
+        cta: "Discuss a custom solution",
+        href: "/contact?service=Custom%20development",
+      },
+    },
+  },
   { id: "projects", label: "Projects", href: "/case-studies" },
   { id: "careers", label: "Careers", href: "/careers", hiring: true },
 ];
@@ -159,18 +204,8 @@ const NAV: NavEntry[] = [
 /* Nav-sized primary button: same accent and shape as the page buttons. */
 const ctaClasses = `btn-swap inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] ${focusRing}`;
 
-/* Round icon button used for the theme toggle and the menu button. */
+/* Round icon button used for the menu button. */
 const iconBtn = `grid size-12 shrink-0 place-items-center rounded-full border border-line text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg ${focusRing}`;
-
-/* ---------------- Hooks ---------------- */
-const emptySubscribe = () => () => {};
-function useIsClient() {
-  return useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
-}
 
 /* ---------------- Shared variants ---------------- */
 const list: Variants = {
@@ -184,7 +219,7 @@ const rise: Variants = {
 
 /* =====================================================
    NAVBAR
-   Logo | plain links | theme toggle + one button.
+   Logo | plain links | one button.
    A band with a hairline fades in behind them once the page scrolls.
    ===================================================== */
 export function Navbar() {
@@ -195,11 +230,6 @@ export function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const reduce = useReducedMotion();
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const isClient = useIsClient();
-  const themeReady = isClient && resolvedTheme !== undefined;
-  const dark = themeReady && resolvedTheme === "dark";
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -242,9 +272,9 @@ export function Navbar() {
   }, [open]);
 
   const isActive = (entry: NavEntry) =>
-    pathname === entry.href || pathname.startsWith(entry.href + "/");
-
-  const toggleTheme = () => setTheme(dark ? "light" : "dark");
+    [entry.href, ...(entry.also ?? [])].some(
+      (h) => pathname === h || pathname.startsWith(h + "/"),
+    );
 
   return (
     <>
@@ -260,23 +290,29 @@ export function Navbar() {
         {/* Band behind the bar once the page scrolls: only colours transition */}
         <div
           className={`border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${
-            scrolled ? "border-line bg-canvas/85" : "border-transparent bg-transparent"
+            scrolled
+              ? "border-line bg-canvas/85"
+              : "border-transparent bg-transparent"
           }`}
         >
           <div className="mx-auto flex h-24 max-w-[1600px] items-center justify-between gap-6 px-6 lg:px-8">
             {/* Logo */}
-            <div className="flex shrink-0 items-center xl:flex-1">
+            <div className="flex min-w-max shrink-0 items-center min-[1440px]:flex-1">
               <Logo size="h-12 sm:h-14" />
             </div>
 
             {/* Desktop navigation: plain links, current page on a raised step */}
-            <nav ref={navRef} aria-label="Main navigation" className="hidden items-center gap-1 max-[1439px]:gap-0 xl:flex">
+            <nav
+              ref={navRef}
+              aria-label="Main navigation"
+              className="hidden items-center gap-1 max-[1679px]:gap-0 min-[1440px]:flex"
+            >
               {NAV.map((entry) => {
                 const active = isActive(entry);
                 const isMenu = "menu" in entry;
                 const menuOpen = mega === entry.id;
 
-                const itemClasses = `inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-150 max-[1439px]:px-2.5 max-[1439px]:text-[15px] ${focusRing} ${
+                const itemClasses = `inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-150 max-[1679px]:px-2.5 max-[1679px]:text-[15px] ${focusRing} ${
                   active
                     ? "bg-brand text-white"
                     : menuOpen
@@ -328,7 +364,10 @@ export function Navbar() {
                       >
                         {entry.label}
                         {entry.hiring && (
-                          <span className={`ml-1 size-2 rounded-full ${active ? "bg-white" : "bg-brand"}`} title="We're hiring">
+                          <span
+                            className={`ml-1 size-2 rounded-full ${active ? "bg-white" : "bg-brand"}`}
+                            title="We're hiring"
+                          >
                             <span className="sr-only">We&apos;re hiring</span>
                           </span>
                         )}
@@ -337,7 +376,11 @@ export function Navbar() {
 
                     <AnimatePresence>
                       {isMenu && menuOpen && (
-                        <MegaMenu key={entry.id} {...entry.menu} onNavigate={() => setMega(null)} />
+                        <MegaMenu
+                          key={entry.id}
+                          {...entry.menu}
+                          onNavigate={() => setMega(null)}
+                        />
                       )}
                     </AnimatePresence>
                   </div>
@@ -345,13 +388,11 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Right side: theme toggle + CTA (desktop), toggle + menu button (mobile) */}
-            <div className="flex shrink-0 items-center justify-end gap-3 xl:flex-1">
-              <ThemeToggle dark={dark} ready={themeReady} onClick={toggleTheme} />
-
+            {/* Right side: CTA (desktop), menu button (mobile) */}
+            <div className="flex shrink-0 items-center justify-end gap-3 min-[1440px]:flex-1">
               <Link
                 href="/contact"
-                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none max-xl:hidden ${focusRing}`}
+                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none max-[1439px]:hidden ${focusRing}`}
               >
                 {/* Text pill */}
                 <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
@@ -383,7 +424,7 @@ export function Navbar() {
                 onClick={() => setOpen(true)}
                 aria-label="Open navigation"
                 aria-expanded={open}
-                className={`${iconBtn} xl:hidden`}
+                className={`${iconBtn} min-[1440px]:hidden`}
               >
                 <Menu size={20} strokeWidth={1.5} />
               </button>
@@ -400,7 +441,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="fixed inset-0 z-[60] bg-black/40 xl:hidden"
+            className="fixed inset-0 z-[60] bg-black/40 min-[1440px]:hidden"
             onClick={() => setOpen(false)}
           >
             <motion.aside
@@ -457,7 +498,9 @@ export function Navbar() {
               </motion.nav>
 
               <div className="border-t border-line p-6">
-                <p className="mb-4 text-sm text-fg-2">Have a project in mind? Let&apos;s talk about it</p>
+                <p className="mb-4 text-sm text-fg-2">
+                  Have a project in mind? Let&apos;s talk about it
+                </p>
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
@@ -469,14 +512,24 @@ export function Navbar() {
 
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {siteConfig.email && (
-                    <a href={`mailto:${siteConfig.email}`} className={`${btnSecondary} justify-center`}>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className={`${btnSecondary} justify-center`}
+                    >
                       <Mail size={16} strokeWidth={1.5} className="text-fg-3" />
                       Email us
                     </a>
                   )}
                   {siteConfig.phoneIndia && (
-                    <a href={`tel:${siteConfig.phoneIndia}`} className={`${btnSecondary} justify-center`}>
-                      <Phone size={16} strokeWidth={1.5} className="text-fg-3" />
+                    <a
+                      href={telHref(siteConfig.phoneIndia)}
+                      className={`${btnSecondary} justify-center`}
+                    >
+                      <Phone
+                        size={16}
+                        strokeWidth={1.5}
+                        className="text-fg-3"
+                      />
                       Call us
                     </a>
                   )}
@@ -487,36 +540,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
-  );
-}
-
-/* =====================================================
-   THEME TOGGLE
-   ===================================================== */
-function ThemeToggle({
-  dark,
-  ready,
-  onClick,
-}: {
-  dark: boolean;
-  ready: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={iconBtn}
-    >
-      {!ready ? (
-        <span className="size-5" aria-hidden />
-      ) : dark ? (
-        <Sun size={20} strokeWidth={1.5} />
-      ) : (
-        <Moon size={20} strokeWidth={1.5} />
-      )}
-    </button>
   );
 }
 
@@ -557,10 +580,18 @@ function MegaMenu({
                   onClick={onNavigate}
                   className={`group flex items-center gap-3 rounded-[12px] px-3 py-2 transition-colors duration-150 hover:bg-raised ${focusRing}`}
                 >
-                  <l.icon size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" />
+                  <l.icon
+                    size={16}
+                    strokeWidth={1.5}
+                    className="shrink-0 text-fg-3"
+                  />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-fg">{l.label}</span>
-                    <span className="block truncate text-[13px] text-fg-3">{l.desc}</span>
+                    <span className="block text-sm font-medium text-fg">
+                      {l.label}
+                    </span>
+                    <span className="block truncate text-[13px] text-fg-3">
+                      {l.desc}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -571,9 +602,15 @@ function MegaMenu({
         {/* Note */}
         <div className="flex flex-col justify-between rounded-[12px] bg-canvas p-5">
           <div>
-            <p className="text-[13px] text-fg-3">Certified partner</p>
-            <p className="mt-3 text-[15px] font-medium leading-snug text-fg">{feature.title}</p>
-            <p className="mt-2 text-sm leading-[20px] text-fg-2">{feature.text}</p>
+            <p className="text-[13px] text-fg-3">
+              {feature.eyebrow ?? "Certified partner"}
+            </p>
+            <p className="mt-3 text-[15px] font-medium leading-snug text-fg">
+              {feature.title}
+            </p>
+            <p className="mt-2 text-sm leading-[20px] text-fg-2">
+              {feature.text}
+            </p>
           </div>
 
           <Link
@@ -618,13 +655,20 @@ function DrawerLink({
         onClick={close}
         aria-current={active ? "page" : undefined}
         className={`flex h-12 items-center gap-2 rounded-[12px] px-4 text-[17px] transition-colors duration-150 ${focusRing} ${
-          active ? "bg-brand text-white" : "text-fg-2 hover:bg-raised hover:text-fg"
+          active
+            ? "bg-brand text-white"
+            : "text-fg-2 hover:bg-raised hover:text-fg"
         }`}
       >
         {label}
         {hiring && (
-          <span className={`ml-1 inline-flex items-center gap-2 text-sm ${active ? "text-white/80" : "text-fg-3"}`}>
-            <span aria-hidden="true" className={`size-1.5 rounded-full ${active ? "bg-white" : "bg-brand"}`} />
+          <span
+            className={`ml-1 inline-flex items-center gap-2 text-sm ${active ? "text-white/80" : "text-fg-3"}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`size-1.5 rounded-full ${active ? "bg-white" : "bg-brand"}`}
+            />
             Hiring
           </span>
         )}
@@ -690,7 +734,11 @@ function DrawerAccordion({
                 onClick={close}
                 className={`flex h-10 items-center gap-3 rounded-[10px] px-3 text-[15px] text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg ${focusRing}`}
               >
-                <l.icon size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" />
+                <l.icon
+                  size={16}
+                  strokeWidth={1.5}
+                  className="shrink-0 text-fg-3"
+                />
                 {l.label}
               </Link>
             </li>

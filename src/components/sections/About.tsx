@@ -38,9 +38,9 @@ export default function AboutSection() {
             We make business technology feel <Serif>simple</Serif>
           </Heading>
           <p className="mt-6 max-w-xl text-lg leading-[30px] text-fg-2">
-            Every project is handled with care and fresh thinking, so the
-            experience is smooth from the first call to the day your team logs
-            in.
+            At SRG Digi World, we make technology work around your business.
+            From CRM and custom portals to automation and AI, we connect your
+            people, systems and data so everyday work gets simpler.
           </p>
 
           <Stagger as="ol" className="mt-12 border-t border-line">
@@ -93,10 +93,18 @@ export default function AboutSection() {
               </span>
             </Link>
 
-            {/* Founder. Swap the monogram for a real portrait when one exists. */}
+            {/* Founder: the same illustrated avatar as the founder section.
+                Swap both for a real portrait when one exists. */}
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-raised text-sm font-medium text-fg">
-                R
+              <span className="relative size-10 shrink-0 overflow-hidden rounded-full bg-sky-100 ring-1 ring-line">
+                <Image
+                  src="/assets/founder-avatar.svg"
+                  alt=""
+                  fill
+                  unoptimized
+                  sizes="40px"
+                  className="object-cover object-bottom"
+                />
               </span>
               <span className="leading-tight">
                 <span className="block text-[15px] font-medium text-fg">

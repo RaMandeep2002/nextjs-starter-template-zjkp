@@ -4,11 +4,14 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Plus } from "lucide-r
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { focusRing, h2, Label, sectionY, Serif, wrap } from "@/components/sections/home-ui";
+import { telHref } from "@/lib/phone";
 import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Start a conversation with SRG Digi World.",
+  description:
+    "Tell us what you're looking to improve. Get help with Zoho, Salesforce, custom software, business automation or AI-powered solutions from SRG Digi World.",
+  alternates: { canonical: "/contact" },
 };
 
 /* What happens after someone writes to us (placeholder wording, edit freely) */
@@ -56,13 +59,13 @@ export default function ContactPage() {
       value: siteConfig.email,
     },
     {
-      href: `tel:${siteConfig.phoneIndia}`,
+      href: telHref(siteConfig.phoneIndia),
       icon: Phone,
       label: "Call, India",
       value: siteConfig.phoneIndia,
     },
     {
-      href: `tel:${siteConfig.phoneUsa}`,
+      href: telHref(siteConfig.phoneUsa),
       icon: Phone,
       label: "Call, USA",
       value: siteConfig.phoneUsa,
@@ -118,12 +121,15 @@ export default function ContactPage() {
                 </span>
                 Replying within 24 hours on working days
               </p>
-              <h1 className="mt-6 max-w-[14ch] text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]">
-                Let&apos;s make something <Serif tone="text-inherit">useful</Serif>
+              <h1 className="mt-6 max-w-[16ch] text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]">
+                Tell us what you&apos;re looking to{" "}
+                <Serif tone="text-inherit">improve</Serif>
               </h1>
               <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-[30px] text-white/75">
-                Tell us what you&apos;re working towards and we&apos;ll help you
-                find the clearest next step.
+                Whether you need help with Zoho, Salesforce, custom software,
+                business automation or AI-powered solutions, tell us about your
+                requirements. Our team will review your enquiry and get in
+                touch to understand how we can help.
               </p>
               <ul className="mt-8 flex flex-wrap gap-2 text-sm text-white/85">
                 {["Chandigarh, India", "Los Angeles, USA"].map((city) => (
@@ -184,11 +190,10 @@ export default function ContactPage() {
           <Reveal>
             <div className="rounded-3xl border border-line bg-sheet p-6 sm:p-10">
               <h2 className="text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl">
-                Tell us about your project
+                Tell us about your requirements
               </h2>
               <p className="mt-3 max-w-md text-[15px] leading-[24px] text-fg-2">
-                Share a few details and we&apos;ll come back with questions or
-                a suggested next step.
+                All fields are required. It takes about two minutes.
               </p>
               <div className="mt-8">
                 <ContactForm />
@@ -301,6 +306,21 @@ function Office({
         loading="lazy"
         className="h-40 w-full border-0 grayscale dark:opacity-80"
       />
+      <a
+        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`group flex items-center justify-between gap-4 border-t border-line px-6 py-4 text-[15px] font-medium text-fg transition-colors duration-150 hover:bg-raised ${focusRing}`}
+      >
+        Open in Google Maps
+        <span className="sr-only"> (opens in a new tab)</span>
+        <ArrowUpRight
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className="text-fg-3 transition-[color,transform] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg motion-reduce:transition-none"
+        />
+      </a>
     </article>
   );
 }

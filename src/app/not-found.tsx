@@ -16,6 +16,7 @@ const PAGES = [
   { href: "/salesforce", label: "Salesforce", note: "Setup and integrations" },
   { href: "/website-development", label: "Website development", note: "Design and build" },
   { href: "/custom-development", label: "Custom development", note: "Apps and tooling" },
+  { href: "/business-automation", label: "Business automation & AI", note: "Workflows and AI" },
   { href: "/case-studies", label: "Case studies", note: "Projects and results" },
   { href: "/careers", label: "Careers", note: "Open roles" },
 ] as const;

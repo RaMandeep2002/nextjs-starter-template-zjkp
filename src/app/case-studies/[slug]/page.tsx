@@ -2,18 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Info, ShieldCheck } from "lucide-react";
 import FinalCta from "@/components/sections/FinalCTA";
 import { HeroItem, HeroStagger } from "@/components/Motions";
-import { Reveal } from "@/components/ui/Reveal";
 import {
+  btnPrimary,
+  btnSecondary,
   focusRing,
-  h2,
   sectionY,
-  Serif,
   wrap,
 } from "@/components/sections/home-ui";
-import { categoryColor, projectBySlug, projects } from "@/data/projects";
+import {
+  categoryColor,
+  kindLabel,
+  projectBySlug,
+  projects,
+  publicView,
+} from "@/data/projects";
 
 export const dynamicParams = false;
 
@@ -35,18 +40,34 @@ export async function generateMetadata({
     : {};
 }
 
-/* One easing and two durations for every hover on the page. */
+/* One easing for every hover on the page. */
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 /* Delay between steps of the hover "current", so it reads as a record
-   moving through the systems. Same rhythm as the project list cards. */
+   moving through the systems. */
 const STEP_MS = 90;
 
+/* The page reads like an article: one column, each heading directly above
+   its text, and the same sizes and spacing in every section. */
+const col = "mx-auto w-full max-w-[1440px] px-6 lg:px-8";
+const h2 = "text-3xl font-medium tracking-[-0.02em] text-fg sm:text-[2rem]";
+const h3 = "text-xl font-medium text-fg";
+const prose = "max-w-4xl text-pretty text-lg leading-[30px] text-fg-2";
+/* One card style for every grid on the page. */
+const card = `rounded-2xl border border-line bg-sheet p-6 transition-colors duration-300 ${ease} hover:border-brand/30 motion-reduce:transition-none`;
+const cardText = "text-pretty text-[17px] leading-[28px]";
+/* Columns picked from the item count, so no card is left alone on a row:
+   4 fill one row, 5 split 3 and 2, 7 split 4 and 3. */
+const gridCols = [
+  "",
+  "",
+  "sm:grid-cols-2",
+  "sm:grid-cols-2 lg:grid-cols-3",
+  "sm:grid-cols-2 lg:grid-cols-4",
+];
+const gridFor = (count: number) =>
+  `grid gap-4 ${gridCols[count <= 4 ? count : count % 4 === 0 || count % 4 === 3 ? 4 : 3]}`;
+const num = (n: number) => String(n).padStart(2, "0");
 const crumb = `rounded transition-colors duration-150 hover:text-fg ${focusRing}`;
-const h3 = "text-2xl font-medium tracking-[-0.02em] text-fg";
-const pad2 = (n: number) => String(n).padStart(2, "0");
-
-/* Quiet surface card with a hover: border warms to brand, surface steps up. */
-const card = `rounded-3xl border border-line bg-sheet transition-[background-color,border-color] duration-300 ${ease} hover:border-brand/40 hover:bg-raised/60 motion-reduce:transition-none`;
 
 function CategoryDot({ category }: { category: keyof typeof categoryColor }) {
   return (
@@ -58,6 +79,61 @@ function CategoryDot({ category }: { category: keyof typeof categoryColor }) {
   );
 }
 
+/* One article section: a hairline, its number and heading, then its
+   content directly below. */
+function Section({
+  n,
+  title,
+  children,
+}: {
+  n: number;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mt-20 border-t border-line pt-10 first:mt-0 first:border-t-0 first:pt-0 sm:mt-24 sm:pt-12">
+      <div className="flex items-baseline gap-4">
+        <span className="font-mono text-sm tabular-nums text-brand-ink">
+          {num(n)}
+        </span>
+        <h2 className={h2}>{title}</h2>
+      </div>
+      <div className="mt-8">{children}</div>
+    </section>
+  );
+}
+
+/* Ticked cards, used for objectives and results so both read the same. */
+function TickGrid({ items, accent }: { items: string[]; accent?: boolean }) {
+  return (
+    <ul className={gridFor(items.length)}>
+      {items.map((item) => (
+        <li key={item} className={`flex gap-4 ${card}`}>
+          <span
+            aria-hidden="true"
+            className={`grid size-8 shrink-0 place-items-center rounded-full ${
+              accent ? "bg-brand text-white" : "bg-brand/10 text-brand-ink"
+            }`}
+          >
+            <Check size={16} strokeWidth={2} />
+          </span>
+          <span className={`pt-0.5 text-fg ${cardText}`}>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* A short aside inside a section, for a conclusion or a note. */
+function Note({ label, children }: { label: string; children: string }) {
+  return (
+    <div className="mt-6 rounded-2xl border border-brand/15 bg-brand/[0.04] p-6">
+      <p className="text-sm font-medium text-brand-ink">{label}</p>
+      <p className={`mt-2 text-fg ${cardText}`}>{children}</p>
+    </div>
+  );
+}
+
 export default async function ProjectPage({
   params,
 }: PageProps<"/case-studies/[slug]">) {
@@ -66,6 +142,10 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const study = project.kind === "case-study" ? project : null;
+  /* Only what the client approved: anonymised name, no images, results or
+     quote unless each was cleared. */
+  const view = study ? publicView(study) : null;
+  const outcomes = view ? view.changes : project.changes;
   // Same platform first, then the rest, so there are always three.
   const others = projects.filter((p) => p.slug !== slug);
   const related = [
@@ -73,10 +153,20 @@ export default async function ProjectPage({
     ...others.filter((p) => p.category !== project.category),
   ].slice(0, 3);
 
+  let n = 0;
+  const next = () => ++n;
+
+  const facts = [
+    view && { label: "Client", value: view.client, logo: view.logo },
+    view && { label: "Industry", value: view.industry },
+    study?.duration && { label: "Duration", value: study.duration },
+    !view && { label: "Platform", value: project.category },
+  ].filter(Boolean) as { label: string; value: string; logo?: string }[];
+
   return (
     <div>
-      {/* 1. HERO: headline on the left, the project's facts on the right */}
-      <section className={`${wrap} pt-12 lg:pt-20`}>
+      {/* HEADER: what the project is, who it was for, and what it achieved */}
+      <header className={`${col} pt-12 lg:pt-20`}>
         <HeroStagger>
           <HeroItem>
             <nav
@@ -90,238 +180,380 @@ export default async function ProjectPage({
               <Link href="/case-studies" className={crumb}>
                 Case studies
               </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-fg-2">
-                {project.title}
-              </span>
             </nav>
           </HeroItem>
 
-          <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16">
-            <div>
-              <HeroItem>
-                <p className="inline-flex items-center gap-2 text-sm font-medium text-fg-2">
-                  <CategoryDot category={project.category} />
-                  {study ? "Case study" : "Example project"}
-                </p>
-              </HeroItem>
-              <HeroItem>
-                <h1 className="mt-5 max-w-4xl text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4rem]">
-                  {project.title}
-                </h1>
-              </HeroItem>
-              <HeroItem>
-                <p className="mt-6 max-w-2xl text-pretty text-lg leading-[30px] text-fg-2">
-                  {project.summary}
-                </p>
-              </HeroItem>
-            </div>
-
-            <HeroItem>
-              <dl className="grid gap-x-8 border-t border-line text-[15px] sm:grid-cols-2 lg:grid-cols-1">
-                {study && (
-                  <div className="flex justify-between gap-6 border-b border-line py-4">
-                    <dt className="text-fg-3">Client</dt>
-                    <dd className="text-right text-fg">{study.client}</dd>
-                  </div>
+          <HeroItem>
+            <div className="mt-10 flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${
+                  study
+                    ? "bg-brand/10 text-brand dark:text-brand-ink"
+                    : "bg-raised text-fg-2"
+                }`}
+              >
+                {study ? (
+                  <ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Info size={14} strokeWidth={2} aria-hidden="true" />
                 )}
-                <div className="flex justify-between gap-6 border-b border-line py-4">
-                  <dt className="text-fg-3">Platform</dt>
-                  <dd className="text-right text-fg">{project.category}</dd>
-                </div>
-                <div className="flex justify-between gap-6 border-b border-line py-4">
-                  <dt className="text-fg-3">Service</dt>
-                  <dd>
-                    <Link
-                      href={project.service.href}
-                      className={`group inline-flex items-center gap-1 rounded text-fg underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-fg ${focusRing}`}
-                    >
-                      {project.service.label}
-                      <ArrowUpRight
-                        size={16}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                        className={`text-fg-3 transition-[transform,color] duration-150 ${ease} group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg`}
-                      />
-                    </Link>
-                  </dd>
-                </div>
-                <div className="border-b border-line py-4 sm:col-span-2 lg:col-span-1">
-                  <dt className="text-fg-3">Products and tools</dt>
-                  <dd className="mt-3">
-                    <ul className="flex flex-wrap gap-2">
-                      {project.stack.map((s) => (
-                        <li
-                          key={s}
-                          className="rounded-full border border-line bg-sheet px-3 py-1 text-sm text-fg-2"
-                        >
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              </dl>
-            </HeroItem>
-          </div>
+                {kindLabel[project.kind]}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-fg-2">
+                <CategoryDot category={project.category} />
+                {project.category}
+              </span>
+            </div>
+          </HeroItem>
+          <HeroItem>
+            <h1 className="mt-6 text-balance text-[2.5rem] font-medium leading-[1.08] tracking-[-0.03em] text-fg sm:text-5xl lg:text-[3.5rem]">
+              {project.title}
+            </h1>
+          </HeroItem>
+          <HeroItem>
+            <p className="mt-6 text-pretty text-xl leading-[32px] text-fg-2">
+              {project.summary}
+            </p>
+          </HeroItem>
 
-          {study?.image && (
+          {/* Byline: the project facts */}
+          <HeroItem>
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div
+                  key={f.label}
+                  className={f.logo ? "col-span-2 sm:col-span-1" : undefined}
+                >
+                  <dt className="text-sm text-fg-3">{f.label}</dt>
+                  <dd className="mt-2 text-[15px] font-medium leading-[22px] text-fg">
+                    {f.logo && (
+                      <span className="mb-2 flex h-9 w-fit items-center rounded-lg bg-white px-2 ring-1 ring-line">
+                        <Image
+                          src={f.logo}
+                          alt=""
+                          width={96}
+                          height={36}
+                          className="h-6 w-auto object-contain"
+                        />
+                      </span>
+                    )}
+                    {f.value}
+                  </dd>
+                </div>
+              ))}
+              <div>
+                <dt className="text-sm text-fg-3">Service</dt>
+                <dd className="mt-2">
+                  <Link
+                    href={project.service.href}
+                    className={`group inline-flex items-center gap-1 rounded text-[15px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-fg ${focusRing}`}
+                  >
+                    {project.service.label}
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className={`text-fg-3 transition-[transform,color] duration-150 ${ease} group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg`}
+                    />
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+          </HeroItem>
+          <HeroItem>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-6">
+              <p className="shrink-0 text-sm text-fg-3">Products and tools</p>
+              <ul className="flex flex-wrap gap-2">
+                {project.stack.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-full border border-line px-3 py-1 text-sm text-fg-2"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </HeroItem>
+
+          {!study && (
             <HeroItem>
-              <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-raised lg:mt-16">
+              <p className="mt-10 flex gap-3 rounded-2xl border border-line bg-sheet p-4 text-[15px] leading-[24px] text-fg-2">
+                <Info
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0 text-fg-3"
+                />
+                <span>
+                  This is an illustrative example of a typical scope, not a
+                  completed client engagement. It shows the kind of work we do,
+                  so it names no client and claims no results.
+                </span>
+              </p>
+            </HeroItem>
+          )}
+
+          {/* The approved results: the one bright block on the page */}
+          {view?.results && (
+            <HeroItem>
+              <figure className="mt-10 rounded-3xl bg-brand p-8 text-white">
+                <figcaption className="text-sm font-medium text-white/85">
+                  Results, approved by the client
+                </figcaption>
+                <dl className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-0">
+                  {view.results.map((r) => (
+                    <div
+                      key={r.label}
+                      className="flex flex-col-reverse border-t border-white/20 pt-6 first:border-t-0 first:pt-0 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 sm:first:border-l-0 sm:first:pl-0"
+                    >
+                      <dt className="mt-2 text-[15px] leading-[22px] text-white/90">
+                        {r.label}
+                      </dt>
+                      <dd className="text-4xl font-medium tabular-nums tracking-[-0.03em]">
+                        {r.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </figure>
+            </HeroItem>
+          )}
+
+          {view?.image && (
+            <HeroItem>
+              <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-raised">
                 <Image
-                  src={study.image.src}
-                  alt={study.image.alt}
+                  src={view.image.src}
+                  alt={view.image.alt}
                   fill
                   preload
-                  sizes="(min-width: 1600px) 1536px, 100vw"
+                  sizes="(min-width: 1440px) 1376px, 100vw"
                   className="object-cover object-top"
                 />
               </div>
             </HeroItem>
           )}
         </HeroStagger>
-      </section>
+      </header>
 
-      {/* 2. SITUATION AND FLOW */}
-      <section className={sectionY}>
-        <div className={wrap}>
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-            <h2 className={h2}>
-              The <Serif glow={false}>situation</Serif>
-            </h2>
-            <p className="self-end text-pretty text-xl leading-[32px] text-fg-2">
-              {project.situation}
-            </p>
-          </div>
+      {/* ARTICLE: the story, top to bottom */}
+      <article className={`${col} mt-20 pb-24 sm:mt-24 lg:pb-32`}>
+        <Section
+          n={next()}
+          title={study ? "The challenge" : "A typical starting point"}
+        >
+          <p className={prose}>{project.situation}</p>
+          {study && (
+            <>
+              <h3 className={`mt-12 ${h3}`}>Objectives and requirements</h3>
+              <div className="mt-5">
+                <TickGrid items={study.objectives} />
+              </div>
+            </>
+          )}
+        </Section>
 
-          {/* The page's moment: the path a record takes. Hovering the rail
-              sends a blue current through it, node by node. */}
-          <div className="mt-16 flex items-baseline justify-between gap-6 lg:mt-24">
-            <h3 className={h3}>How it connects</h3>
-            <p className="hidden text-sm text-fg-3 sm:block">
-              {project.flow.length} steps, in order
-            </p>
-          </div>
-          <ol className="group/flow mt-6 grid gap-4 md:grid-cols-4 md:gap-6">
+        {study?.approach && (
+          <Section n={next()} title="How we approached it">
+            <p className={prose}>{study.approach.intro}</p>
+            <ol className={`mt-8 ${gridFor(study.approach.points.length)}`}>
+              {study.approach.points.map((point, i) => (
+                <li key={point} className={card}>
+                  <span className="font-mono text-sm tabular-nums text-brand-ink">
+                    {num(i + 1)}
+                  </span>
+                  <p className={`mt-4 text-fg ${cardText}`}>{point}</p>
+                </li>
+              ))}
+            </ol>
+            {study.approach.finding && (
+              <Note label="What we concluded">{study.approach.finding}</Note>
+            )}
+          </Section>
+        )}
+
+        {study && (
+          <Section n={next()} title="The solution">
+            <p className={prose}>{study.solution}</p>
+            {study.roles && (
+              <>
+                <h3 className={`mt-12 ${h3}`}>What each product does</h3>
+                <dl className={`mt-5 ${gridFor(study.roles.length)}`}>
+                  {study.roles.map((r) => (
+                    <div key={r.name} className={card}>
+                      <dt className="flex items-center gap-2 text-lg font-medium text-fg">
+                        <CategoryDot category={project.category} />
+                        {r.name}
+                      </dt>
+                      <dd className={`mt-2 text-fg-2 ${cardText}`}>{r.role}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+          </Section>
+        )}
+
+        {/* The path a record takes: down the page on phones, across on
+            desktop. Hovering sends a blue current through it, step by step. */}
+        <Section n={next()} title="How it connects">
+          <ol className="group/flow grid gap-4 lg:auto-cols-fr lg:grid-flow-col">
             {project.flow.map((s, i) => {
               const last = i === project.flow.length - 1;
               return (
-                <li key={`${s.name}-${i}`} className="group/step flex flex-col">
-                  {/* Rail: node, then a connector that bridges the gap */}
-                  <div aria-hidden="true" className="flex items-center">
+                <li key={`${s.name}-${i}`} className={`relative ${card}`}>
+                  {!last && (
                     <span
-                      className={`grid size-9 shrink-0 place-items-center rounded-full border border-line bg-sheet font-mono text-sm tabular-nums text-fg-2 transition-[background-color,border-color,color] duration-300 ${ease} group-hover/flow:border-brand group-hover/flow:bg-brand group-hover/flow:text-white motion-reduce:transition-none`}
-                      style={{ transitionDelay: `${i * 2 * STEP_MS}ms` }}
+                      aria-hidden="true"
+                      className="absolute -bottom-4 left-[41.5px] h-4 w-px overflow-hidden bg-line lg:-right-4 lg:bottom-auto lg:left-auto lg:top-[41.5px] lg:h-px lg:w-4"
                     >
-                      {pad2(i + 1)}
+                      <span
+                        className={`absolute inset-0 origin-top scale-y-0 bg-brand transition-transform duration-200 ${ease} group-hover/flow:scale-y-100 motion-reduce:transition-none lg:origin-left lg:scale-x-0 lg:scale-y-100 lg:group-hover/flow:scale-x-100`}
+                        style={{
+                          transitionDelay: `${(i * 2 + 1) * STEP_MS}ms`,
+                        }}
+                      />
                     </span>
-                    {!last && (
-                      <span className="relative ml-3 hidden h-px flex-1 overflow-hidden bg-line md:-mr-6 md:block">
-                        <span
-                          className={`absolute inset-0 origin-left scale-x-0 bg-brand transition-transform duration-200 ${ease} group-hover/flow:scale-x-100 motion-reduce:transition-none`}
-                          style={{ transitionDelay: `${(i * 2 + 1) * STEP_MS}ms` }}
-                        />
-                      </span>
-                    )}
-                  </div>
-                  <div className={`mt-4 flex-1 p-6 ${card}`}>
-                    <p className="text-lg font-medium text-fg">{s.name}</p>
-                    <p className="mt-2 text-[15px] leading-[24px] text-fg-2">
-                      {s.does}
-                    </p>
-                  </div>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-9 place-items-center rounded-full border border-line bg-canvas text-sm tabular-nums text-fg-2 transition-[background-color,border-color,color] duration-300 ${ease} group-hover/flow:border-brand group-hover/flow:bg-brand group-hover/flow:text-white motion-reduce:transition-none`}
+                    style={{ transitionDelay: `${i * 2 * STEP_MS}ms` }}
+                  >
+                    {i + 1}
+                  </span>
+                  <p className="mt-5 text-lg font-medium leading-[28px] text-fg">
+                    {s.name}
+                  </p>
+                  <p className={`mt-1 text-fg-2 ${cardText}`}>{s.does}</p>
                 </li>
               );
             })}
           </ol>
-        </div>
-      </section>
+        </Section>
 
-      {/* 3. WHAT WE BUILD */}
-      <Reveal>
-        <section className={`border-t border-line ${sectionY}`}>
-          <div className={wrap}>
-            <h2 className={h2}>
-              What we <Serif glow={false}>{study ? "built" : "build"}</Serif>
-            </h2>
-            <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6">
-              {project.build.map((b, i) => (
-                <li key={b.title} className={`group/build p-6 sm:p-8 ${card}`}>
+        <Section n={next()} title={study ? "Key features" : "What we build"}>
+          <ul className={gridFor(project.build.length)}>
+            {project.build.map((b, i) => (
+              <li key={b.title} className={card}>
+                <span className="font-mono text-sm tabular-nums text-fg-3">
+                  {num(i + 1)}
+                </span>
+                <h3 className="mt-4 text-lg font-medium leading-[28px] text-fg">
+                  {b.title}
+                </h3>
+                <p className={`mt-2 text-fg-2 ${cardText}`}>{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {study?.delivery && (
+          <Section n={next()} title="How we delivered it">
+            {study.duration && (
+              <p className="text-fg-2">
+                <span className="text-sm">First release</span>
+                <span className="mt-1 block text-3xl font-medium tracking-[-0.02em] text-fg">
+                  {study.duration}
+                </span>
+              </p>
+            )}
+            {study.delivery.phases && (
+              <ol
+                aria-label="Delivery phases"
+                className={`grid gap-x-3 gap-y-6 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col ${
+                  study.duration ? "mt-10" : ""
+                }`}
+              >
+                {study.delivery.phases.map((phase, i) => (
+                  <li key={phase}>
+                    <span
+                      aria-hidden="true"
+                      className="block h-1 rounded-full bg-brand"
+                      style={{
+                        opacity:
+                          0.35 +
+                          (0.65 * (i + 1)) / study.delivery!.phases!.length,
+                      }}
+                    />
+                    <p className="mt-4 font-mono text-sm tabular-nums text-fg-3">
+                      Phase {i + 1}
+                    </p>
+                    <p className="mt-1 text-pretty text-[17px] font-medium leading-[26px] text-fg">
+                      {phase}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <h3 className={`mt-12 ${h3}`}>What made it complex</h3>
+            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+              {study.delivery.complexity.map((item) => (
+                <li key={item} className={card}>
                   <span
                     aria-hidden="true"
-                    className="font-mono text-sm tabular-nums text-fg-3 transition-colors duration-300 group-hover/build:text-brand dark:group-hover/build:text-brand-ink"
-                  >
-                    {pad2(i + 1)}
-                  </span>
-                  <h3 className={`mt-8 ${h3}`}>{b.title}</h3>
-                  <p className="mt-3 max-w-xl text-[17px] leading-[28px] text-fg-2">
-                    {b.text}
-                  </p>
+                    className="block h-0.5 w-8 rounded-full bg-brand"
+                  />
+                  <p className={`mt-4 text-fg ${cardText}`}>{item}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      </Reveal>
+            {study.delivery.aftercare && (
+              <Note label="After launch">{study.delivery.aftercare}</Note>
+            )}
+          </Section>
+        )}
 
-      {/* 4. WHAT CHANGES */}
-      <Reveal>
-        <section className={`border-t border-line ${sectionY}`}>
-          <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
-            <h2 className={h2}>
-              What <Serif glow={false}>{study ? "changed" : "changes"}</Serif>
-            </h2>
-            <div>
-              <ul className="border-t border-line">
-                {project.changes.map((c) => (
-                  <li
-                    key={c}
-                    className="flex gap-4 border-b border-line py-6 text-xl leading-[30px] text-fg"
-                  >
-                    <Check
-                      size={20}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                      className="mt-1.5 shrink-0 text-brand dark:text-brand-ink"
-                    />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              {study?.results && (
-                <dl className="mt-12 grid gap-8 sm:grid-cols-3">
-                  {study.results.map((r) => (
-                    <div key={r.label} className="flex flex-col-reverse justify-end">
-                      <dt className="mt-2 text-[15px] text-fg-2">{r.label}</dt>
-                      <dd className="text-4xl font-medium tabular-nums tracking-[-0.03em] text-fg">
-                        {r.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {study?.quote && (
-                <figure className="mt-12 rounded-3xl border border-line bg-sheet p-8">
-                  <blockquote className="text-2xl leading-[1.35] text-fg">
-                    &ldquo;{study.quote.text}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-6 text-[15px] text-fg-2">
-                    {study.quote.author}, {study.quote.role}
-                  </figcaption>
-                </figure>
-              )}
-            </div>
-          </div>
-        </section>
-      </Reveal>
+        {outcomes.length > 0 && (
+          <Section n={next()} title={study ? "Results" : "What changes"}>
+            <TickGrid items={outcomes} accent />
+            {!study && (
+              <p className="mt-6 text-[15px] text-fg-3">
+                Typical outcomes for this kind of project, not results from a
+                specific client.
+              </p>
+            )}
+          </Section>
+        )}
 
-      {/* 5. MORE */}
+        {view?.quote && (
+          <figure className="mt-20 rounded-3xl border border-line bg-sheet p-8 sm:mt-24 sm:p-12">
+            <blockquote className="max-w-4xl text-pretty text-2xl leading-[36px] text-fg sm:text-[1.75rem] sm:leading-[40px]">
+              &ldquo;{view.quote.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-6 text-[15px] text-fg-3">
+              {view.quote.author}, {view.quote.role}
+            </figcaption>
+          </figure>
+        )}
+
+        {/* Related service, as the article's closing note */}
+        <aside className="mt-20 grid gap-8 rounded-3xl border border-line bg-sheet p-8 sm:mt-24 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h2 className={h2}>Planning something similar?</h2>
+            <p className={`mt-3 ${prose}`}>
+              See how we approach {project.service.label}, or tell us what
+              you&apos;re working on.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={project.service.href} className={btnPrimary}>
+              Explore {project.service.label}
+              <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+            <Link href="/contact" className={btnSecondary}>
+              Discuss your project
+            </Link>
+          </div>
+        </aside>
+      </article>
+
+      {/* MORE */}
       <section className={`border-t border-line ${sectionY}`}>
         <div className={wrap}>
           <div className="flex items-end justify-between gap-6">
-            <h2 className="text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl">
-              More <Serif glow={false}>projects</Serif>
-            </h2>
+            <h2 className={h2}>More projects</h2>
             <Link
               href="/case-studies"
               className={`hidden rounded text-[15px] font-medium text-fg-2 underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-fg sm:inline ${focusRing}`}
@@ -369,33 +601,9 @@ export default async function ProjectPage({
                     {p.summary}
                   </p>
 
-                  {/* Its path, lit in turn on hover */}
-                  <ol
-                    aria-label="How it connects"
-                    className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-2 pt-8 text-sm"
-                  >
-                    {p.flow.map((s, i) => (
-                      <li key={`${s.name}-${i}`} className="flex items-center gap-1.5">
-                        <span
-                          className="rounded-full border border-line bg-canvas px-3 py-1 text-fg-2 transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-white motion-reduce:transition-none"
-                          style={{ transitionDelay: `${i * 2 * STEP_MS}ms` }}
-                        >
-                          {s.name}
-                        </span>
-                        {i < p.flow.length - 1 && (
-                          <span
-                            aria-hidden="true"
-                            className="relative h-px w-3 overflow-hidden bg-line"
-                          >
-                            <span
-                              className="absolute inset-0 origin-left scale-x-0 bg-brand transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                              style={{ transitionDelay: `${(i * 2 + 1) * STEP_MS}ms` }}
-                            />
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
+                  <p className="mt-auto pt-8 text-sm text-fg-3">
+                    {p.stack.slice(0, 3).join(" · ")}
+                  </p>
                 </Link>
               </li>
             ))}

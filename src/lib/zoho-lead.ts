@@ -12,18 +12,27 @@ const TIMEOUT_MS = 10_000;
 /** Renew the token a little before Zoho expires it. */
 const TOKEN_MARGIN_MS = 60_000;
 
+const tag = z.string().max(300).optional();
 const leadSchema = z.object({
   name: z.string().trim().min(2).max(400),
   email: z.string().trim().max(100).pipe(z.email()),
+  /** Already checked and normalised to +<digits> by /api/contact. */
   phone: z.string().trim().min(7).max(100),
-  website: z
-    .string()
-    .trim()
-    .max(400)
-    .regex(/^$|^\S+\.\S{2,}$/)
-    .default(""),
+  company: z.string().trim().min(1).max(100),
   service: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(2000),
+  attribution: z
+    .object({
+      utm_source: tag,
+      utm_medium: tag,
+      utm_campaign: tag,
+      utm_term: tag,
+      utm_content: tag,
+      landingPage: tag,
+      referrer: tag,
+      formPage: tag,
+    })
+    .default({}),
 });
 type Lead = z.infer<typeof leadSchema>;
 
@@ -34,6 +43,8 @@ type Config = {
   accountsUrl: string;
   apiUrl: string;
   leadSource: string;
+  /** Leads layout to use. Empty means the CRM's default layout. */
+  layoutId?: string;
 };
 
 function getConfig(): Config | null {
@@ -44,6 +55,7 @@ function getConfig(): Config | null {
     ZOHO_CRM_ACCOUNTS_URL: accountsUrl,
     ZOHO_CRM_API_URL: apiUrl,
     ZOHO_CRM_LEAD_SOURCE: leadSource,
+    ZOHO_CRM_LAYOUT_ID: layoutId,
   } = process.env;
   if (!clientId || !clientSecret || !refreshToken) return null;
   return {
@@ -53,6 +65,7 @@ function getConfig(): Config | null {
     accountsUrl: accountsUrl || "https://accounts.zoho.com",
     apiUrl: apiUrl || "https://www.zohoapis.com",
     leadSource: leadSource || "Website",
+    layoutId: layoutId || undefined,
   };
 }
 
@@ -101,24 +114,30 @@ async function getToken(config: Config): Promise<string> {
   }
 }
 
-function toRecord(lead: Lead, leadSource: string) {
+function toRecord(lead: Lead, config: Config) {
   // Zoho requires a last name. With a single word, that word is the last name.
   const words = lead.name.split(/\s+/);
   const lastName = words.pop() ?? lead.name;
   const firstName = words.join(" ");
 
-  const website = lead.website
-    ? /^https?:\/\//i.test(lead.website)
-      ? lead.website
-      : `https://${lead.website}`
-    : "";
+  // Zoho rejects the whole record over a phone number it can't read. Those go
+  // in the description instead, so the lead still arrives.
+  const phoneOk = /^\+\d{7,15}$/.test(lead.phone);
 
-  // Zoho rejects the whole record over an unusual phone number. Those go in
-  // the description instead, so the lead still arrives.
-  const phoneOk = /^\+?[\d\s().-]{7,29}$/.test(lead.phone);
+  const a = lead.attribution;
+  const tracking = [
+    ["Source", a.utm_source],
+    ["Medium", a.utm_medium],
+    ["Campaign", a.utm_campaign],
+    ["Term", a.utm_term],
+    ["Content", a.utm_content],
+    ["Landing page", a.landingPage],
+    ["Referrer", a.referrer],
+    ["Form page", a.formPage],
+  ].filter(([, v]) => v);
 
   const description = [
-    `Service: ${lead.service}`,
+    `Service of interest: ${lead.service}`,
     ...(phoneOk ? [] : [`Phone: ${lead.phone}`]),
     // Full name, in case the CRM fields below had to be shortened
     ...(lastName.length > 80 || firstName.length > 40
@@ -126,27 +145,21 @@ function toRecord(lead: Lead, leadSource: string) {
       : []),
     "",
     lead.message,
+    ...(tracking.length
+      ? ["", "Tracking", ...tracking.map(([k, v]) => `${k}: ${v}`)]
+      : []),
   ].join("\n");
 
   return {
+    ...(config.layoutId ? { Layout: { id: config.layoutId } } : {}),
     ...(firstName ? { First_Name: firstName.slice(0, 40) } : {}),
     Last_Name: lastName.slice(0, 80),
-    // Required by the default Leads layout, but the form doesn't ask for it.
-    Company: companyFrom(website),
+    Company: lead.company.slice(0, 100),
     Email: lead.email,
     ...(phoneOk ? { Phone: lead.phone } : {}),
-    ...(website ? { Website: website } : {}),
-    Lead_Source: leadSource,
+    Lead_Source: config.leadSource,
     Description: description,
   };
-}
-
-function companyFrom(website: string) {
-  try {
-    return new URL(website).hostname.replace(/^www\./, "").slice(0, 100);
-  } catch {
-    return "Not provided";
-  }
 }
 
 async function createLead(config: Config, record: object) {
@@ -185,5 +198,5 @@ export async function submitLead(enquiry: unknown) {
   const config = getConfig();
   if (!config) throw new Error("Not configured: set the ZOHO_CRM_* variables.");
 
-  await createLead(config, toRecord(parsed.data, config.leadSource));
+  await createLead(config, toRecord(parsed.data, config));
 }

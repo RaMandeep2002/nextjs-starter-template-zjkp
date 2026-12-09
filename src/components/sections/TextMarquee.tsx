@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
-import { AppWindow, Code2, Globe2 } from "lucide-react";
+import { AppsMark, WebMark, type IconLike } from "@/components/ui/ServiceMarks";
 
 /* A strip of what we work on, scrolling between homepage sections.
-   Each item carries its mark: the platform's own logo on a white chip, or a
-   line icon for our own build work. Items are joined by a small connector
+   Each item carries its mark on a white chip: the platform's own logo, or
+   our own drawn mark in brand blue for our build work.
+   Items are joined by a small connector
    (node, wire, node), since connecting systems is the job. One slow linear
    loop; it pauses on hover and the hovered item lights up. Static for
    reduced motion. */
@@ -27,30 +27,36 @@ const logos: Record<string, string> = {
   Zoho: "/assets/img/zoho.svg",
   Salesforce: "/assets/img/salesforce-original.svg",
 };
-const icons: Record<string, LucideIcon> = {
-  "Web development": Globe2,
-  "Custom apps": AppWindow,
-  Integrations: Code2,
+const marks: Record<string, IconLike> = {
+  "Web development": WebMark,
+  "Custom apps": AppsMark,
 };
 
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+/* White chip in light and dark mode alike, so logos and marks match. */
+const chip = `flex h-14 items-center rounded-2xl border border-black/5 bg-white shadow-[0_6px_20px_-6px_rgba(15,23,42,0.25)] ring-1 ring-black/5 transition-[transform,box-shadow] duration-300 ${ease} group-hover/item:-translate-y-0.5 group-hover/item:shadow-[0_10px_28px_-8px_rgba(15,23,42,0.35)] sm:h-16`;
+
 function Mark({ label }: { label: string }) {
   const logo = logos[label];
-  const Icon = icons[label];
+  const Drawn = marks[label];
   if (logo) {
     return (
-      <span className="flex h-11 items-center rounded-full border border-black/5 bg-white px-3.5 sm:h-12">
-        <Image src={logo} alt="" width={72} height={28} className="h-5 w-auto sm:h-6" />
+      <span className={`${chip} px-4 sm:px-5`}>
+        <Image
+          src={logo}
+          alt=""
+          width={96}
+          height={36}
+          className="h-7 w-auto sm:h-9"
+        />
       </span>
     );
   }
-  if (Icon) {
+  if (Drawn) {
     return (
-      <span
-        className={`grid size-11 place-items-center rounded-full border border-line bg-sheet text-fg-2 transition-[border-color,color] duration-300 ${ease} group-hover/item:border-brand/50 group-hover/item:text-brand sm:size-12 dark:group-hover/item:text-brand-ink`}
-      >
-        <Icon size={20} strokeWidth={1.5} />
+      <span className={`${chip} w-14 justify-center sm:w-16`}>
+        <Drawn className="size-11 text-brand sm:size-12" />
       </span>
     );
   }
@@ -66,9 +72,9 @@ export default function TextMarquee({
 }: TextMarqueeProps) {
   /* Repeat until one half comfortably fills a wide screen, then render the
      half twice so translating by -50% loops without a jump. */
-  const half = Array.from({ length: Math.max(2, Math.ceil(12 / items.length)) }).flatMap(
-    () => items,
-  );
+  const half = Array.from({
+    length: Math.max(2, Math.ceil(12 / items.length)),
+  }).flatMap(() => items);
   const track = [...half, ...half];
 
   return (

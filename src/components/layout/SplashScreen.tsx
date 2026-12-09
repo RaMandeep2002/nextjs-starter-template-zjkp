@@ -37,8 +37,9 @@ function SplashContent({
     >
       {/* Title, centered on the seam */}
       <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center px-6">
-        <h1
-          aria-label={half === "top" ? TITLE : undefined}
+        {/* A paragraph, not a heading: the splash sits on every page, and
+            each page's own title must stay its only h1. */}
+        <p
           className="flex overflow-hidden pb-[0.12em] pt-[0.04em] font-display text-[clamp(2.5rem,8vw,6rem)] font-medium leading-none tracking-[-0.03em] text-fg"
         >
           {TITLE.split("").map((ch, i) => (
@@ -51,7 +52,8 @@ function SplashContent({
               {ch === " " ? " " : ch}
             </span>
           ))}
-        </h1>
+          {half === "top" && <span className="sr-only">{TITLE}</span>}
+        </p>
       </div>
 
       {/* Tagline, below the seam */}

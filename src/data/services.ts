@@ -31,6 +31,7 @@ export type Service = {
     | "Salesforce"
     | "Website Development"
     | "Custom Development"
+    | "Business Automation & AI"
     | "Services";
   title: string;
   eyebrow: string;
@@ -68,7 +69,7 @@ export const services: Service[] = [
     description:
       "Connect every team, process, and customer touchpoint in one intelligent business suite.",
     overview:
-      "Zoho One is a comprehensive and integrated suite of over 45 applications designed to streamline business operations and improve productivity such as Zoho CRM, Zoho Books, Zoho Campaigns, Zoho Projects, Zoho Desk, Zoho Social, Zoho Inventory, Zoho People, and many more, covering a wide range of business functions.",
+      "Zoho One is a comprehensive and integrated suite of applications designed to streamline business operations and improve productivity such as Zoho CRM, Zoho Books, Zoho Campaigns, Zoho Projects, Zoho Desk, Zoho Social, Zoho Inventory, Zoho People, and many more, covering a wide range of business functions.",
     features: [
       {
         title: "Comprehensive suite of integrated business applications ",
@@ -1039,6 +1040,63 @@ export const supportServices: ServiceWithExtras[] = [
     faqs: sharedFaqs,
   },
 ];
+
+/* Business Automation & AI: its own page at /business-automation.
+   Not in allServices, so the /zoho and /salesforce routes never pick it up.
+   VERIFY: list only the AI and document-automation work the team supports. */
+export const automationService: ServiceWithExtras = {
+  slug: "business-automation",
+  category: "Business Automation & AI",
+  title: "Business Automation & AI",
+  eyebrow: "Less manual work, more time for what matters",
+  icon: Bot,
+  accent: "from-blue-500 to-indigo-700",
+  description:
+    "Workflow automation, AI-enabled applications, AI agents, and document and process automation.",
+  overview:
+    "Repetitive tasks, manual handoffs and documents that someone has to read and re-type slow every team down. We find the steps that can run on their own, automate them inside the systems you already use, and add AI where it does useful work: answering questions, drafting, classifying and extracting, always with a clear hand-off to your people.",
+  features: [
+    {
+      title: "Workflow automation",
+      text: "Approvals, assignments, reminders and updates that run on their own across Zoho, Salesforce and your other tools.",
+      icon: Workflow,
+    },
+    {
+      title: "AI agents",
+      text: "Agents that answer, qualify and update records inside your CRM and apps, with rules for when to hand over to a person.",
+      icon: Bot,
+    },
+    {
+      title: "Document and process automation",
+      text: "Invoices, forms and emails read, classified and turned into records, so nobody has to type them in by hand.",
+      icon: ScanSearch,
+    },
+    {
+      title: "AI-enabled applications",
+      text: "Custom apps and portals with AI built into the steps where it saves the most time.",
+      icon: Sparkles,
+    },
+  ],
+  benefits: [
+    "Faster processes with fewer manual steps",
+    "Fewer errors from re-keying data",
+    "More time for work that needs people",
+    "Automation that runs inside the tools you already use",
+  ],
+  process: [
+    { title: "Identify", text: "We map your processes and find the repetitive steps where automation or AI saves the most time." },
+    { title: "Design", text: "We define what runs automatically, what the AI may do, and where a person reviews or takes over." },
+    { title: "Build and test", text: "We build the automations and integrations and test them on real scenarios before launch." },
+    { title: "Launch and refine", text: "We roll out in stages, monitor results and keep improving as your processes change." },
+  ],
+  tools: ["Zoho Flow", "Zoho Catalyst", "Zia", "Salesforce Flow"],
+  related: [
+    { title: "Custom software development", href: "/custom-development" },
+    { title: "Zia Agents", href: "/zoho/zia-agents" },
+    { title: "Integration and automation", href: "/services/integration-automation" },
+  ],
+  faqs: sharedFaqs,
+};
 
 export const allServices = [
   ...services,

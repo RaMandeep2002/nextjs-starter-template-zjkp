@@ -3,13 +3,10 @@
 import { KeyboardEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Code2,
-  Globe2,
 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
@@ -29,6 +26,7 @@ import { siteConfig } from "@/data/site-config";
 
 import "swiper/css";
 import "swiper/css/pagination";
+import { AppsMark, WebMark, type IconLike } from "@/components/ui/ServiceMarks";
 
 /* ---------------- Data ---------------- */
 /* Cards come from siteConfig.services. */
@@ -39,6 +37,7 @@ const categoryLabel: Record<Category, string> = {
   zoho: "Zoho",
   salesforce: "Salesforce",
   development: "Development",
+  automation: "Business Automation & AI",
 };
 
 /* What fills each card's visual panel: the platform's own logo, or a line
@@ -48,9 +47,14 @@ const platformLogo: Partial<Record<Category, string>> = {
   zoho: "/assets/img/zoho.svg",
   salesforce: "/assets/img/salesforce-original.svg",
 };
-const serviceIcon: Record<string, LucideIcon> = {
-  "website-development": Globe2,
-  "custom-development": Code2,
+const serviceIcon: Record<string, IconLike> = {
+  "website-development": WebMark,
+  "custom-development": AppsMark,
+};
+
+/* Shorter names for the icon lockup, so it stays on one line like the others */
+const lockupTitle: Record<string, string> = {
+  "custom-development": "Custom Software",
 };
 
 /** The service's own logo (with an optional dark-mode version), else the platform logo. */
@@ -65,6 +69,7 @@ const tabs = [
   { id: "zoho", label: "Zoho" },
   { id: "salesforce", label: "Salesforce" },
   { id: "development", label: "Development" },
+  { id: "automation", label: "Automation & AI" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -109,12 +114,12 @@ export function ServicesCarousel() {
           <div>
             <Label>Our services</Label>
             <Heading id="services-heading" className={`mt-4 max-w-3xl ${h2}`}>
-              What we set up, customise and <Serif>connect</Serif>
+              Platforms, software and automation, under one <Serif>team</Serif>
             </Heading>
           </div>
           <p className="max-w-md text-lg leading-[30px] text-fg-2 lg:justify-self-end">
-            Pick a platform to see what we set up, customise and connect, from
-            the first build to the integrations that keep it running.
+            Zoho and Salesforce implementation, custom software and websites,
+            and the business automation and AI that connect them.
           </p>
         </div>
 
@@ -139,7 +144,9 @@ export function ServicesCarousel() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(t.id)}
                   className={`relative isolate flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${focusRing} ${
-                    selected ? "text-white" : "text-fg-2 hover:bg-raised hover:text-fg"
+                    selected
+                      ? "text-white"
+                      : "text-fg-2 hover:bg-raised hover:text-fg"
                   }`}
                 >
                   {/* Liquid pill: one blue blob shared by every tab. It
@@ -152,15 +159,27 @@ export function ServicesCarousel() {
                       transition={
                         reduce
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 320, damping: 24, mass: 0.9 }
+                          : {
+                              type: "spring",
+                              stiffness: 320,
+                              damping: 24,
+                              mass: 0.9,
+                            }
                       }
                       className="absolute inset-0 -z-10"
                     >
                       <motion.span
                         key={t.id}
-                        initial={reduce ? false : { scaleX: 1.12, scaleY: 0.82 }}
+                        initial={
+                          reduce ? false : { scaleX: 1.12, scaleY: 0.82 }
+                        }
                         animate={{ scaleX: 1, scaleY: 1 }}
-                        transition={{ type: "spring", stiffness: 260, damping: 11, mass: 0.6 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 11,
+                          mass: 0.6,
+                        }}
                         className="block size-full rounded-full bg-brand"
                       />
                     </motion.span>
@@ -222,20 +241,20 @@ export function ServicesCarousel() {
           >
             <Swiper
               modules={[Navigation, Pagination, A11y, Autoplay]}
-              // Auto-advances every 3.5s; pauses while the pointer is over it,
+              // Auto-advances every 2.5s; pauses while the pointer is over it,
               // keeps going after a manual swipe, and is off for reduced motion
               autoplay={
                 reduce
                   ? false
                   : {
-                      delay: 3500,
+                      delay: 2500,
                       pauseOnMouseEnter: true,
                       disableOnInteraction: false,
                     }
               }
               slidesPerView={1.3}
               spaceBetween={16}
-              speed={700}
+              speed={500}
               grabCursor
               // Loop needs enough slides to fill both sides; short tabs don't loop
               loop={visible.length > 4}
@@ -367,13 +386,13 @@ function LogoPanel({ service }: { service: (typeof services)[number] }) {
              same size as the platform ones: brand-tinted icon tile + name */
           Icon && (
             <span className="flex items-center gap-3">
-              <span className="grid size-16 place-items-center rounded-2xl bg-brand text-white">
-                <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
+              <span className="grid size-16 place-items-center rounded-2xl border border-line bg-white text-brand dark:border-transparent">
+                <Icon size={40} aria-hidden="true" />
               </span>
               <span className="flex flex-col leading-none text-fg">
                 <span className="text-xs font-medium">SRG Digi World</span>
-                <span className="mt-0.5 text-base font-semibold tracking-[-0.01em]">
-                  {service.title}
+                <span className="mt-0.5 whitespace-nowrap text-base font-semibold tracking-[-0.01em]">
+                  {lockupTitle[service.id] ?? service.title}
                 </span>
               </span>
             </span>

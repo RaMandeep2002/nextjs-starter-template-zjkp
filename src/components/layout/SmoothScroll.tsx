@@ -68,6 +68,31 @@ function attachSnap(lenis: Lenis) {
   };
 }
 
+/* The live Lenis instance, so buttons elsewhere (Back to top) can glide
+   through it. Plain window.scrollTo fights Lenis and lands in one jump. */
+let current: Lenis | null = null;
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/** Glide back to the top of the page. The glide takes longer the further
+    it has to go (about 1 to 2.2 seconds); instant for reduced motion. */
+export function scrollToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!current || reduce) {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    return;
+  }
+  const distance = current.scroll;
+  current.scrollTo(0, {
+    duration: Math.min(2.2, Math.max(1, 0.8 + distance / 6000)),
+    easing: easeInOutCubic,
+    // A scroll or swipe during the glide takes back control
+    lock: false,
+    force: true,
+  });
+}
+
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Respect reduced-motion users; native scrolling is fastest anyway.
@@ -92,9 +117,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     });
 
     const detachSnap = attachSnap(lenis);
+    current = lenis;
 
     return () => {
       detachSnap();
+      if (current === lenis) current = null;
       lenis.destroy();
     };
   }, []);

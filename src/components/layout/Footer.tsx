@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { useReducedMotion } from "framer-motion";
+import { telHref } from "@/lib/phone";
 import { siteConfig } from "@/data/site-config";
 import { openCookieSettings } from "@/components/ui/CookieConsent";
 import {
@@ -14,6 +14,7 @@ import {
   Serif,
 } from "@/components/sections/home-ui";
 import { Logo } from "./Logo";
+import { scrollToTop } from "./SmoothScroll";
 
 /* ---------------- Data ---------------- */
 const exploreLinks = [
@@ -30,16 +31,12 @@ const capabilityLinks = [
   { label: "Salesforce", href: "/salesforce" },
   { label: "Web development", href: "/website-development" },
   { label: "Custom development", href: "/custom-development" },
+  { label: "Business automation & AI", href: "/business-automation" },
 ];
 
 const linkClass = `rounded text-[15px] text-fg-2 transition-colors duration-150 hover:text-fg ${focusRing}`;
 
 export function Footer() {
-  const reduce = useReducedMotion();
-
-  const scrollToTop = () =>
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-
   return (
     <footer className="@container relative isolate overflow-hidden border-t border-line">
       {/* Background wordmark: sized to the footer width (cqw) and shrink-wrapped
@@ -182,12 +179,12 @@ export function Footer() {
               />
               <ContactRow
                 label="India"
-                href={`tel:${siteConfig.phoneIndia}`}
+                href={telHref(siteConfig.phoneIndia)}
                 value={siteConfig.phoneIndia}
               />
               <ContactRow
                 label="USA"
-                href={`tel:${siteConfig.phoneUsa}`}
+                href={telHref(siteConfig.phoneUsa)}
                 value={siteConfig.phoneUsa}
               />
               <div className="grid grid-cols-[72px_1fr] gap-4 border-b border-line py-3">
