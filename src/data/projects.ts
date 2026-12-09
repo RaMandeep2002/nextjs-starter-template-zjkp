@@ -530,108 +530,7 @@ export const projects: Project[] = [
     ],
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
-  {
-    /* Source: GCIA Case Study and Project Scope Document (Dec 7–8, 2026). Left out on purpose: the client admin's email.
-       VERIFY: switch each approval on only once the client agrees. */
-    kind: "case-study",
-    slug: "export-operations-zoho-creator-books",
-    category: "Zoho",
-    profile: {
-      client: "Great Cheer America Inc. (GCIA)",
-      industry: "Commodity export",
-      anonymised: "A US export company",
-    },
-    approvals: {
-      name: false,
-      logo: false,
-      images: false,
-      outcomes: false,
-      quote: false,
-    },
-    title: "Export operations run on Zoho Creator and Books",
-    summary:
-      "An operational layer in Zoho Creator, connected to Zoho Books, that moves purchase orders, container bookings, ITN filing and packing lists out of spreadsheets and into one system.",
-    duration: "About 1.5 months",
-    stack: ["Zoho Creator", "Zoho Books"],
-    flow: [
-      { name: "Zoho Books", does: "Purchase order raised and synced" },
-      { name: "Booking", does: "Containers booked and tracked" },
-      { name: "ITN filing", does: "Record, task and deadline created" },
-      { name: "Port arrival", does: "Hand-off to Books for invoicing" },
-    ],
-    situation:
-      "The company buys commodities from US suppliers and sells them to overseas buyers, financing each deal in the middle. Its export process ran across Zoho Books, several spreadsheets, Excel and Dropbox, tied together by hand. Packing lists were typed in Excel, booking documents were re-created for every supplier, and time-critical steps such as ITN filing depended on staff remembering deadlines.",
-    objectives: [
-      "One set of records for every shipment, instead of several spreadsheets",
-      "Keep Zoho Books as the financial system of record",
-      "Never miss an ITN filing deadline",
-      "Produce packing lists and booking documents from the system, in the company's own format",
-      "Give management one view of shipments, bookings and pending tasks",
-    ],
-    solution:
-      "Zoho Creator runs the operations and Zoho Books keeps the finances, with records handing off between them when a shipment reaches port. Purchase orders, bills, vendors, customers and items sync from Books, so nothing is typed twice, and bookings, ITN records and tasks are created automatically.",
-    approach: {
-      intro:
-        "We walked through the export process end to end, from the sale to the supplier payment, and documented every spreadsheet and tracker involved: what it held, which fields mattered and how the team wanted it to work. That showed a clear split.",
-      points: [
-        "Operations before money changes hands: purchase orders, bookings, containers, ITN filing and customs tracking",
-        "Finance from port arrival onwards: invoices, bills and payments, already handled in Zoho Books",
-      ],
-      finding:
-        "We also reviewed the dashboard layouts the team liked, agreed which steps would stay manual, and assessed whether ITN data could come straight from the shipping lines through an API, webhook or EDI.",
-    },
-    roles: [
-      {
-        name: "Zoho Creator",
-        role: "The operational layer: purchase orders, bookings, containers, ITN filing, tasks, packing lists and dashboards",
-      },
-      {
-        name: "Zoho Books",
-        role: "The financial system of record for purchase orders, bills and invoices, synced with Creator",
-      },
-    ],
-    delivery: {
-      phases: ["Forms and reports", "Automations and Books sync", "Dashboard"],
-      complexity: [
-        "Zoho Books didn't group like items on packing lists, so we built a custom page and widget, and a function that attaches the PDF to the Books invoice",
-        "Booking PDFs had to keep a line-item order the user chooses, so we rebuilt the widget to pass that order through and preserve it",
-      ],
-    },
-    build: [
-      {
-        title: "Purchase orders synced from Books",
-        text: "Purchase orders, bills, vendors, customers and items sync into Creator, with booked and open container quantities.",
-      },
-      {
-        title: "Bookings with full history",
-        text: "Open and archived bookings, status tracking, and a record of every schedule and vessel change.",
-      },
-      {
-        title: "ITN deadlines tracked automatically",
-        text: "Each booking creates an ITN record and task, with a calendar of pending submissions and notifications.",
-      },
-      {
-        title: "Packing lists that group like items",
-        text: "A custom page groups items, converts pounds to kilograms and attaches the PDF to the Books invoice.",
-      },
-      {
-        title: "Booking documents in the house format",
-        text: "A booking details PDF for each purchase order, with line items in the order the user chooses.",
-      },
-      {
-        title: "One dashboard",
-        text: "Booking counts and stages, tasks due today, recent shipments and a revenue overview.",
-      },
-    ],
-    changes: [
-      "No re-keying between Zoho Books and operations",
-      "ITN filings no longer depend on someone remembering the deadline",
-      "Packing lists and booking documents are generated, not typed in Excel",
-      "One view of every shipment",
-    ],
-    service: { label: "Zoho Books", href: "/zoho/zoho-books" },
-  },
-  {
+   {
     /* Source: Splendid Project Scope Document (Dec 8, 2026). Left out on purpose: the client admin's email and internal organisation and tax data.
        VERIFY: switch each approval on only once the client agrees. */
     kind: "case-study",
@@ -753,6 +652,107 @@ export const projects: Project[] = [
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
   {
+    /* Source: GCIA Case Study and Project Scope Document (Dec 7–8, 2026). Left out on purpose: the client admin's email.
+       VERIFY: switch each approval on only once the client agrees. */
+    kind: "case-study",
+    slug: "export-operations-zoho-creator-books",
+    category: "Zoho",
+    profile: {
+      client: "Great Cheer America Inc. (GCIA)",
+      industry: "Commodity export",
+      anonymised: "A US export company",
+    },
+    approvals: {
+      name: false,
+      logo: false,
+      images: false,
+      outcomes: false,
+      quote: false,
+    },
+    title: "Export operations run on Zoho Creator and Books",
+    summary:
+      "An operational layer in Zoho Creator, connected to Zoho Books, that moves purchase orders, container bookings, ITN filing and packing lists out of spreadsheets and into one system.",
+    duration: "About 1.5 months",
+    stack: ["Zoho Creator", "Zoho Books"],
+    flow: [
+      { name: "Zoho Books", does: "Purchase order raised and synced" },
+      { name: "Booking", does: "Containers booked and tracked" },
+      { name: "ITN filing", does: "Record, task and deadline created" },
+      { name: "Port arrival", does: "Hand-off to Books for invoicing" },
+    ],
+    situation:
+      "The company buys commodities from US suppliers and sells them to overseas buyers, financing each deal in the middle. Its export process ran across Zoho Books, several spreadsheets, Excel and Dropbox, tied together by hand. Packing lists were typed in Excel, booking documents were re-created for every supplier, and time-critical steps such as ITN filing depended on staff remembering deadlines.",
+    objectives: [
+      "One set of records for every shipment, instead of several spreadsheets",
+      "Keep Zoho Books as the financial system of record",
+      "Never miss an ITN filing deadline",
+      "Produce packing lists and booking documents from the system, in the company's own format",
+      "Give management one view of shipments, bookings and pending tasks",
+    ],
+    solution:
+      "Zoho Creator runs the operations and Zoho Books keeps the finances, with records handing off between them when a shipment reaches port. Purchase orders, bills, vendors, customers and items sync from Books, so nothing is typed twice, and bookings, ITN records and tasks are created automatically.",
+    approach: {
+      intro:
+        "We walked through the export process end to end, from the sale to the supplier payment, and documented every spreadsheet and tracker involved: what it held, which fields mattered and how the team wanted it to work. That showed a clear split.",
+      points: [
+        "Operations before money changes hands: purchase orders, bookings, containers, ITN filing and customs tracking",
+        "Finance from port arrival onwards: invoices, bills and payments, already handled in Zoho Books",
+      ],
+      finding:
+        "We also reviewed the dashboard layouts the team liked, agreed which steps would stay manual, and assessed whether ITN data could come straight from the shipping lines through an API, webhook or EDI.",
+    },
+    roles: [
+      {
+        name: "Zoho Creator",
+        role: "The operational layer: purchase orders, bookings, containers, ITN filing, tasks, packing lists and dashboards",
+      },
+      {
+        name: "Zoho Books",
+        role: "The financial system of record for purchase orders, bills and invoices, synced with Creator",
+      },
+    ],
+    delivery: {
+      phases: ["Forms and reports", "Automations and Books sync", "Dashboard"],
+      complexity: [
+        "Zoho Books didn't group like items on packing lists, so we built a custom page and widget, and a function that attaches the PDF to the Books invoice",
+        "Booking PDFs had to keep a line-item order the user chooses, so we rebuilt the widget to pass that order through and preserve it",
+      ],
+    },
+    build: [
+      {
+        title: "Purchase orders synced from Books",
+        text: "Purchase orders, bills, vendors, customers and items sync into Creator, with booked and open container quantities.",
+      },
+      {
+        title: "Bookings with full history",
+        text: "Open and archived bookings, status tracking, and a record of every schedule and vessel change.",
+      },
+      {
+        title: "ITN deadlines tracked automatically",
+        text: "Each booking creates an ITN record and task, with a calendar of pending submissions and notifications.",
+      },
+      {
+        title: "Packing lists that group like items",
+        text: "A custom page groups items, converts pounds to kilograms and attaches the PDF to the Books invoice.",
+      },
+      {
+        title: "Booking documents in the house format",
+        text: "A booking details PDF for each purchase order, with line items in the order the user chooses.",
+      },
+      {
+        title: "One dashboard",
+        text: "Booking counts and stages, tasks due today, recent shipments and a revenue overview.",
+      },
+    ],
+    changes: [
+      "No re-keying between Zoho Books and operations",
+      "ITN filings no longer depend on someone remembering the deadline",
+      "Packing lists and booking documents are generated, not typed in Excel",
+      "One view of every shipment",
+    ],
+    service: { label: "Zoho Books", href: "/zoho/zoho-books" },
+  },
+    {
     /* Source: Referral Partner and Client Portals Case Study (Dec 9, 2026).
        The document doesn't name the client, so it stays anonymous. Left out
        on purpose: the dashboard screenshots (they show the client's brand
@@ -863,6 +863,7 @@ export const projects: Project[] = [
     ],
     service: { label: "Zoho Catalyst", href: "/zoho/zoho-catalyst" },
   },
+ 
   {
     kind: "case-study",
     slug: "srg-digi-world-website",
