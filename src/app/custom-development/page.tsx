@@ -19,7 +19,6 @@ import { HeroImage, type HeroPhoto } from "@/components/ui/HeroImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import {
-  btnSecondary,
   focusRing,
   h2,
   Label,
@@ -219,9 +218,6 @@ export default function CustomDevelopmentPage() {
             <HeroItem>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <PrimaryCta>{CTA_LABEL}</PrimaryCta>
-                <a href="#solutions" className={btnSecondary}>
-                  See what we build
-                </a>
               </div>
             </HeroItem>
           </HeroStagger>
