@@ -56,7 +56,7 @@ const prose = "max-w-4xl text-pretty text-lg leading-[30px] text-fg-2";
 const card = `rounded-2xl border border-line bg-sheet p-6 transition-colors duration-300 ${ease} hover:border-brand/30 motion-reduce:transition-none`;
 const cardText = "text-pretty text-[17px] leading-[28px]";
 /* Columns picked from the item count, so no card is left alone on a row:
-   4 fill one row, 5 split 3 and 2, 7 split 4 and 3. */
+   4 fill one row, 5 split 3 and 2, 7 split 4 and 3, 10 split in two. */
 const gridCols = [
   "",
   "",
@@ -64,8 +64,15 @@ const gridCols = [
   "sm:grid-cols-2 lg:grid-cols-3",
   "sm:grid-cols-2 lg:grid-cols-4",
 ];
-const gridFor = (count: number) =>
-  `grid gap-4 ${gridCols[count <= 4 ? count : count % 4 === 0 || count % 4 === 3 ? 4 : 3]}`;
+const colsFor = (count: number) =>
+  count <= 4
+    ? count
+    : count % 4 === 0 || count % 4 === 3
+      ? 4
+      : count % 3 === 0 || count % 3 === 2
+        ? 3
+        : 2;
+const gridFor = (count: number) => `grid gap-4 ${gridCols[colsFor(count)]}`;
 const num = (n: number) => String(n).padStart(2, "0");
 const crumb = `rounded transition-colors duration-150 hover:text-fg ${focusRing}`;
 
@@ -134,6 +141,79 @@ function Note({ label, children }: { label: string; children: string }) {
   );
 }
 
+/* Numbered cards, for challenges, evaluation points and process steps. */
+function NumberedGrid({ items }: { items: string[] }) {
+  return (
+    <ol className={gridFor(items.length)}>
+      {items.map((item, i) => (
+        <li key={item} className={card}>
+          <span className="font-mono text-sm tabular-nums text-brand-ink">
+            {num(i + 1)}
+          </span>
+          <p className={`mt-4 text-fg ${cardText}`}>{item}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* The features that were built, as titled cards. */
+function BuildGrid({ build }: { build: { title: string; text: string }[] }) {
+  return (
+    <ul className={gridFor(build.length)}>
+      {build.map((b, i) => (
+        <li key={b.title} className={card}>
+          <span className="font-mono text-sm tabular-nums text-fg-3">
+            {num(i + 1)}
+          </span>
+          <h4 className="mt-4 text-lg font-medium leading-[28px] text-fg">
+            {b.title}
+          </h4>
+          <p className={`mt-2 text-fg-2 ${cardText}`}>{b.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* The path a record takes: down the page on phones, across on desktop.
+   Hovering sends a blue current through it, step by step. */
+function FlowSteps({ flow }: { flow: { name: string; does: string }[] }) {
+  return (
+    <ol className="group/flow grid gap-4 lg:auto-cols-fr lg:grid-flow-col">
+      {flow.map((s, i) => {
+        const last = i === flow.length - 1;
+        return (
+          <li key={`${s.name}-${i}`} className={`relative ${card}`}>
+            {!last && (
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-4 left-[41.5px] h-4 w-px overflow-hidden bg-line lg:-right-4 lg:bottom-auto lg:left-auto lg:top-[41.5px] lg:h-px lg:w-4"
+              >
+                <span
+                  className={`absolute inset-0 origin-top scale-y-0 bg-brand transition-transform duration-200 ${ease} group-hover/flow:scale-y-100 motion-reduce:transition-none lg:origin-left lg:scale-x-0 lg:scale-y-100 lg:group-hover/flow:scale-x-100`}
+                  style={{ transitionDelay: `${(i * 2 + 1) * STEP_MS}ms` }}
+                />
+              </span>
+            )}
+            <span
+              aria-hidden="true"
+              className={`grid size-9 place-items-center rounded-full border border-line bg-canvas text-sm tabular-nums text-fg-2 transition-[background-color,border-color,color] duration-300 ${ease} group-hover/flow:border-brand group-hover/flow:bg-brand group-hover/flow:text-white motion-reduce:transition-none`}
+              style={{ transitionDelay: `${i * 2 * STEP_MS}ms` }}
+            >
+              {i + 1}
+            </span>
+            <p className="mt-5 text-lg font-medium leading-[28px] text-fg">
+              {s.name}
+            </p>
+            <p className={`mt-1 text-fg-2 ${cardText}`}>{s.does}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export default async function ProjectPage({
   params,
 }: PageProps<"/case-studies/[slug]">) {
@@ -157,11 +237,22 @@ export default async function ProjectPage({
   const next = () => ++n;
 
   const facts = [
+    study && { label: "Project", value: study.projectName },
     view && { label: "Client", value: view.client, logo: view.logo },
     view && { label: "Industry", value: view.industry },
+    study?.profile.location && {
+      label: "Location",
+      value: study.profile.location,
+    },
     study?.duration && { label: "Duration", value: study.duration },
     !view && { label: "Platform", value: project.category },
   ].filter(Boolean) as { label: string; value: string; logo?: string }[];
+  const factCols =
+    facts.length >= 5
+      ? "sm:grid-cols-3 lg:grid-cols-5"
+      : facts.length === 4
+        ? "sm:grid-cols-4"
+        : "sm:grid-cols-3";
 
   return (
     <div>
@@ -218,7 +309,9 @@ export default async function ProjectPage({
 
           {/* Byline: the project facts */}
           <HeroItem>
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+            <dl
+              className={`mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 ${factCols}`}
+            >
               {facts.map((f) => (
                 <div
                   key={f.label}
@@ -241,23 +334,6 @@ export default async function ProjectPage({
                   </dd>
                 </div>
               ))}
-              <div>
-                <dt className="text-sm text-fg-3">Service</dt>
-                <dd className="mt-2">
-                  <Link
-                    href={project.service.href}
-                    className={`group inline-flex items-center gap-1 rounded text-[15px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-fg ${focusRing}`}
-                  >
-                    {project.service.label}
-                    <ArrowUpRight
-                      size={16}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                      className={`text-fg-3 transition-[transform,color] duration-150 ${ease} group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg`}
-                    />
-                  </Link>
-                </dd>
-              </div>
             </dl>
           </HeroItem>
           <HeroItem>
@@ -299,7 +375,7 @@ export default async function ProjectPage({
             <HeroItem>
               <figure className="mt-10 rounded-3xl bg-brand p-8 text-white">
                 <figcaption className="text-sm font-medium text-white/85">
-                  Results, approved by the client
+                  Results
                 </figcaption>
                 <dl className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-0">
                   {view.results.map((r) => (
@@ -337,184 +413,238 @@ export default async function ProjectPage({
         </HeroStagger>
       </header>
 
-      {/* ARTICLE: the story, top to bottom */}
+      {/* ARTICLE: the story, top to bottom. Case studies follow the
+          sections of the client case study documents. */}
       <article className={`${col} mt-20 pb-24 sm:mt-24 lg:pb-32`}>
-        <Section
-          n={next()}
-          title={study ? "The challenge" : "A typical starting point"}
-        >
-          <p className={prose}>{project.situation}</p>
-          {study && (
-            <>
-              <h3 className={`mt-12 ${h3}`}>Objectives and requirements</h3>
-              <div className="mt-5">
-                <TickGrid items={study.objectives} />
-              </div>
-            </>
-          )}
-        </Section>
-
-        {study?.approach && (
-          <Section n={next()} title="How we approached it">
-            <p className={prose}>{study.approach.intro}</p>
-            <ol className={`mt-8 ${gridFor(study.approach.points.length)}`}>
-              {study.approach.points.map((point, i) => (
-                <li key={point} className={card}>
-                  <span className="font-mono text-sm tabular-nums text-brand-ink">
-                    {num(i + 1)}
-                  </span>
-                  <p className={`mt-4 text-fg ${cardText}`}>{point}</p>
-                </li>
-              ))}
-            </ol>
-            {study.approach.finding && (
-              <Note label="What we concluded">{study.approach.finding}</Note>
-            )}
-          </Section>
-        )}
-
-        {study && (
-          <Section n={next()} title="The solution">
-            <p className={prose}>{study.solution}</p>
-            {study.roles && (
-              <>
-                <h3 className={`mt-12 ${h3}`}>What each product does</h3>
-                <dl className={`mt-5 ${gridFor(study.roles.length)}`}>
-                  {study.roles.map((r) => (
-                    <div key={r.name} className={card}>
-                      <dt className="flex items-center gap-2 text-lg font-medium text-fg">
-                        <CategoryDot category={project.category} />
-                        {r.name}
-                      </dt>
-                      <dd className={`mt-2 text-fg-2 ${cardText}`}>{r.role}</dd>
+        {study ? (
+          <>
+            {study.overview && (
+              <Section n={next()} title="Overview">
+                <p className={prose}>{study.overview}</p>
+                {study.takeaways && (
+                  <>
+                    <h3 className={`mt-12 ${h3}`}>Key takeaways</h3>
+                    <div className="mt-5">
+                      <TickGrid items={study.takeaways} />
                     </div>
-                  ))}
-                </dl>
-              </>
+                  </>
+                )}
+              </Section>
             )}
-          </Section>
-        )}
 
-        {/* The path a record takes: down the page on phones, across on
-            desktop. Hovering sends a blue current through it, step by step. */}
-        <Section n={next()} title="How it connects">
-          <ol className="group/flow grid gap-4 lg:auto-cols-fr lg:grid-flow-col">
-            {project.flow.map((s, i) => {
-              const last = i === project.flow.length - 1;
-              return (
-                <li key={`${s.name}-${i}`} className={`relative ${card}`}>
-                  {!last && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-4 left-[41.5px] h-4 w-px overflow-hidden bg-line lg:-right-4 lg:bottom-auto lg:left-auto lg:top-[41.5px] lg:h-px lg:w-4"
-                    >
-                      <span
-                        className={`absolute inset-0 origin-top scale-y-0 bg-brand transition-transform duration-200 ${ease} group-hover/flow:scale-y-100 motion-reduce:transition-none lg:origin-left lg:scale-x-0 lg:scale-y-100 lg:group-hover/flow:scale-x-100`}
-                        style={{
-                          transitionDelay: `${(i * 2 + 1) * STEP_MS}ms`,
-                        }}
-                      />
+            {study.executive && (
+              <Section n={next()} title="Executive summary">
+                <p className={prose}>{study.executive.text}</p>
+                {study.executive.steps && (
+                  <div className="mt-8">
+                    <NumberedGrid items={study.executive.steps} />
+                  </div>
+                )}
+                {study.profile.facts && (
+                  <>
+                    <h3 className={`mt-12 ${h3}`}>Company profile</h3>
+                    <dl className={`mt-5 ${gridFor(study.profile.facts.length)}`}>
+                      {study.profile.facts.map((f) => (
+                        <div key={f.label} className={card}>
+                          <dt className="text-sm text-fg-3">{f.label}</dt>
+                          <dd className="mt-2 text-pretty text-lg font-medium leading-[28px] text-fg">
+                            {f.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </>
+                )}
+              </Section>
+            )}
+
+            <Section n={next()} title="Problem statement and key challenges">
+              <p className={prose}>{project.situation}</p>
+              {study.challenges && (
+                <>
+                  <h3 className={`mt-12 ${h3}`}>Key challenges</h3>
+                  <div className="mt-5">
+                    <NumberedGrid items={study.challenges} />
+                  </div>
+                </>
+              )}
+              {study.objectives && (
+                <>
+                  <h3 className={`mt-12 ${h3}`}>Objectives and requirements</h3>
+                  <div className="mt-5">
+                    <TickGrid items={study.objectives} />
+                  </div>
+                </>
+              )}
+            </Section>
+
+            {study.approach && (
+              <Section n={next()} title="Evaluation of the problem">
+                <p className={prose}>{study.approach.intro}</p>
+                <div className="mt-8">
+                  <NumberedGrid items={study.approach.points} />
+                </div>
+                {study.approach.finding && (
+                  <Note label="What we concluded">
+                    {study.approach.finding}
+                  </Note>
+                )}
+              </Section>
+            )}
+
+            <Section n={next()} title="Proposed solution">
+              <p className={prose}>{study.solution}</p>
+              {study.roles && (
+                <>
+                  <h3 className={`mt-12 ${h3}`}>Products and their roles</h3>
+                  <dl className={`mt-5 ${gridFor(study.roles.length)}`}>
+                    {study.roles.map((r) => (
+                      <div key={r.name} className={card}>
+                        <dt className="flex items-center gap-2 text-lg font-medium text-fg">
+                          <CategoryDot category={project.category} />
+                          {r.name}
+                        </dt>
+                        <dd className={`mt-2 text-fg-2 ${cardText}`}>
+                          {r.role}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+              <h3 className={`mt-12 ${h3}`}>Key capabilities</h3>
+              <div className="mt-5">
+                <BuildGrid build={project.build} />
+              </div>
+              <h3 className={`mt-12 ${h3}`}>Solution architecture</h3>
+              <div className="mt-5">
+                <FlowSteps flow={project.flow} />
+              </div>
+            </Section>
+
+            {study.delivery && (
+              <Section n={next()} title="Implementation">
+                {study.duration && (
+                  <p className="text-fg-2">
+                    <span className="text-sm">Initial implementation</span>
+                    <span className="mt-1 block text-3xl font-medium tracking-[-0.02em] text-fg">
+                      {study.duration}
                     </span>
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-9 place-items-center rounded-full border border-line bg-canvas text-sm tabular-nums text-fg-2 transition-[background-color,border-color,color] duration-300 ${ease} group-hover/flow:border-brand group-hover/flow:bg-brand group-hover/flow:text-white motion-reduce:transition-none`}
-                    style={{ transitionDelay: `${i * 2 * STEP_MS}ms` }}
-                  >
-                    {i + 1}
-                  </span>
-                  <p className="mt-5 text-lg font-medium leading-[28px] text-fg">
-                    {s.name}
                   </p>
-                  <p className={`mt-1 text-fg-2 ${cardText}`}>{s.does}</p>
-                </li>
-              );
-            })}
-          </ol>
-        </Section>
+                )}
+                {study.delivery.phases && (
+                  <ol
+                    aria-label="Delivery phases"
+                    className={`grid gap-x-3 gap-y-6 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col ${
+                      study.duration ? "mt-10" : ""
+                    }`}
+                  >
+                    {study.delivery.phases.map((phase, i, all) => (
+                      <li key={phase}>
+                        <span
+                          aria-hidden="true"
+                          className="block h-1 rounded-full bg-brand"
+                          style={{ opacity: 0.35 + (0.65 * (i + 1)) / all.length }}
+                        />
+                        <p className="mt-4 font-mono text-sm tabular-nums text-fg-3">
+                          Phase {i + 1}
+                        </p>
+                        <p className="mt-1 text-pretty text-[17px] font-medium leading-[26px] text-fg">
+                          {phase}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                <h3 className={`mt-12 ${h3}`}>Key complexity addressed</h3>
+                <ul className={`mt-5 ${gridFor(study.delivery.complexity.length)}`}>
+                  {study.delivery.complexity.map((item) => (
+                    <li key={item} className={card}>
+                      <span
+                        aria-hidden="true"
+                        className="block h-0.5 w-8 rounded-full bg-brand"
+                      />
+                      <p className={`mt-4 text-fg ${cardText}`}>{item}</p>
+                    </li>
+                  ))}
+                </ul>
+                {study.delivery.aftercare && (
+                  <Note label="After launch">{study.delivery.aftercare}</Note>
+                )}
+              </Section>
+            )}
 
-        <Section n={next()} title={study ? "Key features" : "What we build"}>
-          <ul className={gridFor(project.build.length)}>
-            {project.build.map((b, i) => (
-              <li key={b.title} className={card}>
-                <span className="font-mono text-sm tabular-nums text-fg-3">
-                  {num(i + 1)}
-                </span>
-                <h3 className="mt-4 text-lg font-medium leading-[28px] text-fg">
-                  {b.title}
-                </h3>
-                <p className={`mt-2 text-fg-2 ${cardText}`}>{b.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        {study?.delivery && (
-          <Section n={next()} title="How we delivered it">
-            {study.duration && (
-              <p className="text-fg-2">
-                <span className="text-sm">First release</span>
-                <span className="mt-1 block text-3xl font-medium tracking-[-0.02em] text-fg">
-                  {study.duration}
-                </span>
-              </p>
+            {(outcomes.length > 0 || view?.metrics) && (
+              <Section n={next()} title="Results">
+                {outcomes.length > 0 && (
+                  <>
+                    <h3 className={h3}>Business and operational outcomes</h3>
+                    <div className="mt-5">
+                      <TickGrid items={outcomes} accent />
+                    </div>
+                  </>
+                )}
+                {view?.metrics && (
+                  <div className="mt-12 overflow-x-auto rounded-2xl border border-line bg-sheet">
+                    <table className="w-full text-left">
+                      <thead>
+                        <tr className="border-b border-line text-sm text-fg-3">
+                          <th scope="col" className="px-6 py-4 font-normal">
+                            Metric
+                          </th>
+                          <th scope="col" className="px-6 py-4 font-normal">
+                            Result
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {view.metrics.map((m) => (
+                          <tr
+                            key={m.metric}
+                            className="border-b border-line last:border-b-0"
+                          >
+                            <th
+                              scope="row"
+                              className="px-6 py-4 text-[17px] font-normal leading-[26px] text-fg-2"
+                            >
+                              {m.metric}
+                            </th>
+                            <td className="px-6 py-4 text-[17px] font-medium leading-[26px] tabular-nums text-fg">
+                              {m.result}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {study.businessValue && (
+                  <Note label="The business value">{study.businessValue}</Note>
+                )}
+              </Section>
             )}
-            {study.delivery.phases && (
-              <ol
-                aria-label="Delivery phases"
-                className={`grid gap-x-3 gap-y-6 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col ${
-                  study.duration ? "mt-10" : ""
-                }`}
-              >
-                {study.delivery.phases.map((phase, i) => (
-                  <li key={phase}>
-                    <span
-                      aria-hidden="true"
-                      className="block h-1 rounded-full bg-brand"
-                      style={{
-                        opacity:
-                          0.35 +
-                          (0.65 * (i + 1)) / study.delivery!.phases!.length,
-                      }}
-                    />
-                    <p className="mt-4 font-mono text-sm tabular-nums text-fg-3">
-                      Phase {i + 1}
-                    </p>
-                    <p className="mt-1 text-pretty text-[17px] font-medium leading-[26px] text-fg">
-                      {phase}
-                    </p>
-                  </li>
-                ))}
-              </ol>
+          </>
+        ) : (
+          <>
+            <Section n={next()} title="A typical starting point">
+              <p className={prose}>{project.situation}</p>
+            </Section>
+            <Section n={next()} title="How it connects">
+              <FlowSteps flow={project.flow} />
+            </Section>
+            <Section n={next()} title="What we build">
+              <BuildGrid build={project.build} />
+            </Section>
+            {outcomes.length > 0 && (
+              <Section n={next()} title="What changes">
+                <TickGrid items={outcomes} accent />
+                <p className="mt-6 text-[15px] text-fg-3">
+                  Typical outcomes for this kind of project, not results from
+                  a specific client.
+                </p>
+              </Section>
             )}
-            <h3 className={`mt-12 ${h3}`}>What made it complex</h3>
-            <ul className="mt-5 grid gap-4 md:grid-cols-2">
-              {study.delivery.complexity.map((item) => (
-                <li key={item} className={card}>
-                  <span
-                    aria-hidden="true"
-                    className="block h-0.5 w-8 rounded-full bg-brand"
-                  />
-                  <p className={`mt-4 text-fg ${cardText}`}>{item}</p>
-                </li>
-              ))}
-            </ul>
-            {study.delivery.aftercare && (
-              <Note label="After launch">{study.delivery.aftercare}</Note>
-            )}
-          </Section>
-        )}
-
-        {outcomes.length > 0 && (
-          <Section n={next()} title={study ? "Results" : "What changes"}>
-            <TickGrid items={outcomes} accent />
-            {!study && (
-              <p className="mt-6 text-[15px] text-fg-3">
-                Typical outcomes for this kind of project, not results from a
-                specific client.
-              </p>
-            )}
-          </Section>
+          </>
         )}
 
         {view?.quote && (
