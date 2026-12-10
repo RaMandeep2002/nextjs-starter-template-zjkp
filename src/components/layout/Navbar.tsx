@@ -287,18 +287,18 @@ export function Navbar() {
         }`}
       >
         <NavBanner hidden={scrolled} />
-        {/* Band behind the bar once the page scrolls: only colours transition */}
-        <div
-          className={`border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${
-            scrolled
-              ? "border-line bg-canvas/85"
-              : "border-transparent bg-transparent"
-          }`}
-        >
-          <div className="mx-auto flex h-24 max-w-[1600px] items-center justify-between gap-6 px-6 lg:px-8">
+        {/* Pill bar: same 96px total height as before (12 + 72 + 12) */}
+        <div className="px-3 py-3 sm:px-4 lg:px-6">
+          <div
+            className={`mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-6 rounded-full border pl-5 pr-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:pl-6 ${
+              scrolled
+                ? "border-line bg-white/90 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.18)]"
+                : "border-line bg-white/70"
+            }`}
+          >
             {/* Logo */}
             <div className="flex min-w-max shrink-0 items-center min-[1440px]:flex-1">
-              <Logo size="h-12 sm:h-14" />
+              <Logo size="h-10 sm:h-12" />
             </div>
 
             {/* Desktop navigation: plain links, current page on a raised step */}
