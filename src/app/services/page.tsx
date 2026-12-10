@@ -4,8 +4,12 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowUpRight,
+  Blocks,
   Bot,
+  Cloud,
   Code2,
+  CodeXml,
+  Globe,
   Globe2,
   Headphones,
   Megaphone,
@@ -74,12 +78,15 @@ type ServiceLine = {
   service: string;
   benefit: string;
   includes: string[];
+  /** Large faint icon in the bottom-right corner, as on the About page. */
+  watermark: LucideIcon;
 };
 
 const serviceLines: ServiceLine[] = [
   {
     title: "Zoho Solutions",
     href: "/zoho",
+    watermark: Blocks,
     logo: "/assets/img/zoho.svg",
     problem:
       "Sales, finance and operations run in separate tools, so data is re-entered and nobody sees the full picture.",
@@ -103,6 +110,7 @@ const serviceLines: ServiceLine[] = [
   {
     title: "Salesforce Solutions",
     href: "/salesforce",
+    watermark: Cloud,
     logo: "/assets/img/salesforce-original.svg",
     problem:
       "Your CRM holds data but not your process: teams work around it and reports don't match reality.",
@@ -122,6 +130,7 @@ const serviceLines: ServiceLine[] = [
   {
     title: "Custom Software Development",
     href: "/custom-development",
+    watermark: CodeXml,
     icon: AppsMark,
     problem:
       "Off-the-shelf tools don't fit how you operate, so work ends up in spreadsheets and email.",
@@ -140,6 +149,7 @@ const serviceLines: ServiceLine[] = [
   {
     title: "Website Development",
     href: "/website-development",
+    watermark: Globe,
     icon: WebMark,
     problem:
       "An outdated or slow website loses visitors and is hard for your team to keep up to date.",
@@ -160,6 +170,7 @@ const serviceLines: ServiceLine[] = [
   {
     title: "Business Automation & AI",
     href: "/business-automation",
+    watermark: Bot,
     icon: Bot,
     problem:
       "Repetitive tasks, manual handoffs and documents that someone has to re-type take up your team's time.",
@@ -489,6 +500,7 @@ export default function ServicesPage() {
 /** One service line: mark, title, problem / what we do / result, includes. */
 function ServiceLineCard({ line, wide }: { line: ServiceLine; wide: boolean }) {
   const Icon = line.icon;
+  const Watermark = line.watermark;
   const rows = [
     { label: "The problem", text: line.problem },
     { label: "What we do", text: line.service },
@@ -505,6 +517,15 @@ function ServiceLineCard({ line, wide }: { line: ServiceLine; wide: boolean }) {
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-[radial-gradient(80%_100%_at_50%_0%,rgba(63,86,241,0.14),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-[radial-gradient(80%_100%_at_50%_0%,rgba(99,120,255,0.26),transparent_70%)]"
+      />
+
+      {/* Large faint icon in the corner; tilts and turns brand blue on
+          hover */}
+      <Watermark
+        aria-hidden="true"
+        size={wide ? 200 : 160}
+        strokeWidth={1}
+        className="pointer-events-none absolute -bottom-10 -right-10 -z-10 text-fg opacity-[0.05] transition-[rotate,scale,opacity,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-12 group-hover:scale-110 group-hover:text-brand group-hover:opacity-[0.12] motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
       />
 
       {/* Mark + arrow */}

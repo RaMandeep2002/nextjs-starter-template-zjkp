@@ -76,6 +76,7 @@ const services: AboutService[] = [
     href: "/zoho",
     logo: "/assets/img/zoho.svg",
     tags: ["Zoho One", "CRM", "Creator", "Books", "Analytics"],
+    watermark: "zoho",
   },
   {
     title: "Salesforce",
@@ -83,6 +84,7 @@ const services: AboutService[] = [
     href: "/salesforce",
     logo: "/assets/img/salesforce-original.svg",
     tags: ["Sales Cloud", "Service Cloud", "Marketing Cloud"],
+    watermark: "salesforce",
   },
   {
     title: "Web design and development",
@@ -90,6 +92,7 @@ const services: AboutService[] = [
     href: "/website-development",
     icon: "globe",
     tags: ["Websites", "Web apps", "Dashboards"],
+    watermark: "globe",
   },
   {
     title: "Custom software development",
@@ -97,6 +100,7 @@ const services: AboutService[] = [
     href: "/custom-development",
     icon: "code",
     tags: ["APIs", "Portals", "Integrations"],
+    watermark: "code",
   },
   {
     title: "Business automation and AI",
@@ -104,6 +108,7 @@ const services: AboutService[] = [
     href: "/zoho/zia-agents",
     icon: "bot",
     tags: ["Workflows", "AI agents", "Zoho Catalyst"],
+    watermark: "bot",
   },
 ];
 

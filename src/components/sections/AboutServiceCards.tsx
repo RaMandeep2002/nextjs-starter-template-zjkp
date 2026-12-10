@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Bot } from "lucide-react";
+import {
+  ArrowUpRight,
+  Blocks,
+  Bot,
+  Cloud,
+  CodeXml,
+  Globe,
+  type LucideIcon,
+} from "lucide-react";
 import { focusRing } from "./home-ui";
 import { AppsMark, WebMark, type IconLike } from "@/components/ui/ServiceMarks";
 
@@ -14,6 +22,16 @@ const icons = { globe: WebMark, code: AppsMark, bot: Bot } satisfies Record<
   IconLike
 >;
 
+/* Large faint line icons for the card backgrounds, as on the industry
+   cards. Named here for the same reason as `icons`. */
+const watermarks = {
+  zoho: Blocks,
+  salesforce: Cloud,
+  globe: Globe,
+  code: CodeXml,
+  bot: Bot,
+} satisfies Record<string, LucideIcon>;
+
 export type AboutService = {
   title: string;
   text: string;
@@ -22,6 +40,8 @@ export type AboutService = {
   icon?: keyof typeof icons;
   /** What the service covers, shown as chips. */
   tags?: string[];
+  /** Large faint icon in the bottom-right corner. */
+  watermark?: keyof typeof watermarks;
 };
 
 /* "What we do" cards on the About page.
@@ -39,6 +59,7 @@ export function AboutServiceCards({ services }: { services: AboutService[] }) {
         const open = active === i;
         const wide = i < 2;
         const Icon = s.icon ? icons[s.icon] : null;
+        const Watermark = s.watermark ? watermarks[s.watermark] : null;
         return (
           <li
             key={s.title}
@@ -62,6 +83,17 @@ export function AboutServiceCards({ services }: { services: AboutService[] }) {
                 <span className="absolute -bottom-20 -left-12 size-56 rounded-full bg-indigo-900/60 blur-3xl" />
                 <span className="absolute bottom-6 right-4 size-24 rounded-full bg-white/20 blur-2xl" />
               </span>
+
+              {/* Large faint icon in the corner; turns white when the card
+                  is open and tilts on hover */}
+              {Watermark && (
+                <Watermark
+                  aria-hidden="true"
+                  size={wide ? 184 : 148}
+                  strokeWidth={1}
+                  className="pointer-events-none absolute -bottom-10 -right-10 -z-10 text-fg opacity-[0.05] transition-[rotate,scale,opacity,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-12 group-hover:scale-110 group-data-[open=true]:text-white group-data-[open=true]:opacity-15 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+                />
+              )}
 
               {/* Mark (logo on a white tile, or a line icon) + number */}
               <div className="flex items-start justify-between gap-4">
