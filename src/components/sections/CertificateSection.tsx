@@ -120,21 +120,6 @@ const filters: { id: Filter; label: string }[] = [
   { id: "salesforce", label: "Salesforce" },
 ];
 
-/** Brand dot plus a label: the brand name, or the product (e.g. "Zoho CRM"). */
-function BrandTag({ brand, label }: { brand: Brand; label?: string }) {
-  const meta = brandMeta[brand];
-  return (
-    <span className="inline-flex items-center gap-2 text-sm text-fg-2">
-      <span
-        aria-hidden="true"
-        className="size-1.5 shrink-0 rounded-full"
-        style={{ backgroundColor: meta.dot }}
-      />
-      {label ?? meta.label}
-    </span>
-  );
-}
-
 /* ---------------- Featured card: the badge is the moment ----------------
    Brand-blue panel (deep navy in dark mode) with the fluid photo blended in,
    like the featured testimonial. The badge sits on a white plate with soft
@@ -227,9 +212,26 @@ function FeaturedCert({ cert }: { cert: Cert }) {
   );
 }
 
-/* ---------------- Compact card ---------------- */
+/* ---------------- Compact card ----------------
+   White card, badge on a soft glow in the platform's colour, then the
+   platform pill with a verified tick and the credential name. On hover the
+   card lifts, the glow grows and brightens, and the badge rises. */
+const certTone: Record<Brand, { glow: string; pill: string }> = {
+  zoho: {
+    glow: "#F59E0B",
+    pill: "border-red-200 bg-red-50 text-red-600",
+  },
+  salesforce: {
+    glow: "#3B82F6",
+    pill: "border-sky-200 bg-sky-50 text-sky-700",
+  },
+};
+
 function CompactCert({ cert, className = "" }: { cert: Cert; className?: string }) {
   const reduce = useReducedMotion();
+  const tone = certTone[cert.brand];
+  const lift =
+    "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100";
 
   return (
     <motion.div
@@ -238,51 +240,66 @@ function CompactCert({ cert, className = "" }: { cert: Cert; className?: string 
       animate={{ opacity: 1 }}
       exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.15 } }}
       transition={{ duration: 0.3, ease: EASE }}
-      className={`group relative isolate flex w-full flex-col items-center overflow-hidden rounded-3xl border border-brand/25 bg-sheet px-6 pb-8 pt-10 text-center transition-[border-color,box-shadow] duration-300 hover:border-brand/70 hover:shadow-[0_20px_40px_-24px_rgba(63,86,241,0.45)] dark:border-brand/40 dark:hover:border-brand sm:w-[calc((100%-1rem)/2)] ${className}`}
+      className={`group relative isolate flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_24px_48px_-24px_rgba(10,20,60,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[calc((100%-1rem)/2)] ${className}`}
     >
-      {/* Hover: a soft glow in the brand's colour rises behind the badge,
-          and the badge lifts a little */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-6 -z-10 size-40 -translate-x-1/2 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25 dark:group-hover:opacity-35"
-        style={{ backgroundColor: brandMeta[cert.brand].dot }}
-      />
-      {/* Badge centred and given room; name sits below it. A wide product
-          logo gets a wider box at the same height so the text rows align. */}
-      {cert.darkImage ? (
-        <div className="relative h-28 w-full max-w-52 shrink-0 sm:h-32 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.06] motion-reduce:transition-none">
-          <Image
-            src={cert.image}
-            alt={`${cert.title} ${cert.subtitle}`}
-            fill
-            sizes="208px"
-            className="object-contain dark:hidden"
-          />
-          <Image
-            src={cert.darkImage}
-            alt={`${cert.title} ${cert.subtitle}`}
-            fill
-            sizes="208px"
-            className="hidden object-contain dark:block"
-          />
-        </div>
-      ) : (
-        <div className="relative size-28 shrink-0 sm:size-32 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.06] motion-reduce:transition-none">
-          <Image
-            src={cert.image}
-            alt={`${cert.title} ${cert.subtitle}`}
-            fill
-            sizes="128px"
-            className="object-contain"
-          />
-        </div>
-      )}
-      <div className="mt-8 flex min-w-0 flex-col items-center">
-        <BrandTag brand={cert.brand} label={cert.title} />
-        <h3 className="mt-2 text-pretty text-lg font-medium leading-snug text-fg">
-          {cert.subtitle}
-        </h3>
+      {/* Badge on a soft glow in the platform's colour */}
+      <div className="relative grid h-40 place-items-center">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-36 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-2xl transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-125 group-hover:opacity-55 motion-reduce:transition-none"
+          style={{ backgroundColor: tone.glow }}
+        />
+        {cert.darkImage ? (
+          <div className={`relative h-24 w-full max-w-48 ${lift}`}>
+            <Image
+              src={cert.image}
+              alt={`${cert.title} ${cert.subtitle}`}
+              fill
+              sizes="192px"
+              className="object-contain dark:hidden"
+            />
+            <Image
+              src={cert.darkImage}
+              alt={`${cert.title} ${cert.subtitle}`}
+              fill
+              sizes="192px"
+              className="hidden object-contain dark:block"
+            />
+          </div>
+        ) : (
+          <div className={`relative size-32 ${lift}`}>
+            <Image
+              src={cert.image}
+              alt={`${cert.title} ${cert.subtitle}`}
+              fill
+              sizes="128px"
+              className="object-contain"
+            />
+          </div>
+        )}
       </div>
+
+      <div className="mt-6 flex items-center justify-between gap-3">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-medium ${tone.pill}`}
+        >
+          <span
+            aria-hidden="true"
+            className="size-1.5 shrink-0 rounded-full"
+            style={{ backgroundColor: brandMeta[cert.brand].dot }}
+          />
+          {cert.title}
+        </span>
+        <BadgeCheck
+          size={20}
+          strokeWidth={2}
+          aria-label="Certified"
+          className="shrink-0 fill-ok text-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
+        />
+      </div>
+      <h3 className="mt-3 text-pretty text-lg font-medium leading-snug text-fg">
+        {cert.subtitle}
+      </h3>
     </motion.div>
   );
 }
