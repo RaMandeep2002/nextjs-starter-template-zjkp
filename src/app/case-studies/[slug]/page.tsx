@@ -396,7 +396,7 @@ export default async function ProjectPage({
             </HeroItem>
           )}
 
-          {view?.image && (
+          {/* {view?.image && (
             <HeroItem>
               <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-raised">
                 <Image
@@ -409,7 +409,7 @@ export default async function ProjectPage({
                 />
               </div>
             </HeroItem>
-          )}
+          )} */}
         </HeroStagger>
       </header>
 
