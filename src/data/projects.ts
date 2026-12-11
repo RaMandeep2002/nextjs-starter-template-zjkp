@@ -125,213 +125,213 @@ export type Project = CaseStudy | ExampleProject;
 
 export const projects: Project[] = [
   /* ---- Case studies ---- */
-    {
-      /* Source: Agrim Case Study (Dec 8, 2026). Name and results shown at the
-        user's request (2026-12-10). */
-      kind: "case-study",
-      slug: "agricultural-order-management-zoho",
-      category: "Zoho",
-      projectName: "Order management system",
-      profile: {
-        client: "Agrim",
-        industry: "Agricultural product distribution",
-        anonymised: "An Indian agricultural distributor",
-        location: "India",
-        facts: [
-          { label: "Location", value: "India" },
-          { label: "Nature of business", value: "Agricultural product distribution" },
-          { label: "Vendors", value: "Extensive vendor ecosystem" },
-          { label: "Customers", value: "7 lakh+" },
-          { label: "Employees", value: "1,000+" },
-          { label: "Additional warehouses", value: "Expanded warehouse and distribution network" },
-        ],
-      },
-      approvals: {
-        name: true,
-        logo: false,
-        images: false,
-        outcomes: true,
-        quote: false,
-      },
-      logo: "/assets/clients/agrim.png",
-      title:
-        "How Agrim transformed high-volume agricultural order management with an integrated Zoho ecosystem",
-      summary:
-        "A connected Zoho platform that automates the whole order lifecycle for an agricultural distributor, from KYC and quotation to fulfilment, invoicing and support.",
-      overview:
-        "Agrim needed a scalable way to manage a large and growing network of customers and vendors while processing high volumes of agricultural product orders. Manual checks, fulfilment coordination, vendor dependency and support work created friction and made scaling difficult. We built a customised Zoho ecosystem around the complete order lifecycle, combining Zoho CRM, Creator, Books, Flow, Analytics and Desk with custom Deluge logic, APIs and interfaces. A complex, manually coordinated operation became an automated lifecycle spanning customer and vendor KYC, quotations, payments, inventory and fulfilment, vendor operations, invoicing, transport, compliance and support.",
-      takeaways: [
-      "Nearly 90% reduction in manual effort through automation",
-    "Approximately 2X business growth",
-    "2–3X improvement in daily order-processing capacity",
-    "Nearly 2X growth in platform user adoption",
-    "Up to 1.8X improvement in support ticket-handling capacity",
-    "Expanded warehouse and distribution operations",
-    "Approximately 80% of relevant workflows and functions automated"
+  {
+    /* Source: Agrim Case Study (Dec 8, 2026). Name and results shown at the
+      user's request (2026-12-10). */
+    kind: "case-study",
+    slug: "agricultural-order-management-zoho",
+    category: "Zoho",
+    projectName: "Order management system",
+    profile: {
+      client: "Agrim",
+      industry: "Agricultural product distribution",
+      anonymised: "An Indian agricultural distributor",
+      location: "India",
+      facts: [
+        { label: "Location", value: "India" },
+        { label: "Nature of business", value: "Agricultural product distribution" },
+        { label: "Vendors", value: "Extensive vendor ecosystem" },
+        { label: "Customers", value: "Large and growing customer ecosystem" },
+        { label: "Employees", value: "Large, multi-functional workforce" },
+        { label: "Additional warehouses", value: "Expanded warehouse and distribution network" },
       ],
-      executive: {
-        text: "Agrim is an agricultural product distribution business operating across India. Its business model connects agricultural product vendors with retailers, which means coordinating customers, vendors, inventory, warehouses, finance, fulfilment, transport and support. The operation is high-volume and distributed, so fast fulfilment decisions and coordination between many stakeholders are central to customer experience and business growth.",
-      },
-      challenges: [
-        "Manual order processing caused avoidable delays and limited scale",
-        "Stock and fulfilment conditions needed repeated manual checks",
-        "Vendor selection, allocation and re-alignment depended on the operations team",
-        "Customer and vendor KYC needed a structured, central process",
-        "Quotation, advance payment, sales order, purchase order, fulfilment and invoicing weren't connected",
-        "Vendor acceptance, rejection, packing and proof submission needed their own mechanism",
-        "Invoice submission, stock and vendor shortfalls and support needed controlled ticketing and escalation",
-        "E-way bills and invoice reporting added compliance overhead",
-        "Peak demand raised the risk of bottlenecks and failed fulfilments",
-      ],
-      businessValue:
-        "The platform moved Agrim from a process that depended on manual coordination to an operating model where business rules, fulfilment logic, financial actions and support are connected. The business can scale faster while improving speed, consistency and control.",
-      metrics: [
-        { metric: "Revenue growth", result: "Approximately 2X growth" },
-        { metric: "Manual effort", result: "Nearly 90% reduction" },
-        { metric: "Workflow and function automation", result: "Approximately 80%" },
-        { metric: "Ticket-handling capacity", result: "70 to 80% higher" },
-        { metric: "Orders per day", result: "2–3X increase in processing capacity" },
-        { metric: "Peak orders per day", result: "500+" },
-        { metric: "Users", result: "500 to 900" },
-        // { metric: "Additional warehouses supported", result: "10 to 12" },
-      ],
-      duration: "5 to 6 months",
-      stack: [
-        "Zoho CRM",
-        "Zoho Creator",
-        "Zoho Books",
-        "Zoho Flow",
-        "Zoho Analytics",
-        "Zoho Desk",
-        "Deluge",
-      ],
-      flow: [
-        { name: "Zoho CRM", does: "Holds customers, vendors and KYC" },
-        { name: "Zoho Books", does: "Quotation, payment and sales order" },
-        {
-          name: "Fulfilment rules",
-          does: "Split each order by stock and vendor",
-        },
-        {
-          name: "Vendor app and Desk",
-          does: "Vendors pack and prove; issues become tickets",
-        },
-      ],
-      situation:
-        "As Agrim's order volumes and business network grew, the process depended more and more on manual verification and coordination. A single order could need several checks before it moved, and exceptions such as stock or vendor unavailability interrupted the normal flow. The business had to support far higher volumes without a matching rise in manual work, so the priority was to automate decisions, standardise execution and see the whole order lifecycle.",
-      solution:
-        "We turned the order lifecycle into one rules-driven platform. It checks item availability, vendor preference, fulfilment options and payment status, then triggers the next steps on its own. Each Zoho product has one clear job, and custom Deluge logic, APIs and interfaces connect them into a single operating model.",
-      approach: {
-        intro:
-          "We started by mapping the whole order lifecycle, from enquiry to fulfilment and settlement, instead of automating each request on its own. That meant listing every actor, dependency, decision point, exception and hand-off, then answering five questions.",
-        points: [
-          "Where is manual work slowing orders down?",
-          "Which business rules can become automation that always gives the same answer?",
-          "How should warehouse and vendor availability decide fulfilment?",
-          "Where does standard Zoho fit, and where are custom code and integrations needed?",
-          "How can support and exceptions be handled without breaking the main order flow?",
-        ],
-        finding:
-          "This led to a rules-driven architecture: the platform evaluates item availability, vendor preference, fulfilment combinations, payment status and other conditions, then triggers the right downstream actions automatically.",
-      },
-      roles: [
-        {
-          name: "Zoho CRM",
-          role: "Customer and vendor records, KYC and core process control",
-        },
-        {
-          name: "Zoho Creator",
-          role: "Retailer and seller apps, and screens for specialised processes",
-        },
-        {
-          name: "Zoho Books",
-          role: "Quotations, sales and purchase orders, invoices, payments, credits and vendor bills",
-        },
-        {
-          name: "Zoho Flow",
-          role: "Connects the apps and the stages of each order",
-        },
-        {
-          name: "Zoho Analytics",
-          role: "Management reporting and live operational visibility",
-        },
-        {
-          name: "Zoho Desk",
-          role: "Tickets for support, invoice submission and stock or vendor shortfalls, with escalation",
-        },
-        {
-          name: "Deluge and APIs",
-          role: "Business rules, fulfilment calculations, error handling and outside integrations",
-        },
-        {
-          name: "HTML and CSS",
-          role: "Custom interfaces where standard application screens weren't enough",
-        },
-      ],
-      delivery: {
-        phases: [
-          "Discovery and process mapping",
-          "Target process, business rules and exceptions",
-          "Configuration and custom development",
-          "Deluge functions, APIs and interfaces",
-          "Testing every fulfilment combination",
-          "Deployment, onboarding and stabilisation",
-          "Ongoing enhancement and optimisation",
-        ],
-        complexity: [
-          "Automated fulfilment computation and order splitting",
-          "Vendor and warehouse availability logic",
-          "Sales orders, purchase orders, packages and invoices created downstream automatically",
-          "Vendor-facing acceptance, rejection, packing and proof workflows",
-          "Customer and vendor support and exception ticketing through Zoho Desk",
-          "Error logging and re-runs for critical order functions",
-          "Transport and compliance automation, including e-way bill and IRP processes",
-        ],
-        aftercare:
-          "After the first release we kept enhancing, supporting and optimising the platform as Agrim's operations and requirements evolved.",
-      },
-      build: [
-        {
-          title: "Rules-driven fulfilment",
-          text: "The platform checks stock, vendor preference and payment status, then splits each order across warehouses and vendors automatically.",
-        },
-        {
-          title: "Documents created for you",
-          text: "Sales orders, purchase orders, packages and invoices are created downstream without manual entry.",
-        },
-        {
-          title: "A dedicated vendor app",
-          text: "Vendors accept or reject orders, pack them and submit proof in their own Creator app.",
-        },
-        {
-          title: "Structured KYC",
-          text: "Customer and vendor KYC is captured and checked in one place in Zoho CRM.",
-        },
-        {
-          title: "Support and exceptions in Zoho Desk",
-          text: "Tickets for customer support, invoice submission and stock or vendor shortfalls, with escalation.",
-        },
-        {
-          title: "Compliance and recovery",
-          text: "E-way bill and invoice-reporting steps are automated, with error logging and re-runs for critical order functions.",
-        },
-      ],
-      changes: [
-        "Faster order-to-delivery through automated progression and fulfilment decisions",
-        "Fewer order errors through standardised, rules-driven processing",
-        "Less support workload through structured ticketing and clearer exception handling",
-        "Fewer failed fulfilments through automatic availability checks and allocation",
-        "About 70 to 80% more support tickets handled",
-        "Room to scale as the customer, vendor, user and warehouse network grows",
-        "Better visibility across customers, vendors, fulfilment, finance and support",
-      ],
-      results: [
-        { value: "~90%", label: "less manual effort" },
-        { value: "~2X", label: "revenue growth" },
-        { value: "2–3X", label: "order processing capacity" },
-      ],
-      service: { label: "Business automation", href: "/business-automation" },
     },
+    approvals: {
+      name: true,
+      logo: false,
+      images: false,
+      outcomes: true,
+      quote: false,
+    },
+    logo: "/assets/clients/agrim.png",
+    title:
+      "How Agrim transformed high-volume agricultural order management with an integrated Zoho ecosystem",
+    summary:
+      "A connected Zoho platform that automates the whole order lifecycle for an agricultural distributor, from KYC and quotation to fulfilment, invoicing and support.",
+    overview:
+      "Agrim needed a scalable way to manage a large and growing network of customers and vendors while processing high volumes of agricultural product orders. Manual checks, fulfilment coordination, vendor dependency and support work created friction and made scaling difficult. We built a customised Zoho ecosystem around the complete order lifecycle, combining Zoho CRM, Creator, Books, Flow, Analytics and Desk with custom Deluge logic, APIs and interfaces. A complex, manually coordinated operation became an automated lifecycle spanning customer and vendor KYC, quotations, payments, inventory and fulfilment, vendor operations, invoicing, transport, compliance and support.",
+    takeaways: [
+      "Nearly 90% reduction in manual effort through automation",
+      "Approximately 2X business growth",
+      "2–3X improvement in daily order-processing capacity",
+      "Nearly 2X growth in platform user adoption",
+      "Up to 1.8X improvement in support ticket-handling capacity",
+      "Expanded warehouse and distribution operations",
+      "Approximately 80% of relevant workflows and functions automated"
+    ],
+    executive: {
+      text: "Agrim is an agricultural product distribution business operating across India. Its business model connects agricultural product vendors with retailers, which means coordinating customers, vendors, inventory, warehouses, finance, fulfilment, transport and support. The operation is high-volume and distributed, so fast fulfilment decisions and coordination between many stakeholders are central to customer experience and business growth.",
+    },
+    challenges: [
+      "Manual order processing caused avoidable delays and limited scale",
+      "Stock and fulfilment conditions needed repeated manual checks",
+      "Vendor selection, allocation and re-alignment depended on the operations team",
+      "Customer and vendor KYC needed a structured, central process",
+      "Quotation, advance payment, sales order, purchase order, fulfilment and invoicing weren't connected",
+      "Vendor acceptance, rejection, packing and proof submission needed their own mechanism",
+      "Invoice submission, stock and vendor shortfalls and support needed controlled ticketing and escalation",
+      "E-way bills and invoice reporting added compliance overhead",
+      "Peak demand raised the risk of bottlenecks and failed fulfilments",
+    ],
+    businessValue:
+      "The platform moved Agrim from a process that depended on manual coordination to an operating model where business rules, fulfilment logic, financial actions and support are connected. The business can scale faster while improving speed, consistency and control.",
+    metrics: [
+      { metric: "Revenue growth", result: "Approximately 2X growth" },
+      { metric: "Manual effort", result: "Nearly 90% reduction" },
+      { metric: "Workflow and function automation", result: "Approximately 80%" },
+      { metric: "Ticket-handling capacity", result: "70 to 80% higher" },
+      { metric: "Orders per day", result: "2–3X increase in processing capacity" },
+      { metric: "Peak orders per day", result: "10X" },
+      { metric: "Users", result: "500 to 900" },
+      // { metric: "Additional warehouses supported", result: "10 to 12" },
+    ],
+    duration: "5 to 6 months",
+    stack: [
+      "Zoho CRM",
+      "Zoho Creator",
+      "Zoho Books",
+      "Zoho Flow",
+      "Zoho Analytics",
+      "Zoho Desk",
+      "Deluge",
+    ],
+    flow: [
+      { name: "Zoho CRM", does: "Holds customers, vendors and KYC" },
+      { name: "Zoho Books", does: "Quotation, payment and sales order" },
+      {
+        name: "Fulfilment rules",
+        does: "Split each order by stock and vendor",
+      },
+      {
+        name: "Vendor app and Desk",
+        does: "Vendors pack and prove; issues become tickets",
+      },
+    ],
+    situation:
+      "As Agrim's order volumes and business network grew, the process depended more and more on manual verification and coordination. A single order could need several checks before it moved, and exceptions such as stock or vendor unavailability interrupted the normal flow. The business had to support far higher volumes without a matching rise in manual work, so the priority was to automate decisions, standardise execution and see the whole order lifecycle.",
+    solution:
+      "We turned the order lifecycle into one rules-driven platform. It checks item availability, vendor preference, fulfilment options and payment status, then triggers the next steps on its own. Each Zoho product has one clear job, and custom Deluge logic, APIs and interfaces connect them into a single operating model.",
+    approach: {
+      intro:
+        "We started by mapping the whole order lifecycle, from enquiry to fulfilment and settlement, instead of automating each request on its own. That meant listing every actor, dependency, decision point, exception and hand-off, then answering five questions.",
+      points: [
+        "Where is manual work slowing orders down?",
+        "Which business rules can become automation that always gives the same answer?",
+        "How should warehouse and vendor availability decide fulfilment?",
+        "Where does standard Zoho fit, and where are custom code and integrations needed?",
+        "How can support and exceptions be handled without breaking the main order flow?",
+      ],
+      finding:
+        "This led to a rules-driven architecture: the platform evaluates item availability, vendor preference, fulfilment combinations, payment status and other conditions, then triggers the right downstream actions automatically.",
+    },
+    roles: [
+      {
+        name: "Zoho CRM",
+        role: "Customer and vendor records, KYC and core process control",
+      },
+      {
+        name: "Zoho Creator",
+        role: "Retailer and seller apps, and screens for specialised processes",
+      },
+      {
+        name: "Zoho Books",
+        role: "Quotations, sales and purchase orders, invoices, payments, credits and vendor bills",
+      },
+      {
+        name: "Zoho Flow",
+        role: "Connects the apps and the stages of each order",
+      },
+      {
+        name: "Zoho Analytics",
+        role: "Management reporting and live operational visibility",
+      },
+      {
+        name: "Zoho Desk",
+        role: "Tickets for support, invoice submission and stock or vendor shortfalls, with escalation",
+      },
+      {
+        name: "Deluge and APIs",
+        role: "Business rules, fulfilment calculations, error handling and outside integrations",
+      },
+      {
+        name: "HTML and CSS",
+        role: "Custom interfaces where standard application screens weren't enough",
+      },
+    ],
+    delivery: {
+      phases: [
+        "Discovery and process mapping",
+        "Target process, business rules and exceptions",
+        "Configuration and custom development",
+        "Deluge functions, APIs and interfaces",
+        "Testing every fulfilment combination",
+        "Deployment, onboarding and stabilisation",
+        "Ongoing enhancement and optimisation",
+      ],
+      complexity: [
+        "Automated fulfilment computation and order splitting",
+        "Vendor and warehouse availability logic",
+        "Sales orders, purchase orders, packages and invoices created downstream automatically",
+        "Vendor-facing acceptance, rejection, packing and proof workflows",
+        "Customer and vendor support and exception ticketing through Zoho Desk",
+        "Error logging and re-runs for critical order functions",
+        "Transport and compliance automation, including e-way bill and IRP processes",
+      ],
+      aftercare:
+        "After the first release we kept enhancing, supporting and optimising the platform as Agrim's operations and requirements evolved.",
+    },
+    build: [
+      {
+        title: "Rules-driven fulfilment",
+        text: "The platform checks stock, vendor preference and payment status, then splits each order across warehouses and vendors automatically.",
+      },
+      {
+        title: "Documents created for you",
+        text: "Sales orders, purchase orders, packages and invoices are created downstream without manual entry.",
+      },
+      {
+        title: "A dedicated vendor app",
+        text: "Vendors accept or reject orders, pack them and submit proof in their own Creator app.",
+      },
+      {
+        title: "Structured KYC",
+        text: "Customer and vendor KYC is captured and checked in one place in Zoho CRM.",
+      },
+      {
+        title: "Support and exceptions in Zoho Desk",
+        text: "Tickets for customer support, invoice submission and stock or vendor shortfalls, with escalation.",
+      },
+      {
+        title: "Compliance and recovery",
+        text: "E-way bill and invoice-reporting steps are automated, with error logging and re-runs for critical order functions.",
+      },
+    ],
+    changes: [
+      "Faster order-to-delivery through automated progression and fulfilment decisions",
+      "Fewer order errors through standardised, rules-driven processing",
+      "Less support workload through structured ticketing and clearer exception handling",
+      "Fewer failed fulfilments through automatic availability checks and allocation",
+      "About 70 to 80% more support tickets handled",
+      "Room to scale as the customer, vendor, user and warehouse network grows",
+      "Better visibility across customers, vendors, fulfilment, finance and support",
+    ],
+    results: [
+      { value: "~90%", label: "less manual effort" },
+      { value: "~2X", label: "revenue growth" },
+      { value: "2–3X", label: "order processing capacity" },
+    ],
+    service: { label: "Business automation", href: "/business-automation" },
+  },
   {
     /* Source: IGNITE Case Study and Project Scope Document (Dec 1–8, 2026). Left out on
        purpose: the client admin's email and the exact athlete-matching rule.
@@ -676,7 +676,7 @@ export const projects: Project[] = [
     ],
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
-     {
+  {
     /* Source: Referral Partner and Client Portals Case Study (Dec 9, 2026).
        The document doesn't name the client, so it stays anonymous. Left out
        on purpose: the dashboard screenshots (they show the client's brand
@@ -821,7 +821,7 @@ export const projects: Project[] = [
     ],
     service: { label: "Zoho Catalyst", href: "/zoho/zoho-catalyst" },
   },
-  
+
   {
     /* Source: GCIA Case Study and Project Scope Document (Dec 7–8, 2026).
        Left out on purpose: the client admin's email. Name and results shown
@@ -1103,7 +1103,7 @@ export const projects: Project[] = [
     ],
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
- 
+
   {
     kind: "case-study",
     slug: "srg-digi-world-website",
