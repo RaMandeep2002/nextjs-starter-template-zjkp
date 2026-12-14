@@ -20,7 +20,6 @@ const services = [
   "Business automation",
   "AI-powered solutions",
   "Website development",
-  "Digital marketing",
   "Something else",
 ] as const;
 

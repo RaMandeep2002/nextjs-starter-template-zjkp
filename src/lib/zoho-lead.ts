@@ -124,17 +124,17 @@ function toRecord(lead: Lead, config: Config) {
   // in the description instead, so the lead still arrives.
   const phoneOk = /^\+\d{7,15}$/.test(lead.phone);
 
-  const a = lead.attribution;
-  const tracking = [
-    ["Source", a.utm_source],
-    ["Medium", a.utm_medium],
-    ["Campaign", a.utm_campaign],
-    ["Term", a.utm_term],
-    ["Content", a.utm_content],
-    ["Landing page", a.landingPage],
-    ["Referrer", a.referrer],
-    ["Form page", a.formPage],
-  ].filter(([, v]) => v);
+  // const a = lead.attribution;
+  // const tracking = [
+  //   ["Source", a.utm_source],
+  //   ["Medium", a.utm_medium],
+  //   ["Campaign", a.utm_campaign],
+  //   ["Term", a.utm_term],
+  //   ["Content", a.utm_content],
+  //   ["Landing page", a.landingPage],
+  //   ["Referrer", a.referrer],
+  //   ["Form page", a.formPage],
+  // ].filter(([, v]) => v);
 
   const description = [
     `Service of interest: ${lead.service}`,
@@ -145,9 +145,9 @@ function toRecord(lead: Lead, config: Config) {
       : []),
     "",
     lead.message,
-    ...(tracking.length
-      ? ["", "Tracking", ...tracking.map(([k, v]) => `${k}: ${v}`)]
-      : []),
+    // ...(tracking.length
+    //   ? ["", "Tracking", ...tracking.map(([k, v]) => `${k}: ${v}`)]
+    //   : []),
   ].join("\n");
 
   return {
@@ -157,7 +157,7 @@ function toRecord(lead: Lead, config: Config) {
     Company: lead.company.slice(0, 100),
     Email: lead.email,
     ...(phoneOk ? { Phone: lead.phone } : {}),
-    Lead_Source: config.leadSource,
+    // Lead_Source: config.leadSource,
     Description: description,
   };
 }

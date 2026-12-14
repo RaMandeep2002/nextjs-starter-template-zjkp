@@ -134,19 +134,19 @@ function logFailure(scope: string, reason: unknown) {
 }
 
 /** Campaign and page details as label/value pairs, for the team's email. */
-function trackingLines(a: Enquiry["attribution"]) {
-  const rows: [string, string | undefined][] = [
-    ["Source", a.utm_source],
-    ["Medium", a.utm_medium],
-    ["Campaign", a.utm_campaign],
-    ["Term", a.utm_term],
-    ["Content", a.utm_content],
-    ["Landing page", a.landingPage],
-    ["Referrer", a.referrer],
-    ["Form page", a.formPage],
-  ];
-  return rows.filter((r): r is [string, string] => !!r[1]);
-}
+// function trackingLines(a: Enquiry["attribution"]) {
+//   const rows: [string, string | undefined][] = [
+//     ["Source", a.utm_source],
+//     ["Medium", a.utm_medium],
+//     ["Campaign", a.utm_campaign],
+//     ["Term", a.utm_term],
+//     ["Content", a.utm_content],
+//     ["Landing page", a.landingPage],
+//     ["Referrer", a.referrer],
+//     ["Form page", a.formPage],
+//   ];
+//   return rows.filter((r): r is [string, string] => !!r[1]);
+// }
 
 async function sendEmails(payload: Enquiry) {
   const {
@@ -155,7 +155,7 @@ async function sendEmails(payload: Enquiry) {
     SMTP_USER,
     SMTP_PASSWORD,
     // The team inbox. Set CONTACT_TO to send enquiries somewhere else.
-    CONTACT_TO = siteConfig.email,
+    CONTACT_TO = "ramandeepsingh1511@gmail.com",
   } = process.env;
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD) {
     // Development mode: email transport is optional.
@@ -168,7 +168,7 @@ async function sendEmails(payload: Enquiry) {
     secure: Number(SMTP_PORT) === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
   });
-  const tracking = trackingLines(payload.attribution);
+
   const enquiryText = [
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
@@ -177,9 +177,6 @@ async function sendEmails(payload: Enquiry) {
     `Service: ${payload.service}`,
     "",
     payload.message,
-    ...(tracking.length
-      ? ["", "Tracking", ...tracking.map(([k, v]) => `${k}: ${v}`)]
-      : []),
   ].join("\n");
   const enquiryHtml = `
 <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;color:#111827;">
@@ -197,16 +194,6 @@ async function sendEmails(payload: Enquiry) {
     <p style="margin:0 0 6px 0;color:#6b7280;font-size:13px;">Message</p>
     <div style="font-size:15px;line-height:1.6;">${escapeHtml(payload.message).replace(/\n/g, "<br />")}</div>
   </div>
-  ${
-    tracking.length
-      ? `<div style="margin-top:20px;padding-top:16px;border-top:1px solid #e5e7eb;">
-    <p style="margin:0 0 6px 0;color:#6b7280;font-size:13px;">Tracking</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:13px;line-height:1.5;color:#374151;">
-      ${tracking.map(([k, v]) => `<tr><td style="padding:2px 0;color:#6b7280;width:110px;">${k}</td><td style="padding:2px 0;">${escapeHtml(v)}</td></tr>`).join("")}
-    </table>
-  </div>`
-      : ""
-  }
 </div>
 `;
   const confirmationText = [
