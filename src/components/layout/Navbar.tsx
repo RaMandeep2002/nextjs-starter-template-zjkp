@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useTheme } from "next-themes";
 import {
   ArrowUpRight,
   Bot,
@@ -10,12 +11,13 @@ import {
   Code2,
   Headphones,
   Layers,
-  LayoutGrid,
   Mail,
   Megaphone,
   Menu,
+  Moon,
   Phone,
   Server,
+  Sun,
   TrendingUp,
   Users,
   X,
@@ -292,8 +294,8 @@ export function Navbar() {
           <div
             className={`mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-6 rounded-full border pl-5 pr-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:pl-6 ${
               scrolled
-                ? "border-line bg-white/90 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.18)]"
-                : "border-line bg-white/70"
+                ? "border-line bg-canvas/90 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.18)]"
+                : "border-line bg-canvas/70"
             }`}
           >
             {/* Logo */}
@@ -388,8 +390,10 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Right side: CTA (desktop), menu button (mobile) */}
+            {/* Right side: theme toggle, CTA (desktop), menu button (mobile) */}
             <div className="flex shrink-0 items-center justify-end gap-3 min-[1440px]:flex-1">
+              <ThemeToggle />
+
               <Link
                 href="/contact"
                 className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none max-[1439px]:hidden ${focusRing}`}
@@ -540,6 +544,41 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/* =====================================================
+   THEME TOGGLE
+   The saved theme is only known in the browser, so the server (and the
+   first client render) shows an empty button of the same size: no
+   hydration mismatch and no layout shift.
+   ===================================================== */
+const noopSubscribe = () => () => {};
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const dark = mounted && resolvedTheme === "dark";
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      className={iconBtn}
+    >
+      {!mounted ? (
+        <span className="size-5" aria-hidden="true" />
+      ) : dark ? (
+        <Sun size={20} strokeWidth={1.5} />
+      ) : (
+        <Moon size={20} strokeWidth={1.5} />
+      )}
+    </button>
   );
 }
 

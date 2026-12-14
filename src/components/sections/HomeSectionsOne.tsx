@@ -198,27 +198,30 @@ export function BrandCarousel() {
 ===================================================================== */
 export default function HomePage() {
   return (
-    <div className="overflow-hidden">
+    // clip, not hidden: overflow-hidden would make this a scroll container
+    // and break the pinned work showcase (position: sticky)
+    <div className="overflow-x-clip">
       {/* The hero plays its own load animation. Every section after it
           rides in on the scroll (SectionFlow), and its headline, cards and
-          photos then animate inside it. `snap` sections catch the scroll;
+          photos then animate inside it. ` ` sections catch the scroll;
           the thin marquees between them do not. */}
       {/* Order tells one story: who trusts us, what we do, why trust us
           with it, what it achieved, the person behind it, then contact. */}
-      <div data-snap className="scroll-mt-(--banner-h)">
+      <div data-  className="scroll-mt-(--banner-h)">
         <Hero />
       </div>
-      {/* <SectionFlow watermark="Intro">
+      {/* <SectionFlow>
         <IntroSection />
       </SectionFlow> */}
 
-      {/* 1. Proof up front: the businesses we work with */}
-      <SectionFlow snap watermark="Clients">
+      {/* 1. Proof up front: the businesses we work with. The top margin
+          keeps its spotlight clear of the hero photos. */}
+      <SectionFlow   watermark="Clients" className="mt-16 lg:mt-24">
         <ClientLogos />
       </SectionFlow>
 
       {/* 2. What we do */}
-      <SectionFlow snap watermark="About">
+      <SectionFlow   watermark="About">
         <AboutSection />
       </SectionFlow>
       {/* <SectionFlow>
@@ -227,27 +230,28 @@ export default function HomePage() {
       <SectionFlow>
         <TextMarquee ariaLabel="What we work on" />
       </SectionFlow>
-      <SectionFlow snap watermark="Services">
+      <SectionFlow   watermark="Services">
         <ServicesCarousel />
       </SectionFlow>
 
       {/* 3. Why trust us with it: platforms, credentials, approach */}
-      <SectionFlow snap watermark="Partners">
+      <SectionFlow   watermark="Partners">
         <BrandCarousel />
       </SectionFlow>
-      <SectionFlow snap watermark="Certified">
+      <SectionFlow   watermark="Certified">
         <CertificationSection />
       </SectionFlow>
-      <SectionFlow snap watermark="Why us">
+      <SectionFlow   watermark="Why us">
         <WhySection />
       </SectionFlow>
 
       {/* 4. Results: the work, the numbers, the clients' own words */}
-      <SectionFlow snap watermark="Work">
-        <CaseStudiesPreview />
-      </SectionFlow>
-      {/* Hidden until the figures in siteConfig.stats are confirmed */}
-      <SectionFlow snap watermark="Impact">
+      {/* Pinned while its projects scroll sideways, so no SectionFlow
+          transform and no   point inside it */}
+      <CaseStudiesPreview />
+      {/* Shown, but the figures in siteConfig.stats are still marked
+          UNVERIFIED there: confirm them before launch */}
+      <SectionFlow   watermark="Impact">
         <StatsSection />
       </SectionFlow>
       {/* <SectionFlow>
@@ -256,15 +260,15 @@ export default function HomePage() {
           ariaLabel="Sales, support and finance in one record"
         />
       </SectionFlow> */}
-      <SectionFlow snap watermark="Kind words">
+      <SectionFlow   watermark="Kind words">
         <TestimonialsMarquee />
       </SectionFlow>
 
       {/* 5. The person behind the company, then the conversation */}
-      <SectionFlow snap watermark="Founder">
+      <SectionFlow   watermark="Founder">
         <FounderSection />
       </SectionFlow>
-      <SectionFlow snap watermark="Contact" className="scroll-mt-24">
+      <SectionFlow   watermark="Contact" className="scroll-mt-24">
         <FinalCta />
       </SectionFlow>
     </div>

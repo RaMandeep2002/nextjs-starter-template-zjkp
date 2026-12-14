@@ -6,19 +6,57 @@ import { Heading } from "../ui/motion-kit";
 import { clients } from "@/data/clients";
 import { h2, Label, sectionY, Serif, wrap } from "./home-ui";
 
-const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+/* Client logos, bare on the page, in two endless strips drifting in
+   opposite directions. In dark mode each logo with dark ink swaps to its
+   light-ink copy (see darkLogo in data/clients). A strip pauses on hover;
+   both stand still for reduced motion. */
 
-/* Client logos on tiles in one endless strip: white tiles in light mode,
-   dark tiles in dark mode, where each logo with dark ink swaps to its
-   light-ink copy (see darkLogo in data/clients). The strip pauses on hover;
-   it stands still for reduced motion. */
+type Client = (typeof clients)[number];
+
+const half = Math.ceil(clients.length / 2);
+const secondRow = [...clients.slice(half), ...clients.slice(0, half)];
+
+const fade =
+  "[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]";
+const track = "gap-4 py-4 sm:gap-8";
+
+function renderLogo(c: Client, i: number, hidden: boolean) {
+  return (
+    <li
+      key={`${c.name}-${i}`}
+      aria-hidden={hidden || undefined}
+      className="shrink-0"
+    >
+      <div className="grid h-24 w-52 place-items-center px-4 sm:h-28 sm:w-64">
+        <Image
+          src={c.logo}
+          alt={hidden ? "" : c.name}
+          width={c.width}
+          height={c.height}
+          sizes="240px"
+          className={`max-h-16 w-auto max-w-full object-contain sm:max-h-20 ${c.darkLogo ? "dark:hidden" : ""}`}
+        />
+        {c.darkLogo && (
+          <Image
+            src={c.darkLogo}
+            alt={hidden ? "" : c.name}
+            width={c.width}
+            height={c.height}
+            sizes="240px"
+            className="hidden max-h-16 w-auto max-w-full object-contain sm:max-h-20 dark:block"
+          />
+        )}
+      </div>
+    </li>
+  );
+}
 export default function ClientLogos() {
   return (
     <section aria-labelledby="clients-heading" className={`overflow-hidden ${sectionY}`}>
       <div className={`${wrap} text-center`}>
         <Label>Our clients</Label>
         <Heading id="clients-heading" className={`mx-auto mt-4 max-w-4xl text-balance ${h2}`}>
-          Trusted by Businesses. Driven by <Serif>Success.</Serif>
+          Trusted by businesses, driven by <Serif>success</Serif>
         </Heading>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-[30px] text-fg-2">
           Proud to partner with businesses across industries, helping them grow
@@ -26,43 +64,26 @@ export default function ClientLogos() {
         </p>
       </div>
 
-      <div className="mt-12 lg:mt-16">
+      <div className="mt-12 space-y-2 lg:mt-16 sm:space-y-4">
         <LogoMarquee
           items={clients}
           speed={45}
-          viewportClassName="[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-          trackClassName="gap-4 py-4 sm:gap-6"
-          renderItem={(c, i, hidden) => (
-            <li
-              key={`${c.name}-${i}`}
-              aria-hidden={hidden || undefined}
-              className="group/logo shrink-0"
-            >
-              <div
-                className={`grid h-24 w-48 place-items-center rounded-2xl border border-line bg-[#fff] px-6 dark:bg-sheet shadow-[0_6px_20px_-12px_rgba(15,23,42,0.25)] transition-[translate,box-shadow,border-color] duration-300 ${ease} group-hover/logo:-translate-y-1 group-hover/logo:border-brand/30 group-hover/logo:shadow-[0_16px_32px_-16px_rgba(63,86,241,0.45)] motion-reduce:transition-none motion-reduce:group-hover/logo:translate-y-0 sm:h-28 sm:w-56 dark:border-white/10`}
-              >
-                <Image
-                  src={c.logo}
-                  alt={hidden ? "" : c.name}
-                  width={c.width}
-                  height={c.height}
-                  sizes="176px"
-                  className={`max-h-12 w-auto max-w-full object-contain sm:max-h-14 ${c.darkLogo ? "dark:hidden" : ""}`}
-                />
-                {c.darkLogo && (
-                  <Image
-                    src={c.darkLogo}
-                    alt={hidden ? "" : c.name}
-                    width={c.width}
-                    height={c.height}
-                    sizes="176px"
-                    className="hidden max-h-12 w-auto max-w-full object-contain sm:max-h-14 dark:block"
-                  />
-                )}
-              </div>
-            </li>
-          )}
+          viewportClassName={fade}
+          trackClassName={track}
+          renderItem={renderLogo}
         />
+        {/* Same logos, started halfway through the list so the two rows
+            never line up. Hidden from screen readers: row one names them. */}
+        <div aria-hidden>
+          <LogoMarquee
+            items={secondRow}
+            speed={45}
+            direction="right"
+            viewportClassName={fade}
+            trackClassName={track}
+            renderItem={(c, i) => renderLogo(c, i, true)}
+          />
+        </div>
       </div>
     </section>
   );

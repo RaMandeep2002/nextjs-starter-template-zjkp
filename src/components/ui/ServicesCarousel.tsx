@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
+import { A11y, Navigation, Pagination } from "swiper/modules";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   EASE,
@@ -149,40 +149,17 @@ export function ServicesCarousel() {
                       : "text-fg-2 hover:bg-raised hover:text-fg"
                   }`}
                 >
-                  {/* Liquid pill: one blue blob shared by every tab. It
-                      slides to the selected tab on a soft spring, and the
-                      inner layer squashes and stretches as it lands. */}
+                  {/* One pill shared by every tab; it glides to the
+                      selected tab */}
                   {selected && (
                     <motion.span
                       aria-hidden="true"
                       layoutId="services-tab-pill"
                       transition={
-                        reduce
-                          ? { duration: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 320,
-                              damping: 24,
-                              mass: 0.9,
-                            }
+                        reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }
                       }
-                      className="absolute inset-0 -z-10"
-                    >
-                      <motion.span
-                        key={t.id}
-                        initial={
-                          reduce ? false : { scaleX: 1.12, scaleY: 0.82 }
-                        }
-                        animate={{ scaleX: 1, scaleY: 1 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 11,
-                          mass: 0.6,
-                        }}
-                        className="block size-full rounded-full bg-brand"
-                      />
-                    </motion.span>
+                      className="absolute inset-0 -z-10 rounded-full bg-brand"
+                    />
                   )}
                   {t.label}
                   <span
@@ -240,18 +217,8 @@ export function ServicesCarousel() {
             transition={{ duration: 0.3, ease: EASE }}
           >
             <Swiper
-              modules={[Navigation, Pagination, A11y, Autoplay]}
-              // Auto-advances every 2.5s; pauses while the pointer is over it,
-              // keeps going after a manual swipe, and is off for reduced motion
-              autoplay={
-                reduce
-                  ? false
-                  : {
-                      delay: 2500,
-                      pauseOnMouseEnter: true,
-                      disableOnInteraction: false,
-                    }
-              }
+              modules={[Navigation, Pagination, A11y]}
+              // Moves only when asked: arrows, swipe, drag or the dots
               slidesPerView={1.3}
               spaceBetween={16}
               speed={500}

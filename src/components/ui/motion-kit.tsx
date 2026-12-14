@@ -274,7 +274,7 @@ export function ScrollSettle({
 /* Large, soft word behind a section: blurred, a few percent of the text
    colour, drifting slightly sideways as the section scrolls past. Purely
    decorative, so it is hidden from assistive tech and never takes clicks. */
-function Watermark({
+export function Watermark({
   text,
   drift,
 }: {
@@ -300,7 +300,7 @@ function Watermark({
    its top edge, with a thin bright line where the light comes from. It
    fades out when the section leaves, so each section lights up as it
    arrives. */
-function TopLight({ target }: { target: RefObject<HTMLElement | null> }) {
+export function TopLight({ target }: { target: RefObject<HTMLElement | null> }) {
   const lit = useInView(target, { amount: 0.3 });
   return (
     <div

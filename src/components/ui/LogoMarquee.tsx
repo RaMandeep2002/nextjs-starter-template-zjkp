@@ -10,6 +10,8 @@ type MarqueeProps<T> = {
   renderItem: (item: T, index: number, hidden: boolean) => ReactNode;
   /** Auto-scroll speed in px per second. */
   speed?: number;
+  /** Which way the strip drifts. */
+  direction?: "left" | "right";
   /** How far one arrow click moves the strip, in px. */
   step?: number;
   /** Classes for the clipping viewport around the track (border, mask, ...). */
@@ -30,6 +32,7 @@ export function LogoMarquee<T>({
   items,
   renderItem,
   speed = 40,
+  direction = "left",
   step = 260,
   viewportClassName = "",
   trackClassName = "",
@@ -61,7 +64,7 @@ export function LogoMarquee<T>({
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
 
-      if (!paused.current && !reduce.matches) offset.current += speed * dt;
+      if (!paused.current && !reduce.matches) offset.current += (direction === "right" ? -speed : speed) * dt;
 
       // Ease the remaining arrow nudge in, a fraction per frame.
       if (nudge.current !== 0) {
@@ -83,7 +86,7 @@ export function LogoMarquee<T>({
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [speed]);
+  }, [speed, direction]);
 
   const arrow = `group/arrow grid size-12 shrink-0 place-items-center rounded-full border border-line bg-sheet/80 text-fg shadow-sm backdrop-blur transition-[background-color,border-color,color,transform] duration-200 hover:border-fg hover:bg-fg hover:text-sheet active:scale-95 ${focusRing}`;
 

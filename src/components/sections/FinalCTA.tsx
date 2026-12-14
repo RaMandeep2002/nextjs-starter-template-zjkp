@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
-import { focusRing, Serif } from "./home-ui";
+import { Serif, SwapCta } from "./home-ui";
 import { Heading, Rise } from "../ui/motion-kit";
 
 const assurances = [
@@ -12,105 +12,78 @@ const assurances = [
   "Free first consultation",
 ];
 
-/* Closing call to action. Used on the home, services and service pages. */
+/* Closing call to action. Used on the home, services and service pages.
+   The one brand-blue surface on the page: everything above it stays on
+   the neutral ramp, so the invitation is the last and loudest thing. */
 export default function FinalCta() {
   return (
     <section
       aria-labelledby="cta-heading"
       data-final-cta
-      className="px-4 pb-24 pt-8 sm:px-6 lg:pb-32"
+      className="px-2 pb-24 pt-8 sm:px-4 lg:px-6 lg:pb-32"
     >
-      <div className="mx-auto max-w-[1600px] rounded-3xl border border-line bg-sheet dark:bg-canvas px-6 py-20 sm:px-12 lg:px-16 lg:py-28">
-        <div className="grid items-end gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-          <Heading
-            id="cta-heading"
-            className="text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-[4.5rem]"
-          >
-            Tell us what you want to <Serif>improve.</Serif>
-          </Heading>
+      <div className="relative isolate mx-auto max-w-[1800px] overflow-hidden rounded-[28px] bg-brand px-6 py-20 text-white sm:px-12 lg:rounded-[40px] lg:px-16 lg:py-32">
+        {/* Background, as on the featured partner card: the fluid photo
+            blended into the blue, soft light top-right, depth bottom-left */}
+        <Image
+          src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=2000&q=75"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover opacity-40 mix-blend-soft-light dark:opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_100%_0%,rgba(255,255,255,0.14)_0%,transparent_55%),linear-gradient(160deg,transparent_40%,rgba(20,30,120,0.45)_100%)]"
+        />
+        <Heading
+          id="cta-heading"
+          className="max-w-5xl text-balance text-[clamp(2.5rem,6vw,6rem)] font-medium leading-[1] tracking-[-0.04em]"
+        >
+          Tell us what you want to <Serif tone="text-white">improve</Serif>
+        </Heading>
 
-          <Rise delay={0.2}>
-            <p className="max-w-md text-lg leading-[30px] text-fg-2">
+        <Rise
+          delay={0.15}
+          className="mt-14 grid gap-10 border-t border-white/20 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16"
+        >
+          <div>
+            <p className="max-w-md text-lg leading-[30px] text-white/90 lg:text-xl lg:leading-[32px]">
               We&apos;ll help you find the right technology approach.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              {assurances.map((a) => (
+                <li
+                  key={a}
+                  className="flex items-center gap-2 text-[15px] text-white/90"
+                >
+                  <Check size={16} strokeWidth={1.75} aria-hidden="true" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link
-                href="/contact"
-                className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.175rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
+          <div className="flex flex-col items-start gap-5 lg:items-end">
+            <SwapCta href="/contact" tone="inverse">
+              Book a consultation
+            </SwapCta>
+            {siteConfig.email && (
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="group/mail inline-flex items-center gap-1.5 rounded text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                {/* Text pill */}
-                <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
-                  Book a Consultation
-                </span>
-                {/* Separate arrow circle. On hover it slides from the right end to the
-                               left end while the padding carries the text pill right, so the
-                               two swap places; the arrow inside swaps too. Width stays the
-                               same (3.375rem = 48px circle + 6px gap). */}
-                <span
+                or email {siteConfig.email}
+                <ArrowUpRight
+                  size={16}
+                  strokeWidth={1.75}
                   aria-hidden="true"
-                  className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
-                >
-                  <ArrowUpRight
-                    size={18}
-                    strokeWidth={1.75}
-                    className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
-                  />
-                  <ArrowUpRight
-                    size={18}
-                    strokeWidth={1.75}
-                    className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
-                  />
-                </span>
-              </Link>
-
-              {siteConfig.email && (
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className={`group/mail inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-sheet py-1.5 pl-1.5 pr-5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-fg/20 hover:bg-raised hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] motion-reduce:transition-none ${focusRing}`}
-                >
-                  {/* Mail icon */}
-                  <span
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full bg-raised text-fg-2 transition-colors duration-200 group-hover/mail:bg-brand group-hover/mail:text-white dark:bg-canvas"
-                  >
-                    <Mail size={16} strokeWidth={1.75} />
-                  </span>
-
-                  <span className="flex min-w-0 flex-col leading-tight">
-                    <span className="text-xs text-fg-3">Email us</span>
-                    <span className="truncate text-[15px] font-medium text-fg underline decoration-transparent decoration-1 underline-offset-4 transition-[text-decoration-color] duration-200 group-hover/mail:decoration-fg/40">
-                      {siteConfig.email}
-                    </span>
-                  </span>
-
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="-ml-1 shrink-0 text-fg-3 opacity-0 transition-[opacity,transform] duration-200 group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5 group-hover/mail:opacity-100 motion-reduce:transition-none"
-                  />
-                </a>
-              )}
-            </div>
-          </Rise>
-        </div>
-
-        <ul className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-3 lg:mt-20">
-          {assurances.map((a) => (
-            <li
-              key={a}
-              className="flex items-center gap-2 text-[15px] text-fg-2"
-            >
-              <Check
-                size={16}
-                strokeWidth={1.5}
-                className="shrink-0 text-fg-3"
-              />
-              {a}
-            </li>
-          ))}
-        </ul>
+                  className="transition-transform duration-200 group-hover/mail:-translate-y-0.5 group-hover/mail:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </a>
+            )}
+          </div>
+        </Rise>
       </div>
     </section>
   );

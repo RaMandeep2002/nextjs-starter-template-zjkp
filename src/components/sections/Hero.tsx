@@ -15,130 +15,150 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { HeroItem, HeroStagger, useSplashReady } from "../Motions";
-import { CursorTag, type CursorFace } from "../ui/CursorTag";
-import { btnSecondary, focusRing, Serif } from "./home-ui";
+import { btnSecondary, EASE, focusRing, Serif, SwapCta, wrap } from "./home-ui";
 
 /* ---------- Hero ----------
-   app/page.tsx pulls the page up under the transparent navbar (-mt-24);
-   pt-32 here clears it. A full-height opening: left-aligned headline and
-   a short pitch + CTA on top, then two image panels (40/60),
-   each with a frosted card (services, track record) on it.
-   The interactive pipeline demo follows straight after. */
+   app/page.tsx pulls the page up under the navbar (-mt-24); the top
+   padding here clears it. The first screen is the headline, one row with
+   the two actions and the pitch, then two photo panels (wide and narrow)
+   rising from the bottom edge and running past it. */
 export default function Hero() {
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate pt-36 lg:pt-44"
+    >
+      <HeroBackdrop />
+      <div className={wrap}>
+        <HeroStagger>
+          <Headline />
+
+          {/* Actions on the left, pitch on the right; phones stack them,
+              pitch first */}
+          <HeroItem className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
+            <p className="max-w-[40rem] text-pretty text-lg leading-8 text-fg-2 lg:order-2 lg:justify-self-end lg:text-xl lg:leading-[32px]">
+              We help businesses streamline operations, connect systems and
+              accelerate growth through Zoho and Salesforce solutions, custom
+              software development, business automation and AI-powered
+              applications.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 lg:order-1">
+              <SwapCta href="/contact">Book a consultation</SwapCta>
+              <Link href="/services" className={btnSecondary}>
+                Explore our services
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+          </HeroItem>
+        </HeroStagger>
+
+        {/* Two photo panels: a wide one and a narrow one side by side from
+            lg up, stacked below. Each opens from an inset clip after the
+            splash and drifts gently on scroll. */}
+        <HeroStagger className="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-6">
+          <HeroItem>
+            <Stage image={STAGE_IMAGES.services} />
+          </HeroItem>
+          <HeroItem>
+            <Stage image={STAGE_IMAGES.projects} />
+          </HeroItem>
+        </HeroStagger>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Backdrop ----------
+   Brand-blue light behind the hero: a beam falls from the top edge once
+   the splash has finished, with a thin bright line where it starts.
+   Decorative only: hidden from assistive tech, never takes clicks.
+   Reduced motion: the beam is just there. */
+function HeroBackdrop() {
+  const reduce = useReducedMotion();
+  const ready = useSplashReady();
+  const show = reduce || ready;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      {/* Beam from above */}
+      <motion.span
+        className="absolute inset-x-0 top-0 h-[min(900px,85%)] origin-top bg-[radial-gradient(ellipse_50%_70%_at_50%_0%,rgb(63_86_241/0.14),transparent_70%)] dark:bg-[radial-gradient(ellipse_50%_70%_at_50%_0%,rgb(122_140_255/0.22),transparent_70%)]"
+        initial={reduce ? false : { opacity: 0, scaleY: 0.5 }}
+        animate={show ? { opacity: 1, scaleY: 1 } : undefined}
+        transition={{ duration: 1.4, ease: EASE }}
+      />
+      <motion.span
+        className="absolute inset-x-[20%] top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(63_86_241/0.6),transparent)] dark:bg-[linear-gradient(90deg,transparent,rgb(122_140_255/0.75),transparent)]"
+        initial={reduce ? false : { opacity: 0, scaleX: 0.3 }}
+        animate={show ? { opacity: 1, scaleX: 1 } : undefined}
+        transition={{ duration: 1, ease: EASE }}
+      />
+    </div>
+  );
+}
+
+/* ---------- Headline ----------
+   "technology," in brand blue and "AI" in the serif italic. Each word
+   slides up from behind a mask once the splash has finished; reduced
+   motion shows it in place. */
+type HeadlineSeg = { text: string; style?: "brand" | "serif" };
+
+const HEADLINE: HeadlineSeg[] = [
+  { text: "Transforming businesses through " },
+  { text: "technology,", style: "brand" },
+  { text: " automation & " },
+  { text: "AI", style: "serif" },
+];
+
+function Headline() {
   const reduce = useReducedMotion();
   const ready = useSplashReady();
 
+  const words = HEADLINE.flatMap((seg) =>
+    seg.text
+      .trim()
+      .split(/\s+/)
+      .map((w) => ({ w, style: seg.style })),
+  );
+
   return (
-    <>
-      <section className="relative isolate overflow-hidden pt-32">
-        {/* Full-bleed photo behind the whole hero, washed with the page
-            colour so the headline stays readable, then faded into the page
-            at the bottom edge */}
-        {/* Faded out at the left and right so wide screens never show a
-            hard-edged box. In dark mode the light photo is inverted into
-            faint dark lines on near-black instead of a grey haze. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]"
-        >
-          {/* <Image
-            src={HERO_BG.src}
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className={`object-cover ${HERO_BG.className} dark:opacity-60 dark:invert`}
-          /> */}
-          <div className="absolute inset-0 bg-canvas/75 dark:bg-canvas/80" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-canvas" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1600px] px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pt-14">
-          {/* Service tags around the outside, each pointing in at the hero */}
-          {HERO_TAGS.map((t) => (
-            <CursorTag
-              key={t.label}
-              label={t.label}
-              face={t.face}
-              drift={t.drift}
-              className={`absolute ${t.position}`}
-            />
-          ))}
-
-          <HeroStagger>
-            {/* Headline, then one row beneath it: CTAs on the left, pitch on
-                the right. Phones stack them, pitch first. */}
-            <Headline />
-
-            <HeroItem className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
-              <p className="max-w-[46rem] text-pretty text-lg leading-8 text-fg-2 lg:order-2 lg:justify-self-end lg:text-xl lg:leading-[34px]">
-                We help businesses streamline operations, connect systems and accelerate growth through Zoho and Salesforce solutions, custom software development, business automation and AI-powered applications.
-              </p>
-                <div className="flex flex-wrap items-center gap-3 lg:order-1">
-                  <Link
-                    href="/contact"
-                    className={`group/cta relative inline-flex shrink-0 items-center rounded-full pr-[3.375rem] transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-[3.375rem] hover:pr-0 focus-visible:pl-[3.375rem] focus-visible:pr-0 motion-reduce:transition-none ${focusRing}`}
-                  >
-                    {/* Text pill */}
-                    <span className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-brand px-6 text-base font-medium text-white transition-[background-color,transform] duration-150 group-hover/cta:bg-brand-hover group-active/cta:scale-[0.98]">
-                      Book a Consultation
-                    </span>
-                    {/* Arrow circle: slides from the right end to the left while
-                        the padding carries the pill right, so the two swap places.
-                        Width stays the same (3.375rem = 48px circle + 6px gap). */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 left-[calc(100%-3rem)] grid size-12 place-items-center overflow-hidden rounded-full bg-amber-300 text-neutral-900 transition-[left,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:left-0 group-hover/cta:bg-amber-400 group-focus-visible/cta:left-0 motion-reduce:transition-none"
-                    >
-                      <ArrowUpRight
-                        size={18}
-                        strokeWidth={1.75}
-                        className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-6 group-hover/cta:-translate-y-6 motion-reduce:transition-none"
-                      />
-                      <ArrowUpRight
-                        size={18}
-                        strokeWidth={1.75}
-                        className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0 group-hover/cta:translate-y-0 motion-reduce:transition-none"
-                      />
-                    </span>
-                  </Link>
-                  <Link href="/services" className={btnSecondary}>
-                    Explore Our Services
-                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </HeroItem>
-
-            {/* Two photo panels: a wide one and a narrow one side by side from
-                lg up, stacked below. Photos only, no cards. */}
-            <HeroItem className="relative mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-6">
-              <CursorTag
-                label="Websites"
-                face="down-left"
-                drift={{ x: -14, y: 4, duration: 11 }}
-                className="absolute -top-12 right-[6%] max-lg:hidden"
-              />
-              <Stage image={STAGE_IMAGES.services} />
-              <Stage image={STAGE_IMAGES.projects} />
-            </HeroItem>
-          </HeroStagger>
-        </div>
-      </section>
-
-      {/* Interactive demo, straight after the hero */}
-      {/* <section id="hero-demo" className="scroll-mt-28 pt-12 lg:pt-16">
-        <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
-          <PipelinePreview />
-        </div>
-      </section> */}
-    </>
+    // About 40px on phones, up to 92px on wide screens; balanced wrap
+    <h1
+      id="hero-heading"
+      className="text-balance text-[clamp(2.5rem,5.6vw,5.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-fg"
+    >
+      {words.map(({ w, style }, i) => {
+        const word =
+          style === "brand" ? (
+            <span className="text-brand dark:text-brand-ink">{w}</span>
+          ) : style === "serif" ? (
+            <Serif>{w}</Serif>
+          ) : (
+            w
+          );
+        return (
+          <Fragment key={i}>
+            {/* Mask: padded so descenders and the italic aren't clipped */}
+            <span className="-mb-[0.14em] -mr-[0.1em] inline-block overflow-hidden pb-[0.14em] pr-[0.1em] align-bottom">
+              <motion.span
+                className="inline-block"
+                initial={reduce ? false : { y: "110%" }}
+                animate={ready ? { y: "0%" } : undefined}
+                transition={{ duration: 0.9, ease: EASE, delay: 0.1 + i * 0.06 }}
+              >
+                {word}
+              </motion.span>
+            </span>
+            {i < words.length - 1 && " "}
+          </Fragment>
+        );
+      })}
+    </h1>
   );
 }
 
@@ -163,16 +183,6 @@ const STAGE_IMAGES: Record<"services" | "projects", StageImage> = {
     className: "object-[45%_50%]",
   },
 };
-
-/* Background for the whole hero section. Swap src to change the photo. */
-const HERO_BG: StageImage = {
-  // Soft white flowing lines (free Unsplash photo)
-  src: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=2400&q=75",
-  className: "object-center",
-};
-
-const stageInner =
-  "flex h-full min-h-[16rem] items-end p-2.5 sm:min-h-[22rem] sm:p-5 lg:min-h-[30rem] lg:p-6";
 
 function Stage({
   children,
@@ -255,134 +265,9 @@ function Stage({
   );
 }
 
-/* Tags in the empty bands above the headline and below the panels.
-   "Websites" sits between them, next to the panels it is placed against. */
-type HeroTag = {
-  label: string;
-  face: CursorFace;
-  position: string;
-  drift: { x: number; y: number; duration: number };
-};
-
-const HERO_TAGS: HeroTag[] = [
-  { label: "Zoho CRM", face: "down-right", position: "left-[5%] -top-5 lg:top-0", drift: { x: 14, y: 6, duration: 8 } },
-  { label: "Salesforce", face: "down-left", position: "right-[6%] -top-5 lg:right-[34%] lg:top-0", drift: { x: -14, y: 6, duration: 9 } },
-  { label: "Integrations", face: "up-right", position: "bottom-2 left-[6%] lg:left-[14%]", drift: { x: 12, y: -6, duration: 10 } },
-  { label: "Custom apps", face: "up-left", position: "bottom-2 right-[6%] lg:right-[18%]", drift: { x: -12, y: -6, duration: 10 } },
-];
-
-const glass =
-  "rounded-3xl border border-white/60 bg-white/70 shadow-[0_24px_60px_-30px_rgba(16,24,64,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#0a0f1f]/60 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-30px_rgba(0,0,0,0.8)]";
-
-const PLATFORM_LOGOS = [
-  { src: "/assets/img/zoho.svg", alt: "Zoho" },
-  { src: "/assets/img/salesforce-original.svg", alt: "Salesforce" },
-  { src: "/assets/img/zoho-catalyst.svg", alt: "Zoho Catalyst" },
-];
-
-/* "Our services" card: team photo + a link through to the services page */
-function ServicesCard() {
-  return (
-    <Link
-      href="/services"
-      className={`${glass} group flex w-full items-center gap-1 p-2 transition-transform sm:max-w-[17rem] sm:flex-col sm:items-stretch sm:gap-0 duration-300 hover:-translate-y-1 motion-reduce:transition-none ${focusRing}`}
-    >
-      <span className="relative block size-16 shrink-0 overflow-hidden rounded-[14px] sm:h-36 sm:w-auto sm:rounded-[18px]">
-        <Image
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=700"
-          alt="The SRG team planning a project together"
-          fill
-          sizes="(min-width: 640px) 272px, 64px"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
-        />
-      </span>
-      <span className="flex min-w-0 flex-1 items-center justify-between gap-3 px-2.5 sm:items-end sm:px-3 sm:pb-2 sm:pt-3.5">
-        <span>
-          <span className="block text-[15px] font-medium text-fg">
-            Our services
-          </span>
-          <span className="mt-0.5 block text-[13px] leading-5 text-fg-2">
-            Zoho, Salesforce, websites and integrations
-          </span>
-        </span>
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-fg text-canvas transition-transform duration-300 group-hover:-rotate-45 motion-reduce:transition-none">
-          <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-/* ---------- Headline ----------
-   Static: "Technology," in brand blue and "AI." in the serif italic.
-   It rises in with the rest of the hero (HeroItem). */
-type HeadlineSeg = { text: string; style?: "brand" | "serif" };
-
-/* No forced line breaks: the headline runs the full width of the hero
-   and wraps on its own (two lines on wide screens). */
-const HEADLINE: HeadlineSeg[] = [
-  { text: "Transforming Businesses Through " },
-  { text: "Technology,", style: "brand" },
-  { text: " Automation & " },
-  { text: "AI.", style: "serif" },
-];
-
-/* Entrance: each word slides up from behind a mask, one after another,
-   once the splash has finished. Reduced motion shows it in place. */
-function Headline() {
-  const reduce = useReducedMotion();
-  const ready = useSplashReady();
-
-  // Every word with the style of the segment it came from
-  const words = HEADLINE.flatMap((seg) =>
-    seg.text
-      .trim()
-      .split(/\s+/)
-      .map((w) => ({ w, style: seg.style })),
-  );
-
-  return (
-    <div>
-      {/* Scales with the screen: about 36px on phones, up to 80px on
-          wide screens. Full width, wrapping on its own. */}
-      <h1 className="text-left text-[clamp(2.25rem,4.8vw,5rem)] font-medium leading-[1.05] tracking-[-0.035em] text-fg">
-        {words.map(({ w, style }, i) => {
-          const word =
-            style === "brand" ? (
-              <span className="text-brand dark:text-brand-ink">{w}</span>
-            ) : style === "serif" ? (
-              <Serif glow={false}>{w}</Serif>
-            ) : (
-              w
-            );
-          return (
-            <Fragment key={i}>
-              {/* Mask: padded so descenders and the italic aren't clipped */}
-              <span className="-mb-[0.14em] -mr-[0.1em] inline-block overflow-hidden pb-[0.14em] pr-[0.1em] align-bottom">
-                <motion.span
-                  className="inline-block"
-                  initial={reduce ? false : { y: "110%", rotate: 4, opacity: 0 }}
-                  animate={ready ? { y: "0%", rotate: 0, opacity: 1 } : undefined}
-                  transition={{
-                    duration: 0.9,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.15 + i * 0.07,
-                  }}
-                >
-                  {word}
-                </motion.span>
-              </span>
-              {i < words.length - 1 && " "}
-            </Fragment>
-          );
-        })}
-      </h1>
-    </div>
-  );
-}
 
 /* =====================================================================
-   PRODUCT VIEW
+   PRODUCT VIEW (not shown at the moment)
    A Zoho CRM deal pipeline you can click around in. Pick any deal to open
    its record, which pulls sales, support and finance history from the
    connected apps (the promise the hero copy makes). "Move to …" carries
