@@ -20,12 +20,18 @@ export type CaptchaResult = "ok" | "rejected" | "unavailable";
  * previews) works without extra config. Cloudflare's domain list on the
  * widget is still the gate for where tokens can be issued at all.
  */
+/* `next dev` runs on localhost, which TURNSTILE_HOSTNAMES (the live domains)
+   doesn't list. Without these, every local test of the form is rejected at
+   the captcha. Never added in production. */
+const DEV_HOSTNAMES =
+  process.env.NODE_ENV === "development" ? ["localhost", "127.0.0.1"] : [];
+
 function allowedHostnames(requestHost?: string | null): string[] {
   const fromEnv = (process.env.TURNSTILE_HOSTNAMES ?? "")
     .split(",")
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
-  if (fromEnv.length) return fromEnv;
+  if (fromEnv.length) return [...fromEnv, ...DEV_HOSTNAMES];
   const site = new URL(siteConfig.url).hostname.replace(/^www\./, "");
   const own = requestHost?.split(":")[0].trim().toLowerCase();
   return [site, `www.${site}`, ...(own ? [own] : [])];

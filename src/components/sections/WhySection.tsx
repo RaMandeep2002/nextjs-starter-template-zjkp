@@ -71,7 +71,7 @@ function Reason({
   );
 }
 
-export default function WhySection() {
+export default function WhySection({ index }: { index?: string } = {}) {
   const reduce = useReducedMotion();
   const [current, setCurrent] = useState(0);
   /* The current step follows how far the list has passed the middle of
@@ -89,14 +89,16 @@ export default function WhySection() {
   return (
     <section
       aria-labelledby="why-heading"
-      className={`border-t border-line ${sectionY}`}
+      // The page's one dark band: `dark` switches every colour token inside
+      // it to the dark palette, in light and dark mode alike
+      className={`dark bg-[#0b1030] text-fg ${sectionY}`}
     >
       <div
         className={`${wrap} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24`}
       >
         {/* Stays in view while the steps scroll past */}
         <div className="lg:sticky lg:top-36 lg:self-start">
-          <Label>Why SRG Digi World</Label>
+          <Label index={index}>Why SRG Digi World</Label>
           <Heading id="why-heading" className={`mt-4 max-w-xl ${h2}`}>
             Technology shaped around how you <Serif>work</Serif>
           </Heading>

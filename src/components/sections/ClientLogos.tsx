@@ -50,21 +50,25 @@ function renderLogo(c: Client, i: number, hidden: boolean) {
     </li>
   );
 }
-export default function ClientLogos() {
+export default function ClientLogos({ index }: { index?: string } = {}) {
   return (
     <section aria-labelledby="clients-heading" className={`overflow-hidden ${sectionY}`}>
-      <div className={`${wrap} text-center`}>
-        <Label>Our clients</Label>
-        <Heading id="clients-heading" className={`mx-auto mt-4 max-w-4xl text-balance ${h2}`}>
-          Trusted by businesses, driven by <Serif>success</Serif>
-        </Heading>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-[30px] text-fg-2">
+      {/* Heading left, intro right, on one baseline */}
+      <div className={`${wrap} grid gap-8 lg:grid-cols-12 lg:items-end`}>
+        <div className="lg:col-span-8">
+          <Label index={index}>Our clients</Label>
+          <Heading id="clients-heading" className={`mt-6 max-w-4xl text-balance ${h2}`}>
+            Trusted by businesses, driven by <Serif>success</Serif>
+          </Heading>
+        </div>
+        <p className="max-w-md text-pretty text-lg leading-[30px] text-fg-2 lg:col-span-4">
           Proud to partner with businesses across industries, helping them grow
           through technology and innovation.
         </p>
       </div>
 
-      <div className="mt-12 space-y-2 lg:mt-16 sm:space-y-4">
+      {/* The two strips sit between hairlines, like a ruled band */}
+      <div className="mt-14 space-y-2 border-y border-line py-6 sm:space-y-4 lg:mt-20 lg:py-8">
         <LogoMarquee
           items={clients}
           speed={45}

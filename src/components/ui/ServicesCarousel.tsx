@@ -83,7 +83,7 @@ const countFor = (id: TabId) =>
 const navBtn = `grid size-10 place-items-center rounded-full border border-line text-fg transition-colors duration-150 hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
 
 /* ---------------- Component ---------------- */
-export function ServicesCarousel() {
+export function ServicesCarousel({ index }: { index?: string } = {}) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<TabId>("all");
   const visible =
@@ -106,13 +106,13 @@ export function ServicesCarousel() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className={`scroll-mt-4 overflow-x-clip border-t border-line ${sectionY}`}
+      className={`scroll-mt-4 overflow-x-clip bg-sheet ${sectionY}`}
     >
       <div className={wrap}>
         {/* Header */}
         <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div>
-            <Label>Our services</Label>
+            <Label index={index}>Our services</Label>
             <Heading id="services-heading" className={`mt-4 max-w-3xl ${h2}`}>
               Platforms, software and automation, under one <Serif>team</Serif>
             </Heading>
@@ -239,7 +239,7 @@ export function ServicesCarousel() {
                 <SwiperSlide key={s.id} className="!h-auto">
                   <Link
                     href={s.link}
-                    className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-sheet p-1.5 transition-colors duration-300 hover:border-transparent focus-visible:border-transparent ${focusRing}`}
+                    className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-canvas p-1.5 transition-colors duration-300 hover:border-transparent focus-visible:border-transparent ${focusRing}`}
                   >
                     {/* Hover colour: brand blue with soft blurred light,
                         fading in behind the card; the text turns white */}
@@ -309,7 +309,7 @@ function LogoPanel({ service }: { service: (typeof services)[number] }) {
   const logo = logoFor(service);
   const Icon = serviceIcon[service.id];
   return (
-    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[14px] bg-canvas">
+    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[14px] bg-sheet">
       <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none">
         {service.category === "salesforce" && !("logo" in service) ? (
           /* Salesforce doesn't publish per-cloud logo files, so build a

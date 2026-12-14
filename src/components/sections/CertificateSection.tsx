@@ -305,7 +305,7 @@ function CompactCert({ cert, className = "" }: { cert: Cert; className?: string 
 }
 
 /* ---------------- Main Section ---------------- */
-export function CertificationSection() {
+export function CertificationSection({ index }: { index?: string } = {}) {
   const [filter, setFilter] = useState<Filter>("all");
 
   const visible =
@@ -323,7 +323,7 @@ export function CertificationSection() {
         {/* Header */}
         <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div>
-            <Label>Certifications</Label>
+            <Label index={index}>Certifications</Label>
             <Heading id="certs-heading" className={`mt-4 max-w-3xl ${h2}`}>
               Active <Serif glow={false}>credentials</Serif> on Zoho and Salesforce
             </Heading>

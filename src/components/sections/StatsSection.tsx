@@ -10,13 +10,13 @@ import { Heading, Item, Stagger } from "../ui/motion-kit";
 /* Config labels are title case; the page uses sentence case. */
 const sentence = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
-export default function StatsSection() {
+export default function StatsSection({ index }: { index?: string } = {}) {
   return (
     <section aria-labelledby="stats-heading" className={`border-t border-line ${sectionY}`}>
       <div className={wrap}>
         <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div>
-            <Label>Our impact</Label>
+            <Label index={index}>Our impact</Label>
             <Heading id="stats-heading" className={`mt-4 ${h2}`}>
               The work, in <Serif>numbers</Serif>
             </Heading>
@@ -33,18 +33,18 @@ export default function StatsSection() {
           </div>
         </div>
 
-        <Stagger as="dl" className="mt-16 grid grid-cols-2 border-t border-line lg:mt-20 lg:grid-cols-4">
-          {siteConfig.stats.map((s, i) => (
+        {/* Hairline grid: the gaps between the cells are the lines */}
+        <Stagger
+          as="dl"
+          className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:mt-20 lg:grid-cols-4"
+        >
+          {siteConfig.stats.map((s) => (
             <Item
               key={s.label}
-              className={`flex flex-col gap-3 py-8 lg:py-10 ${
-                i % 2 === 1 ? "border-l border-line pl-6" : "pr-6"
-              } ${i > 1 ? "border-t border-line lg:border-t-0" : ""} ${
-                i === 2 ? "lg:border-l lg:pl-6" : ""
-              }`}
+              className="flex flex-col gap-4 bg-canvas p-6 md:p-8 lg:p-10"
             >
               <dt className="order-2 text-[15px] text-fg-2">{sentence(s.label)}</dt>
-              <dd className="order-1 text-6xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums lg:text-7xl">
+              <dd className="order-1 text-5xl font-medium leading-none tracking-[-0.04em] text-fg tabular-nums sm:text-6xl lg:text-7xl">
                 <CountUp value={`${s.value}${s.suffix}`} />
               </dd>
             </Item>

@@ -35,16 +35,16 @@ export default function Hero() {
         <HeroStagger>
           <Headline />
 
-          {/* Actions on the left, pitch on the right; phones stack them,
-              pitch first */}
-          <HeroItem className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
-            <p className="max-w-[40rem] text-pretty text-lg leading-8 text-fg-2 lg:order-2 lg:justify-self-end lg:text-xl lg:leading-[32px]">
+          {/* Pitch on the left, actions on the right, on one baseline;
+              phones stack them, pitch first */}
+          <HeroItem className="mt-10 grid gap-8 md:grid-cols-12 md:items-end lg:mt-12">
+            <p className="max-w-[40rem] text-pretty text-lg leading-8 text-fg-2 md:col-span-7 lg:text-xl lg:leading-[32px]">
               We help businesses streamline operations, connect systems and
               accelerate growth through Zoho and Salesforce solutions, custom
               software development, business automation and AI-powered
               applications.
             </p>
-            <div className="flex flex-wrap items-center gap-3 lg:order-1">
+            <div className="flex flex-wrap items-center gap-3 md:col-span-5 md:justify-end">
               <SwapCta href="/contact">Book a consultation</SwapCta>
               <Link href="/services" className={btnSecondary}>
                 Explore our services
@@ -54,18 +54,20 @@ export default function Hero() {
           </HeroItem>
         </HeroStagger>
 
-        {/* Two photo panels: a wide one and a narrow one side by side from
-            lg up, stacked below. Each opens from an inset clip after the
-            splash and drifts gently on scroll. */}
-        <HeroStagger className="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-6">
-          <HeroItem>
-            <Stage image={STAGE_IMAGES.services} />
-          </HeroItem>
-          <HeroItem>
-            <Stage image={STAGE_IMAGES.projects} />
-          </HeroItem>
-        </HeroStagger>
       </div>
+
+      {/* Two photo panels, nearly edge to edge with a slim gutter: a wide
+          one and a narrow one side by side from lg up, stacked below. Each
+          opens from an inset clip after the splash and drifts gently on
+          scroll. */}
+      <HeroStagger className="mt-16 grid gap-3 px-3 md:gap-4 md:px-4 lg:mt-20 lg:grid-cols-12">
+        <HeroItem className="lg:col-span-8">
+          <Stage image={STAGE_IMAGES.services} />
+        </HeroItem>
+        <HeroItem className="lg:col-span-4">
+          <Stage image={STAGE_IMAGES.projects} />
+        </HeroItem>
+      </HeroStagger>
     </section>
   );
 }
@@ -226,7 +228,7 @@ function Stage({
       }
       transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
       // The panel sets its own height, so it holds its shape with or without content
-      className="relative isolate min-h-[16rem] overflow-hidden rounded-[24px] sm:min-h-[22rem] sm:rounded-[32px] lg:min-h-[30rem]"
+      className="relative isolate min-h-[16rem] overflow-hidden rounded-[24px] sm:min-h-[22rem] sm:rounded-[32px] lg:min-h-[min(78vh,760px)]"
     >
       {/* Photo: taller than the panel so the parallax never shows an edge */}
       <motion.div

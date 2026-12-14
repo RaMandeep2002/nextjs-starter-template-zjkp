@@ -12,14 +12,14 @@ import {
 /* Client quotes, word for word (data/testimonials). The featured one is set
    large as a pull quote and lights up word by word as it scrolls through;
    the others sit in one row, divided by hairlines rather than boxed. */
-export default function Testimonials() {
+export default function Testimonials({ index }: { index?: string } = {}) {
   return (
     <section
       aria-labelledby="testimonials-heading"
       className={`border-t border-line ${sectionY}`}
     >
       <div className={wrap}>
-        <Label>Client stories</Label>
+        <Label index={index}>Client stories</Label>
         <Heading id="testimonials-heading" className={`mt-4 max-w-3xl ${h2}`}>
           In our clients&apos; own <Serif>words</Serif>
         </Heading>
@@ -44,20 +44,22 @@ export default function Testimonials() {
           </figure>
         </Rise>
 
+        {/* Hairline grid: the gaps between the cells are the lines */}
         <Stagger
           as="ul"
-          className="mt-20 grid border-t border-line lg:mt-28 md:grid-cols-3"
+          className="mt-20 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3 lg:mt-28"
         >
           {supporting.map((t, i) => (
             <Item
               as="li"
               key={t.id}
-              className={`border-line py-8 md:py-10 ${
-                i > 0 ? "border-t md:border-l md:border-t-0 md:pl-8" : ""
-              } ${i < supporting.length - 1 ? "md:pr-8" : ""}`}
+              className="bg-canvas p-7 transition-colors duration-300 hover:bg-sheet md:p-9"
             >
-              <figure className="flex h-full flex-col justify-between gap-8">
-                <blockquote className="text-pretty text-[17px] leading-[28px] text-fg">
+              <figure className="flex h-full flex-col gap-8">
+                <span aria-hidden="true" className="font-mono text-xs tabular-nums text-fg-3">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <blockquote className="flex-1 text-pretty text-[17px] leading-[28px] text-fg">
                   {t.quote}
                 </blockquote>
                 <figcaption className="flex items-center gap-3">

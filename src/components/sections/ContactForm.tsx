@@ -112,8 +112,11 @@ export function ContactForm() {
         return;
       }
       const body = await response.json().catch(() => null);
+      // Status and the server's short reason, for the browser console
+      console.error("[contact-form]", response.status, body?.error ?? "(no JSON reply)");
       setStatus(body?.code === "captcha" ? "captcha" : "error");
-    } catch {
+    } catch (error) {
+      console.error("[contact-form] Request failed:", error instanceof Error ? error.message : error);
       setStatus("error");
     }
     // That token is spent, so a retry needs a new one.

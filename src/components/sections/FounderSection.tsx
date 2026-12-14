@@ -24,7 +24,7 @@ const initials = founder.name
   .map((p) => p[0])
   .join("");
 
-export default function FounderSection() {
+export default function FounderSection({ index }: { index?: string } = {}) {
   return (
     <section aria-labelledby="founder-heading" className={`border-t border-line ${sectionY}`}>
       <div
@@ -81,7 +81,7 @@ export default function FounderSection() {
         </ClipReveal>
 
         <div>
-          <Label>Meet the founder</Label>
+          <Label index={index}>Meet the founder</Label>
           <Heading id="founder-heading" className={`mt-4 ${h2}`}>
             Technology used in practical, meaningful <Serif>ways</Serif>
           </Heading>

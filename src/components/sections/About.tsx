@@ -32,7 +32,7 @@ const steps = [
    way an engagement runs, drawn as one path. The path fills in as the page
    scrolls past it and each step's marker lights when the line reaches it;
    for reduced motion the whole path is drawn from the start. */
-export default function AboutSection() {
+export default function AboutSection({ index }: { index?: string } = {}) {
   return (
     <section
       aria-labelledby="about-heading"
@@ -42,7 +42,7 @@ export default function AboutSection() {
         {/* Heading left, pitch right, on one baseline from lg up */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <Label>About us</Label>
+            <Label index={index}>About us</Label>
             <Heading id="about-heading" className={`mt-4 max-w-3xl text-balance ${h2}`}>
               We make business technology feel <Serif>simple</Serif>
             </Heading>

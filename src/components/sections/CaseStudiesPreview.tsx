@@ -207,7 +207,7 @@ function Slide({
   );
 }
 
-export default function CaseStudiesPreview() {
+export default function CaseStudiesPreview({ index }: { index?: string } = {}) {
   const reduce = useReducedMotion();
   const desktop = useDesktop();
   const pinned = desktop && !reduce;
@@ -281,7 +281,7 @@ export default function CaseStudiesPreview() {
         <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
           <div className="grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div>
-              <Label>Our work</Label>
+              <Label index={index}>Our work</Label>
               <Heading id="work-heading" className={`mt-4 max-w-3xl ${h2}`}>
                 Projects, from problem to <Serif>result</Serif>
               </Heading>

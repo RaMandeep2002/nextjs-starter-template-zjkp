@@ -18,8 +18,9 @@ export const btnPrimary = `btn-swap inline-flex h-12 items-center gap-2 rounded-
 
 export const btnSecondary = `btn-swap inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-[15px] font-medium text-fg transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] ${focusRing}`;
 
-/* Section rhythm: 96 on mobile, 128 on desktop; one content width. */
-export const sectionY = "py-20 lg:py-28";
+/* Section rhythm: generous, editorial spacing that grows with the
+   screen; one content width. */
+export const sectionY = "py-24 md:py-32 lg:py-40";
 export const wrap = "mx-auto w-full max-w-[1600px] px-6 lg:px-8";
 
 export const h2 =
@@ -100,9 +101,24 @@ export function SwapCta({
   );
 }
 
-/** Quiet section label: sentence case, secondary text, no pill. */
-export function Label({ children }: { children: ReactNode }) {
-  return <p className="text-sm font-medium text-fg-2">{children}</p>;
+/** Section label: a brand dot, an optional mono index (the section's
+    number on the home page) and the label in sentence case. */
+export function Label({
+  children,
+  index,
+}: {
+  children: ReactNode;
+  index?: string;
+}) {
+  return (
+    <p className="flex items-center gap-3 text-sm font-medium text-fg-2">
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-brand dark:bg-brand-ink" />
+      {index && (
+        <span className="font-mono text-xs tabular-nums text-fg-3">{index}</span>
+      )}
+      <span>{children}</span>
+    </p>
+  );
 }
 
 /* Forms: one field style for every form on the site. */
