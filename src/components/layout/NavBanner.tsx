@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, X } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { BANNER_STORAGE_KEY } from "./banner";

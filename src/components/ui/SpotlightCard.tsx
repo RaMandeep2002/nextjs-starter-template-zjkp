@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { PointerEvent, ReactNode } from "react";
 
 /* A link card with a soft light that follows the pointer. The position is

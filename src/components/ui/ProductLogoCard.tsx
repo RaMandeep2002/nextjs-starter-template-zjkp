@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Curtain } from "@/components/ui/Curtain";
 import { focusRing } from "@/components/sections/home-ui";

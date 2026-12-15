@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import Image from "next/image";
 
 /* `size` sets the image height; width follows the logo's aspect ratio. */

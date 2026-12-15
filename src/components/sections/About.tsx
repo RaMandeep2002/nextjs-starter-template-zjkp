@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowUpRight } from "lucide-react";
 import { btnPrimary, focusRing, h2, Label, sectionY, Serif, wrap } from "./home-ui";
 import { ClipReveal, Heading, Item, Rise, Stagger } from "../ui/motion-kit";

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { CardIconRow, CardWatermark } from "@/components/ui/CardIcon";
 import { HeroImage, type HeroPhoto } from "@/components/ui/HeroImage";

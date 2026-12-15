@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowDown, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import FinalCta from "@/components/sections/FinalCTA";
 import { HeroItem, HeroStagger } from "@/components/Motions";

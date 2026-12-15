@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // zod/mini: same validation, a fraction of the client bundle of full "zod".
 // (The API route keeps full zod: it runs on the server.)
 import * as z from "zod/mini";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/ui/Turnstile";
 import { siteConfig } from "@/data/site-config";

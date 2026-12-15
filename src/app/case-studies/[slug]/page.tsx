@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, Info, ShieldCheck } from "lucide-react";
 import FinalCta from "@/components/sections/FinalCTA";

@@ -9,7 +9,7 @@ import {
   wrap,
 } from "@/components/sections/home-ui";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { CareerFormPreview } from "@/components/sections/CareerFormPreview";
 
 export const metadata: Metadata = {

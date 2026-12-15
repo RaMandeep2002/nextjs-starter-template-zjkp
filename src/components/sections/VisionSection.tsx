@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { CountUp } from "../Motions";
