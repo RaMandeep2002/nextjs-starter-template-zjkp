@@ -156,7 +156,7 @@ async function sendEmails(payload: Enquiry) {
     SMTP_USER,
     SMTP_PASSWORD,
     // The team inbox. Set CONTACT_TO to send enquiries somewhere else.
-    CONTACT_TO = "ramandeepsingh1511@gmail.com",
+    CONTACT_TO = siteConfig.email,
   } = process.env;
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD) {
     // Development mode: email transport is optional.
