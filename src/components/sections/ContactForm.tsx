@@ -11,6 +11,7 @@ import { Turnstile } from "@/components/ui/Turnstile";
 import { siteConfig } from "@/data/site-config";
 import { readAttribution } from "@/lib/attribution";
 import { isInternationalPhone, phoneHint } from "@/lib/phone";
+import { isWebsite } from "@/lib/website";
 import { btnPrimary, btnSecondary, fieldLabel, focusRing, inputBase } from "./home-ui";
 
 const services = [
@@ -46,10 +47,11 @@ const schema = z.object({
     z.minLength(1, "Please enter your phone number"),
     z.refine(isInternationalPhone, phoneHint),
   ),
-  company: z.string().check(
+  website: z.string().check(
     z.trim(),
-    z.minLength(2, "Please enter your company name"),
-    z.maxLength(100, "Please use a shorter name"),
+    z.minLength(1, "Please enter your company website"),
+    z.maxLength(200, "Please use a shorter address"),
+    z.refine(isWebsite, "Please enter a website address, like acme.com"),
   ),
   service: z.string().check(z.minLength(1, "Please choose a service")),
   message: z.string().check(
@@ -196,16 +198,20 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="company" label="Company name" error={errors.company?.message}>
+        <Field id="website" label="Company website" error={errors.website?.message}>
           <input
-            id="company"
-            autoComplete="organization"
-            maxLength={100}
-            placeholder="Acme Ltd"
-            aria-invalid={!!errors.company}
-            aria-describedby={errors.company ? "company-error" : undefined}
+            id="website"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={200}
+            placeholder="acme.com"
+            aria-invalid={!!errors.website}
+            aria-describedby={errors.website ? "website-error" : undefined}
             className={inputBase}
-            {...register("company")}
+            {...register("website")}
           />
         </Field>
 

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { siteConfig } from "@/data/site-config";
 import { isInternationalPhone, toE164 } from "@/lib/phone";
 import { verifyCaptcha } from "@/lib/turnstile";
+import { isWebsite } from "@/lib/website";
 import { submitLead } from "@/lib/zoho-lead";
 
 const tag = z.string().trim().max(300).optional();
@@ -13,7 +14,7 @@ const contactSchema = z.object({
   email: z.string().trim().max(100).email(),
   // Same rule as the form (src/lib/phone.ts), stored as +<digits>
   phone: z.string().trim().refine(isInternationalPhone).transform(toE164),
-  company: z.string().trim().min(2).max(100),
+  website: z.string().trim().min(1).max(200).refine(isWebsite),
   service: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(2000),
   /* Campaign tags and pages from the visit (src/lib/attribution.ts).
@@ -173,7 +174,7 @@ async function sendEmails(payload: Enquiry) {
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
     `Phone: ${payload.phone}`,
-    `Company: ${payload.company}`,
+    `Website: ${payload.website}`,
     `Service: ${payload.service}`,
     "",
     payload.message,
@@ -186,7 +187,7 @@ async function sendEmails(payload: Enquiry) {
     <tr><td style="padding:6px 0;color:#6b7280;width:90px;">Name</td><td style="padding:6px 0;">${escapeHtml(payload.name)}</td></tr>
     <tr><td style="padding:6px 0;color:#6b7280;">Email</td><td style="padding:6px 0;"><a href="mailto:${escapeHtml(payload.email)}" style="color:#2563eb;text-decoration:none;">${escapeHtml(payload.email)}</a></td></tr>
     <tr><td style="padding:6px 0;color:#6b7280;">Phone</td><td style="padding:6px 0;"><a href="tel:${escapeHtml(payload.phone)}" style="color:#2563eb;text-decoration:none;">${escapeHtml(payload.phone)}</a></td></tr>
-    <tr><td style="padding:6px 0;color:#6b7280;">Company</td><td style="padding:6px 0;">${escapeHtml(payload.company)}</td></tr>
+    <tr><td style="padding:6px 0;color:#6b7280;">Website</td><td style="padding:6px 0;">${escapeHtml(payload.website)}</td></tr>
     <tr><td style="padding:6px 0;color:#6b7280;">Service</td><td style="padding:6px 0;">${escapeHtml(payload.service)}</td></tr>
   </table>
 
@@ -225,7 +226,7 @@ async function sendEmails(payload: Enquiry) {
       from: SMTP_USER,
       to: CONTACT_TO,
       replyTo: payload.email,
-      subject: `New enquiry from ${payload.name} (${payload.company}): ${payload.service}`,
+      subject: `New enquiry from ${payload.name} (${payload.website}): ${payload.service}`,
       text: enquiryText,
       html: enquiryHtml,
     }),
