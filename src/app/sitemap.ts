@@ -3,6 +3,9 @@ import { siteConfig } from "@/data/site-config";
 import { services, supportServices } from "@/data/services";
 import { projects } from "@/data/projects";
 
+// Built once at build time; required for the static build (output: "export")
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
   const now = new Date();

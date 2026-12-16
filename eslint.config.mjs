@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Compiled output and installs of the Catalyst contact function
+    "catalyst/**/dist/**",
+    "catalyst/**/node_modules/**",
   ]),
 ]);
 

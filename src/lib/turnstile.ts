@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/site-config";
+import { siteConfig } from "../data/site-config";
 
 /**
  * Server-side check of a Cloudflare Turnstile token.

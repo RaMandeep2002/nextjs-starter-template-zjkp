@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "name": "contact",
+    "type": "advancedio",
+    "stack": "node20",
+    "env_variables": {
+      "CORS_ORIGINS": "https://nextjs-starter-templ-dythoqgr.onslate.in,https://srgdigiworld.com,https://www.srgdigiworld.com,http://localhost:3000,http://127.0.0.1:3000"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

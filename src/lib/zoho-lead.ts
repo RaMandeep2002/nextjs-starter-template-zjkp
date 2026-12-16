@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { websiteName, websiteUrl } from "./website";
 
 /**
  * Creates a Lead in Zoho CRM from a contact form enquiry.
@@ -18,7 +19,8 @@ const leadSchema = z.object({
   email: z.string().trim().max(100).pipe(z.email()),
   /** Already checked and normalised to +<digits> by /api/contact. */
   phone: z.string().trim().min(7).max(100),
-  company: z.string().trim().min(1).max(100),
+  /** The visitor's website, already checked by /api/contact. */
+  website: z.string().trim().min(1).max(200),
   service: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(2000),
   attribution: z
@@ -154,7 +156,9 @@ function toRecord(lead: Lead, config: Config) {
     ...(config.layoutId ? { Layout: { id: config.layoutId } } : {}),
     ...(firstName ? { First_Name: firstName.slice(0, 40) } : {}),
     Last_Name: lastName.slice(0, 80),
-    Company: lead.company.slice(0, 100),
+    // No company name is asked for: the website stands in for it
+    Company: websiteName(lead.website).slice(0, 100),
+    Website: websiteUrl(lead.website).slice(0, 255),
     Email: lead.email,
     ...(phoneOk ? { Phone: lead.phone } : {}),
     // Lead_Source: config.leadSource,

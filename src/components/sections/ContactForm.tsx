@@ -8,10 +8,15 @@ import * as z from "zod/mini";
 import Link from "@/components/ui/Link";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/ui/Turnstile";
-import { siteConfig } from "@/data/site-config";
 import { readAttribution } from "@/lib/attribution";
 import { isInternationalPhone, phoneHint } from "@/lib/phone";
+import { isWebsite } from "@/lib/website";
 import { btnPrimary, btnSecondary, fieldLabel, focusRing, inputBase } from "./home-ui";
+
+/* Where enquiries are sent. The default build has its own /api/contact route;
+   the static build (npm run build:static) has no server, so it posts to the
+   Catalyst function set in NEXT_PUBLIC_CONTACT_URL at build time. */
+const CONTACT_URL = process.env.NEXT_PUBLIC_CONTACT_URL || "/api/contact";
 
 const services = [
   "Zoho",
@@ -46,10 +51,11 @@ const schema = z.object({
     z.minLength(1, "Please enter your phone number"),
     z.refine(isInternationalPhone, phoneHint),
   ),
-  company: z.string().check(
+  website: z.string().check(
     z.trim(),
-    z.minLength(2, "Please enter your company name"),
-    z.maxLength(100, "Please use a shorter name"),
+    z.minLength(1, "Please enter your company website"),
+    z.maxLength(200, "Please use a shorter address"),
+    z.refine(isWebsite, "Please enter a website address, like acme.com"),
   ),
   service: z.string().check(z.minLength(1, "Please choose a service")),
   message: z.string().check(
@@ -100,9 +106,16 @@ export function ContactForm() {
   const onSubmit = async (data: FormData) => {
     setStatus("idle");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(CONTACT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Cross-site (the Catalyst function): sent as text/plain, a "simple"
+           request, so the browser skips the CORS preflight that Catalyst's
+           gateway answers without CORS headers. The body is JSON either way. */
+        headers: {
+          "Content-Type": CONTACT_URL.startsWith("/")
+            ? "application/json"
+            : "text/plain;charset=UTF-8",
+        },
         body: JSON.stringify({ ...data, attribution: readAttribution() }),
       });
       if (response.ok) {
@@ -196,16 +209,20 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="company" label="Company name" error={errors.company?.message}>
+        <Field id="website" label="Company website" error={errors.website?.message}>
           <input
-            id="company"
-            autoComplete="organization"
-            maxLength={100}
-            placeholder="Acme Ltd"
-            aria-invalid={!!errors.company}
-            aria-describedby={errors.company ? "company-error" : undefined}
+            id="website"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={200}
+            placeholder="acme.com"
+            aria-invalid={!!errors.website}
+            aria-describedby={errors.website ? "website-error" : undefined}
             className={inputBase}
-            {...register("company")}
+            {...register("website")}
           />
         </Field>
 
@@ -294,21 +311,17 @@ export function ContactForm() {
         </p>
       )}
 
-      {status === "error" && (
+      {/* {status === "error" && (
         <p
           role="alert"
           className="mt-6 flex items-start gap-3 rounded-[10px] border border-red-500/30 p-4 text-sm text-red-700 dark:text-red-300"
         >
           <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
           <span>
-            We couldn&apos;t send your message. Please try again, or email us at{" "}
-            <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-2">
-              {siteConfig.email}
-            </a>
-            .
+            We couldn&apos;t send your message. Please try again.
           </span>
         </p>
-      )}
+      )} */}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-sm leading-[20px] text-fg-3">

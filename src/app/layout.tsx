@@ -16,7 +16,6 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import { SalesIQ } from "@/components/layout/SalesIQ";
 import { AttributionCapture } from "@/components/layout/AttributionCapture";
 import { bodyfonts2, headingfonts2, monofont, serifdisplay } from "./fonts";
-import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -91,7 +90,9 @@ export default function RootLayout({
         </Script>
 
         <ThemeProvider>
-          <Analytics />
+          {/* No Vercel <Analytics />: it only records on Vercel hosting. On Slate
+              its script request missed, and each miss ran the server function
+              to render the 404 page (about 2.8 s per page view). */}
           <AttributionCapture />
           <SplashScreen />
           {/* <CustomCursor /> */}
