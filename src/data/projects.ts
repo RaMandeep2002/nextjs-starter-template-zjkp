@@ -110,6 +110,10 @@ export type CaseStudy = ProjectBase & {
     outcomes: boolean;
     quote: boolean;
   };
+  /** Date (YYYY-MM-DD) the client agreed in writing to publication. With
+      approvals.name the page shows "Published with permission from <client>".
+      Leave out until it is confirmed; our own projects don't need it. */
+  approvedOn?: string;
   logo?: string;
   image?: { src: string; alt: string };
   /** Public address of the finished site. Shown only with approvals.name. */
@@ -153,6 +157,8 @@ export const projects: Project[] = [
       outcomes: true,
       quote: false,
     },
+    // Written approval from Agrim confirmed by the team on 2026-12-17.
+    approvedOn: "2026-12-17",
     logo: "/assets/clients/agrim.png",
     title:
       "How Agrim transformed high-volume agricultural order management with an integrated Zoho ecosystem",
@@ -162,10 +168,10 @@ export const projects: Project[] = [
       "Agrim needed a scalable way to manage a large and growing network of customers and vendors while processing high volumes of agricultural product orders. Manual checks, fulfilment coordination, vendor dependency and support work created friction and made scaling difficult. We built a customised Zoho ecosystem around the complete order lifecycle, combining Zoho CRM, Creator, Books, Flow, Analytics and Desk with custom Deluge logic, APIs and interfaces. A complex, manually coordinated operation became an automated lifecycle spanning customer and vendor KYC, quotations, payments, inventory and fulfilment, vendor operations, invoicing, transport, compliance and support.",
     takeaways: [
       "Nearly 90% reduction in manual effort through automation",
-      "Approximately 2X business growth",
+      "Approximately 2X revenue growth",
       "2–3X improvement in daily order-processing capacity",
-      "Nearly 2X growth in platform user adoption",
-      "Up to 1.8X improvement in support ticket-handling capacity",
+      "Platform users grew from 500 to 900",
+      "70 to 80% more support tickets handled",
       "Expanded warehouse and distribution operations",
       "Approximately 80% of relevant workflows and functions automated"
     ],
@@ -192,7 +198,7 @@ export const projects: Project[] = [
       { metric: "Ticket-handling capacity", result: "70 to 80% higher" },
       { metric: "Orders per day", result: "2–3X increase in processing capacity" },
       { metric: "Peak orders per day", result: "10X" },
-      { metric: "Users", result: "500 to 900" },
+      { metric: "Platform users", result: "From 500 to 900" },
       // { metric: "Additional warehouses supported", result: "10 to 12" },
     ],
     duration: "5 to 6 months",
@@ -363,6 +369,7 @@ export const projects: Project[] = [
       outcomes: true,
       quote: false,
     },
+    approvedOn: "2026-12-09",
     logo: "/assets/clients/ignite-volleyball.png",
     title:
       "How IGNITE transformed its volleyball tryout and team selection process with a unified Zoho ecosystem",
@@ -396,7 +403,7 @@ export const projects: Project[] = [
       { metric: "Initial implementation", result: "1 to 2 months" },
     ],
     businessValue:
-      "IGNITE has turned its tryout operations from a stressful administrative hurdle into a data-driven process. Coaches evaluate athletes in real time with the Creator Skill Matrix, which produces a ranked dashboard for swift, objective team assignments. When a team is assigned in Creator, the deal in CRM updates immediately and parents get an automatic status update.",
+      "IGNITE has turned its tryout operations from a stressful administrative hurdle into a data-driven process. Coaches evaluate athletes in real time with the Creator Skill Matrix, which produces a ranked dashboard for swift, objective team assignments. When a team is assigned in Creator, the athlete's CRM record updates immediately and parents get an automatic status update.",
     duration: "1 to 2 months",
     stack: [
       "Zoho CRM",
@@ -404,7 +411,6 @@ export const projects: Project[] = [
       "Zoho Forms",
       "Zoho Flow",
       "Zoho Voice",
-      "Zoho Desk",
       "Google Sheets",
     ],
     flow: [
@@ -465,7 +471,6 @@ export const projects: Project[] = [
         "Numbering and weighted ranking logic that stays accurate when tryout settings change",
         "Results fast enough for organisers to choose teams during the session",
         "Migrating historical athlete records and linking each one to the right parent profile",
-        "Connecting Zoho Desk and Zoho Sites without disrupting the club's public-facing operations",
       ],
       aftercare:
         "The rollout was planned around the club's annual tryout cycle, so the live-event workflow had to be fast, reliable and simple for coaches from day one.",
@@ -517,13 +522,13 @@ export const projects: Project[] = [
     category: "Zoho",
     projectName: "Manufacturing ERP",
     profile: {
-      client: "Relemac Cables",
+      client: "Relemac Technologies",
       industry: "Cable manufacturing",
       anonymised: "An Indian cable manufacturer",
-      location: "Pan India",
+      location: "Across India",
       facts: [
         { label: "Industry", value: "Cable manufacturing" },
-        { label: "Geography", value: "Pan India" },
+        { label: "Geography", value: "Across India" },
         { label: "Company size", value: "About 500 employees" },
         { label: "Operations", value: "2 branches and warehouses" },
         { label: "Product portfolio", value: "100+ customised SKUs" },
@@ -537,13 +542,15 @@ export const projects: Project[] = [
       outcomes: true,
       quote: false,
     },
+    // Written approval from Relemac confirmed by the team on 2026-12-17.
+    approvedOn: "2026-12-17",
     logo: "/assets/clients/relemac-technologies.png",
     title:
-      "How Relemac Cables built a centralised manufacturing ERP on Zoho Creator",
+      "How Relemac Technologies built a centralised manufacturing ERP on Zoho Creator",
     summary:
       "An existing Creator app extended into a complete ERP for custom wire manufacturing, connecting sales, procurement, production, inventory, quality and dispatch, with accounts kept in Busy.",
     overview:
-      "Relemac Cables needed to extend an existing Zoho Creator application into a complete ERP for its customised wire-manufacturing operations. The goal was to connect sales with procurement, production, inventory, quality, dispatch and asset management, while reducing reliance on paper records and manual coordination. We enhanced the existing Creator environment into a customised manufacturing ERP. Creator was the core platform because Relemac's team already knew it and was comfortable with the existing app, and the solution was then integrated with Busy accounting software to connect operations and finance.",
+      "Relemac Technologies needed to extend an existing Zoho Creator application into a complete ERP for its customised wire-manufacturing operations. The goal was to connect sales with procurement, production, inventory, quality, dispatch and asset management, while reducing reliance on paper records and manual coordination. We enhanced the existing Creator environment into a customised manufacturing ERP. Creator was the core platform because Relemac's team already knew it and was comfortable with the existing app, and the solution was then integrated with Busy accounting software to connect operations and finance.",
     takeaways: [
       "An end-to-end ERP on Zoho Creator for customised wire manufacturing",
       "Sales, procurement, production and dispatch brought into one connected flow",
@@ -554,7 +561,7 @@ export const projects: Project[] = [
       "Integration with Busy accounting to connect operational and financial data",
     ],
     executive: {
-      text: "Relemac Cables is a Pan-India cable manufacturer specialising in customised wire products made to customer-specific requirements. It serves government departments as an approved vendor, as well as major enterprise customers and other established organisations. Each customer requirement can involve different specifications, quantities and production needs, so accurate coordination between sales, procurement, production, inventory, quality and dispatch matters. The ERP had to reflect how the company actually manufactures rather than force it into a generic structure.",
+      text: "Relemac Technologies is a pan-India cable manufacturer specialising in customised wire products made to customer-specific requirements. Its customers include government departments, major enterprises and other established organisations. Each customer requirement can involve different specifications, quantities and production needs, so accurate coordination between sales, procurement, production, inventory, quality and dispatch matters. The ERP had to reflect how the company actually manufactures rather than force it into a generic structure.",
     },
     challenges: [
       "Leads were managed by hand, with inconsistent follow-up and little view of pending opportunities",
@@ -568,7 +575,7 @@ export const projects: Project[] = [
       "Accounting and operational records were kept separately, adding manual work",
     ],
     businessValue:
-      "The ERP has given Relemac Cables more control, transparency and traceability across its manufacturing lifecycle. By replacing fragmented manual processes with a centralised, customisable platform, the business can spot operational gaps earlier, coordinate teams better and reduce the risk of avoidable time and financial losses.",
+      "The ERP has given Relemac Technologies more control, transparency and traceability across its manufacturing lifecycle. By replacing fragmented manual processes with a centralised, customisable platform, the business can spot operational gaps earlier, coordinate teams better and reduce the risk of avoidable time and financial losses.",
     duration: "4 to 5 months",
     stack: ["Zoho Creator", "Zoho WorkDrive", "WhatsApp", "Busy accounting"],
     flow: [
@@ -672,7 +679,7 @@ export const projects: Project[] = [
       "Management sees pending activities, exceptions and bottlenecks",
       "Tool repairs are tracked from dispatch to the repair vendor and back",
       "Automated notifications keep customers and internal teams informed",
-      "Operational data syncs with Busy, so nothing is entered twice",
+      "Operational data syncs with Busy, with far less double entry",
     ],
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
@@ -850,10 +857,12 @@ export const projects: Project[] = [
       outcomes: true,
       quote: false,
     },
+    // Written approval from GCIA confirmed by the team on 2026-12-17.
+    approvedOn: "2026-12-17",
     title:
       "How Great Cheer America Inc. (GCIA) streamlined its export operations with Zoho Creator and Zoho Books",
     summary:
-      "An operational layer in Zoho Creator, connected to Zoho Books, that moves purchase orders, container bookings, ITN filing and packing lists out of spreadsheets and into one system.",
+      "An operational layer in Zoho Creator, connected to Zoho Books, that moves purchase orders, container bookings, ITN (Internal Transaction Number) filing and packing lists out of spreadsheets and into one system.",
     overview:
       "GCIA runs an export business that buys commodities from U.S. suppliers and resells them to overseas buyers. Purchase orders, bookings, container details, ITN filing, packing lists, customs tracking, invoices, bills and payments each sat at a different stage of the process, and GCIA needed one streamlined system for the whole flow. Zoho Creator became the operational layer, and Zoho Books stayed the financial system of record. The two are integrated, so export operations flow into financial management.",
     takeaways: [
@@ -868,7 +877,7 @@ export const projects: Project[] = [
       steps: [
         "A sale is agreed and a purchase order goes to the supplier",
         "A container is booked and the supplier loads it",
-        "GCIA files export compliance documents, including the ITN, before a hard deadline",
+        "GCIA files export compliance documents before a hard deadline, including the ITN: the Internal Transaction Number the U.S. Automated Export System issues once export data is filed",
         "GCIA tracks the shipment and invoices the overseas customer once it reaches port",
         "GCIA checks and pays for the customs release documents and sends them to the customer",
         "The supplier is paid; GCIA finances the deal in the middle for most of the process",
@@ -896,7 +905,7 @@ export const projects: Project[] = [
     situation:
       "Before the project, GCIA ran its export process on a mix of Zoho Books, spreadsheets, Excel and Dropbox. Shipment information was logged in several places and tied together by hand. Time-critical steps, such as ITN filing and customs checks, depended on staff remembering deadlines and checking shipping line websites.",
     solution:
-      "Zoho Creator runs the operations and Zoho Books keeps the finances, with records handing off between them when a shipment reaches port. Purchase orders, bills, vendors, customers and items sync from Books, so nothing is typed twice, and bookings, ITN records and tasks are created automatically.",
+      "Zoho Creator runs the operations and Zoho Books keeps the finances, with records handing off between them when a shipment reaches port. Purchase orders, bills, vendors, customers and items sync from Books through custom Deluge scripts that call the Zoho Books API, so they no longer have to be typed in twice, and bookings, ITN records and tasks are created automatically.",
     approach: {
       intro:
         "We walked through the export process end to end, from the sale to the supplier payment, and documented every spreadsheet and tracker involved: what it held, which fields mattered and how the team wanted it to work. That showed a clear split.",
@@ -905,7 +914,7 @@ export const projects: Project[] = [
         "Finance from port arrival onwards: invoices, bills and payments, already handled in Zoho Books",
       ],
       finding:
-        "We also reviewed the dashboard layouts the team liked, agreed which steps would stay manual, and assessed whether ITN data could come straight from the shipping lines through an API, webhook or EDI.",
+        "We also reviewed the dashboard layouts the team liked, agreed which steps would stay manual, and assessed whether ITN data could come straight from the shipping lines through an API, webhook or EDI. For now it stays a manual entry: staff record it in Creator, which tracks each deadline and sends notifications.",
     },
     roles: [
       {
@@ -914,7 +923,7 @@ export const projects: Project[] = [
       },
       {
         name: "Zoho Books",
-        role: "The financial system of record for purchase orders, bills and invoices, synced with Creator",
+        role: "The financial system of record for purchase orders, bills and invoices, synced with Creator through Deluge and the Books API",
       },
     ],
     delivery: {
@@ -973,10 +982,10 @@ export const projects: Project[] = [
       location: "50+ countries",
       facts: [
         { label: "Countries", value: "50+" },
-        { label: "Offices", value: "12" },
+        { label: "Splendid offices worldwide", value: "12" },
         { label: "Warehouses", value: "25+ across five continents" },
         { label: "Experience", value: "15 years" },
-        { label: "Products delivered", value: "150 million+ a year" },
+        { label: "Units shipped a year", value: "150 million+" },
         {
           label: "Zoho products",
           value: "Zoho Creator, Zoho Inventory, Zoho Desk",
@@ -990,6 +999,8 @@ export const projects: Project[] = [
       outcomes: true,
       quote: false,
     },
+    // Written approval from Splendid confirmed by the team on 2026-12-17.
+    approvedOn: "2026-12-17",
     logo: "/assets/clients/splendid-group.png",
     title:
       "A centralised vendor portal with Zoho Creator, Zoho Inventory and Zoho Desk",
@@ -1005,10 +1016,10 @@ export const projects: Project[] = [
       "Shipment-status gap: vendors couldn't see the status of shipments for the materials they supplied",
       "Fragmented experience: vendors needed one portal instead of several organisation-specific systems",
       "Manual admin risk: new vendors had to get portal access with the right permissions without extra manual work",
-      "Support management: issues needed sorting by location and assigning to the right agents",
+      "Support management: tickets needed categorising by location and assigning to the right agents",
     ],
     businessValue:
-      "Vendors get the visibility they need without Splendid adding a parallel inventory process or more manual administration. Zoho Inventory stays the single source for inventory, and support issues are categorised by location and routed to the right agents.",
+      "Vendors get the visibility they need without Splendid adding a parallel inventory process or more manual administration. Zoho Inventory stays the single source for inventory, and support tickets are categorised by location and assigned to the right agents.",
     duration: "About 1 month",
     stack: ["Zoho Creator", "Zoho Inventory", "Zoho Desk", "Deluge"],
     flow: [
@@ -1016,14 +1027,14 @@ export const projects: Project[] = [
         name: "Zoho Inventory",
         does: "Stock, orders and shipments per organisation",
       },
-      { name: "Deluge sync", does: "On a schedule and on every change" },
+      { name: "Deluge sync", does: "On a schedule and when relevant records change" },
       { name: "Vendor portal", does: "One dashboard across organisations" },
-      { name: "Zoho Desk", does: "Tickets routed by location" },
+      { name: "Zoho Desk", does: "Tickets categorised and assigned by location" },
     ],
     situation:
       "Splendid's Zoho Inventory setup worked as intended for the internal team. The gap was not inventory management itself but external visibility: vendors needed more than the standard vendor portal offers, and Splendid also needed structured support management.",
     solution:
-      "We extended the existing Zoho Inventory setup rather than replacing any of it. Every relevant Inventory organisation connects to one Zoho Creator app, which becomes the vendor-facing portal, kept current by custom Deluge sync on a schedule and whenever Inventory changes. Zoho Desk sits alongside for ticketing. The hard part was combining data from separate organisations while keeping the context needed to show each vendor the right records.",
+      "We extended the existing Zoho Inventory setup rather than replacing any of it. Every relevant Inventory organisation connects to one Zoho Creator app, which becomes the vendor-facing portal, kept current by custom Deluge sync on a schedule and whenever a relevant record changes in Inventory. Zoho Desk sits alongside for ticketing. The hard part was combining data from separate organisations while keeping the context needed to show each vendor the right records.",
     approach: {
       intro:
         "Over several discussions we mapped the vendor journey: what vendors needed to see, and how that information changes in Zoho Inventory. The question was how to show data from several Inventory organisations without duplicating any inventory process. The portal had to:",
@@ -1048,7 +1059,7 @@ export const projects: Project[] = [
       },
       {
         name: "Zoho Desk",
-        role: "Support tickets, sorted by location and assigned to the right agents",
+        role: "Support tickets, categorised by location and assigned to the right agents",
       },
     ],
     delivery: {
@@ -1073,8 +1084,8 @@ export const projects: Project[] = [
         text: "A self-service sign-up page designed to match the company's website.",
       },
       {
-        title: "One dashboard, every organisation",
-        text: "Vendors see information from all organisations on one screen and can switch between them.",
+        title: "One dashboard across organisations",
+        text: "Each vendor sees its own records from every organisation it supplies on one screen, and can switch between them.",
       },
       {
         title: "Stock, orders and shipments",
@@ -1097,9 +1108,9 @@ export const projects: Project[] = [
       "Vendors see relevant stock across multiple organisations from one portal",
       "Item, purchase order and shipment information without switching systems",
       "Shipment visibility shows vendors how their materials are moving",
-      "Data syncs from Zoho Inventory on a schedule and whenever it changes",
+      "Data syncs from Zoho Inventory on a schedule and whenever a relevant record changes",
       "Vendor onboarding is automated through self-signup, invitations and permissions",
-      "Zoho Desk gives Splendid structured ticketing, categorisation and agent assignment",
+      "Zoho Desk tickets are categorised by location and assigned to the right agents",
     ],
     service: { label: "Zoho Creator", href: "/zoho/zoho-creator" },
   },
@@ -1112,7 +1123,7 @@ export const projects: Project[] = [
     /* Our own project, so every item is ours to publish. */
     profile: {
       client: "SRG Digi World",
-      industry: "Zoho and Salesforce consultancy",
+      industry: "Technology consultancy",
       anonymised: "A technology consultancy",
     },
     approvals: {
@@ -1170,13 +1181,17 @@ export const projects: Project[] = [
         text: "Zoho SalesIQ runs the conversation behind our own chat button, which mirrors the status and unread count set in SalesIQ.",
       },
       {
+        title: "Page testing with PageSense",
+        text: "Zoho PageSense runs on every page to show how visitors use the site and to test changes to pages before we keep them.",
+      },
+      {
         title: "Built for speed and search",
         text: "Prerendered service pages, modern image formats, a generated sitemap and structured data for the business.",
       },
     ],
     changes: [
       "A website enquiry can become a CRM lead without manual entry",
-      "Chat, testing and lead data stay within one Zoho setup",
+      "Live chat (SalesIQ), page testing (PageSense) and leads (CRM) all run in the Zoho account the team already uses",
       "Service pages are added from a data file, with no new layout work",
     ],
     service: { label: "Website development", href: "/website-development" },

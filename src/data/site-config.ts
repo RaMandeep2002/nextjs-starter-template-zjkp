@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "SRG DIGI WORLD",
+  name: "SRG Digi World",
   shortName: "SRG",
   url: "https://srgdigiworld.com",
   description:

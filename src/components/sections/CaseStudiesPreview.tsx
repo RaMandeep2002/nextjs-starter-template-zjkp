@@ -115,11 +115,12 @@ export default function CaseStudiesPreview() {
           </div>
           <div className="lg:justify-self-end">
             <p className="max-w-md text-lg leading-[30px] text-fg-2">
-              Finished client projects, published with each client&apos;s
-              permission: the problem, what we built and what changed.
+              A selection of the projects we&apos;ve delivered, published with
+              each client&apos;s permission: the problem, what we built and
+              what changed.
             </p>
             <Link href="/case-studies" className={`mt-8 ${btnSecondary}`}>
-              View all projects
+              View all case studies
               <ArrowUpRight size={16} strokeWidth={1.75} />
             </Link>
           </div>

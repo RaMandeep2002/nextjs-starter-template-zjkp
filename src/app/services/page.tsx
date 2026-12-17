@@ -94,18 +94,8 @@ const serviceLines: ServiceLine[] = [
       "We implement, customise and connect the Zoho apps you need, plus the integrations that tie them to the rest of your stack.",
     benefit:
       "One connected platform, less manual work and reports you can trust.",
-    includes: [
-      "CRM",
-      "Creator",
-      "Books",
-      "Analytics",
-      "Desk",
-      "Projects",
-      "Flow",
-      "Inventory",
-      "Catalyst",
-      "Integrations",
-    ],
+    /* Only the Zoho apps with their own product page below. */
+    includes: ["One", "CRM", "Creator", "Books", "Analytics", "Catalyst"],
   },
   {
     title: "Salesforce Solutions",

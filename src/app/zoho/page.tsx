@@ -420,7 +420,7 @@ export default function ZohoPage() {
             </ul>
 
             {/* Applications without their own page yet */}
-            <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-line bg-sheet px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            {/* <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-line bg-sheet px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[15px] font-medium text-fg">
                 Also configured as part of your Zoho setup
               </p>
@@ -434,7 +434,7 @@ export default function ZohoPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
           </div>
         </section>
       </Reveal>

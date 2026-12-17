@@ -28,8 +28,32 @@ const STEP_MS = 90;
 export const metadata: Metadata = {
   title: "Case studies and projects",
   description:
-    "Zoho, Salesforce and website case studies from SRG Digi World, published with each client's permission.",
+    "Zoho and website case studies from SRG Digi World, published with each client's permission.",
+  keywords: [
+    "Zoho case studies",
+    "Zoho Creator projects",
+    "Zoho CRM implementation",
+    "Zoho Catalyst",
+    "website case study",
+    "SRG Digi World",
+  ],
   alternates: { canonical: "/case-studies" },
+  // Replaces the root layout's sharing tags (they describe the home page).
+  openGraph: {
+    title: "Case studies and projects | SRG Digi World",
+    description:
+      "Zoho and website case studies from SRG Digi World, published with each client's permission.",
+    url: "/case-studies",
+    siteName: "SRG Digi World",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Case studies and projects | SRG Digi World",
+    description:
+      "Zoho and website case studies from SRG Digi World, published with each client's permission.",
+  },
 };
 
 export default function CaseStudiesPage() {

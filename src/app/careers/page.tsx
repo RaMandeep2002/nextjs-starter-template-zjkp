@@ -10,7 +10,7 @@ import {
 } from "@/components/sections/home-ui";
 import Image from "next/image";
 import Link from "@/components/ui/Link";
-import { CareerFormPreview } from "@/components/sections/CareerFormPreview";
+// import { CareerFormPreview } from "@/components/sections/CareerFormPreview";
 
 export const metadata: Metadata = {
   // The root layout's template appends the site name.
@@ -116,7 +116,7 @@ export default function CareersPage() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0"
           />
-          <ul className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2 sm:inset-x-6 sm:bottom-6">
+          {/* <ul className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2 sm:inset-x-6 sm:bottom-6">
             {[
               "Chandigarh, India",
               "Hybrid and remote",
@@ -129,12 +129,12 @@ export default function CareersPage() {
                 {t}
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
       </section>
 
       {/* =====================================================
-          2. WHY JOIN US
+          2. WHY JOIN US  
       ===================================================== */}
       <section className={sectionY}>
         <div className={wrap}>
@@ -244,9 +244,6 @@ export default function CareersPage() {
               live one. Remove whichever design you don't keep. */}
           {/* <CareerFormPreview /> */}
 
-          <p className="mx-auto mt-16 max-w-[760px] text-sm font-medium text-fg-3 lg:mt-20">
-            Current form (Zoho Creator embed)
-          </p>
 
           {/* Zoho Creator form: submissions go straight into the recruitment app.
               The form draws its own white background, so the card stays white

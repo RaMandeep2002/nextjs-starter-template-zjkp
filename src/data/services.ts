@@ -77,12 +77,12 @@ export const services: Service[] = [
         icon: Cloud,
       },
       {
-        title: "Centralized management and administration ",
+        title: "Centralised management and administration ",
         text: "Zoho One provides a unified platform for all your operations, activities, and employees and helps you run your business just the way you want. ",
         icon: Bot,
       },
       {
-        title: "Scalable and customizable solutions ",
+        title: "Ready-made reports and dashboards",
         text: "With Zoho One, your business data is automatically structured, blended, and displayed in pre-built reports and dashboards ",
         icon: BarChart3,
       },
@@ -100,23 +100,23 @@ export const services: Service[] = [
     process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start with a discovery session to map your departments, the tools each team uses today and where work is handed from one team to another.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We review your current apps, data and licences to decide which Zoho One apps replace them, what to migrate and what needs connecting.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We roll out the highest-impact apps first, setting up users, roles and single sign-on in the admin console and connecting the apps so data flows between them.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We train each department on the apps it will use, and show your admins how to manage users, permissions and security from one console.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We move teams over in planned stages and retire the old tools, then stay close to add apps and refine workflows as the business grows.",
       },
     ],
     faqs: sharedFaqs,
@@ -131,7 +131,7 @@ export const services: Service[] = [
     description:
       "Give your sales team a clearer pipeline, better context, and more time for the conversations that matter.",
     overview:
-      "Zoho CRM is a cloud-based customer relationship management software that helps businesses manage their sales, marketing, and customer support activities. It helps you harness the power of omni-channel presence, segmentation, KPIs, predictive intelligence, and more to deliver personalized experiences to your customers.",
+      "Zoho CRM is a cloud-based customer relationship management software that helps businesses manage their sales, marketing, and customer support activities. It helps you harness the power of omni-channel presence, segmentation, KPIs, predictive intelligence, and more to deliver personalised experiences to your customers.",
     features: [
       {
         title: "Pipeline clarity",
@@ -160,11 +160,11 @@ export const services: Service[] = [
         text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
       },
       {
-        title: "Analyze",
+        title: "Analyse",
         text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
       },
       {
-        title: "Prioritize and Develop",
+        title: "Prioritise and Develop",
         text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
       },
       {
@@ -172,7 +172,7 @@ export const services: Service[] = [
         text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
       },
       {
-        title: "Develop",
+        title: "Deploy",
         text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
       },
     ],
@@ -192,7 +192,7 @@ export const services: Service[] = [
     features: [
       {
         title: "Purpose-built apps",
-        text: "Digitize the processes that make your business different.",
+        text: "Digitise the processes that make your business different.",
         icon: Code2,
       },
       {
@@ -214,23 +214,23 @@ export const services: Service[] = [
     process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start by walking through the process you want to replace: the spreadsheets, forms and approvals involved, and the people who touch each step.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We map your data into tables and relationships, define user roles and approval rules, and list the systems the app needs to connect to.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We build the core app first in short cycles, with forms, workflows, reports and portals, and show you working versions as we go.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We train your users on their day-to-day tasks, and your admins on managing records, permissions and small changes themselves.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We migrate your existing data and publish the app to web and mobile, then keep improving it as your process changes.",
       },
     ],
     faqs: sharedFaqs,
@@ -245,7 +245,7 @@ export const services: Service[] = [
     description:
       "Turn scattered data into the sharp, visual insight your teams need to move with intent.",
     overview:
-      "Zoho Analytics allows you to gather, analyze, and visualize your data and enables you to make informed decisions and gain a competitive edge by leveraging the full potential of their data. You can track key business metrics, see longtime trends, identify outliers and predict the future.",
+      "Zoho Analytics allows you to gather, analyse, and visualise your data and enables you to make informed decisions and gain a competitive edge by leveraging the full potential of their data. You can track key business metrics, see long-term trends, identify outliers and predict the future.",
     features: [
       {
         title: "Live dashboards",
@@ -271,23 +271,23 @@ export const services: Service[] = [
     process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start with the decisions your leaders need to make and the numbers they check today, so every dashboard answers a real question.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We audit your data sources, from CRM and Books to spreadsheets and databases, checking quality, gaps and how often each one updates.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We connect the most important sources first, then build the data model, KPIs and dashboards, starting with the reports that matter most.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We show each team how to read its dashboards, filter and drill into the data, and build simple reports of its own.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We schedule data syncs and share dashboards with the right people, then add sources and refine reports as your questions change.",
       },
     ],
     faqs: sharedFaqs,
@@ -328,23 +328,23 @@ export const services: Service[] = [
      process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start by mapping how money moves through your business: how you quote, invoice, collect payments, pay suppliers and close the month.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We review your chart of accounts, tax settings, opening balances and current software to plan a clean move into Zoho Books.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We set up your organisation, taxes, invoice templates, payment gateways and bank feeds, then automate reminders and connect Books to your CRM and inventory.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We train your finance team on invoicing, bank reconciliation, expenses and reports, so the month-end close runs without guesswork.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We migrate your balances and open transactions, run the first month-end close with you, then refine automations as you grow.",
       },
     ],
     faqs: sharedFaqs,
@@ -359,7 +359,7 @@ export const services: Service[] = [
     description:
       "Bring your sales process, customer context, and growth teams into sharper focus.",
     overview:
-      "Sales Cloud is a CRM platform offered by Salesforce that allows businesses to manage their sales processes, track leads and opportunities, and engage with customers in real-time. It helps you follow up on leads, identify key contacts and see a clear, customizable view of all your sales details.",
+      "Sales Cloud is a CRM platform offered by Salesforce that allows businesses to manage their sales processes, track leads and opportunities, and engage with customers in real-time. It helps you follow up on leads, identify key contacts and see a clear, customisable view of all your sales details.",
     features: [
       {
         title: "Pipeline intelligence",
@@ -388,11 +388,11 @@ export const services: Service[] = [
         text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
       },
       {
-        title: "Analyze",
+        title: "Analyse",
         text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
       },
       {
-        title: "Prioritize and Develop",
+        title: "Prioritise and Develop",
         text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
       },
       {
@@ -400,7 +400,7 @@ export const services: Service[] = [
         text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
       },
       {
-        title: "Develop",
+        title: "Deploy",
         text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
       },
     ],
@@ -442,23 +442,23 @@ export const services: Service[] = [
     process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start by mapping how customers reach you today, which channels they use, and how cases move between agents and teams.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We review your case volumes, response times and current tools to find where service slows down and what your agents are missing.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We set up case management, queues, routing, entitlements and a knowledge base, then connect your channels so every conversation lands in one view.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We train agents to handle cases in the service console, and supervisors to manage queues, service levels and reports.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We move channels over in stages and track resolution times and customer satisfaction, then refine routing and automation as needs change.",
       },
     ],
     faqs: sharedFaqs,
@@ -499,23 +499,23 @@ export const services: Service[] = [
     process: [
       {
         title: "Discuss",
-        text: "We start with a focused discovery session to map your sales funnel, team roles, and revenue goals — building a shared picture of what success looks like.",
+        text: "We start with your audiences, channels and campaign goals, and how marketing hands leads over to sales.",
       },
       {
-        title: "Analyze",
-        text: "We dig into your existing data, workflows, and pain points to surface gaps, inefficiencies, and the highest-impact opportunities for your CRM.",
+        title: "Analyse",
+        text: "We review your customer data, consent records and current campaigns to plan segments and decide which data Marketing Cloud needs.",
       },
       {
-        title: "Prioritize and Develop",
-        text: "We rank improvements by business impact and begin building — configuring pipelines, automations, and integrations tailored to how your team actually sells.",
+        title: "Prioritise and Develop",
+        text: "We connect your data sources, build segments and templates, and create the first journeys across email, mobile and web.",
       },
       {
         title: "Train",
-        text: "We deliver hands-on training for every user role so your team feels confident, productive, and ready to get value from the CRM from day one.",
+        text: "We train your marketers to build emails, segments and journeys, and to read engagement reports without waiting on IT.",
       },
       {
-        title: "Develop",
-        text: "We stay close post-launch — measuring adoption, gathering feedback, and continuously refining the system as your sales process evolves.",
+        title: "Deploy",
+        text: "We set up sending domains, test journeys end to end and launch, then refine targeting and content based on the results.",
       },
     ],
     faqs: sharedFaqs,
@@ -562,7 +562,7 @@ export const services: Service[] = [
     process: [
       { title: "Scope", text: "We define what the app or integration must do and how it fits your Zoho stack." },
       { title: "Architect", text: "We design functions, data models and APIs on Catalyst for security and scale." },
-      { title: "Build and test", text: "We develop in short cycles with staging environments and demos along the way." },
+      { title: "Build and test", text: "We build in short cycles in a separate development environment, with demos along the way." },
       { title: "Deploy and support", text: "We push to production, set up monitoring and keep improving after launch." },
     ],
     faqs: sharedFaqs,
@@ -577,7 +577,7 @@ export const services: Service[] = [
     description:
       "Point of sale set up for your stores, with inventory, pricing and payments synced to Zoho Books and Inventory in real time.",
     overview:
-      "Zoho POS brings billing, stock and customer data together at the counter. We set it up for how your stores actually run, with catalogues, pricing rules, taxes, registers and staff roles, then connect it to Zoho Inventory and Books so every sale updates stock and accounts instantly. Whether you run one shop or a chain across cities, your team gets fast checkout and you get a live view of the business.",
+      "Zoho POS brings billing, stock and customer data together at the counter. We set it up for how your stores actually run, with catalogues, pricing rules, taxes, registers and staff roles, then connect it to Zoho Inventory and Books so every sale updates stock and accounts instantly. Whether you run one shop or a chain across cities in India or the US, your team gets fast checkout and you get a live view of the business.",
     features: [
       {
         title: "Store setup",
@@ -591,12 +591,12 @@ export const services: Service[] = [
       },
       {
         title: "Books integration",
-        text: "Sales, refunds and payments posted to Zoho Books automatically, ready for reconciliation and GST.",
+        text: "Sales, refunds and payments posted to Zoho Books automatically, ready for reconciliation and GST or US sales tax filing.",
         icon: BarChart3,
       },
       {
         title: "Payments and hardware",
-        text: "Card terminals, UPI, barcode scanners and receipt printers set up and tested before go-live.",
+        text: "Card terminals, UPI in India, barcode scanners and receipt printers set up and tested before go-live.",
         icon: CreditCard,
       },
     ],
@@ -657,7 +657,7 @@ export const services: Service[] = [
       { title: "Identify", text: "We find the repetitive tasks where an agent can save the most time." },
       { title: "Design", text: "We define the agent's knowledge, actions, permissions and hand-off rules." },
       { title: "Build and test", text: "We configure the agent, connect actions and test it on real scenarios." },
-      { title: "Launch and tune", text: "We roll it out, review conversations and refine it as it learns." },
+      { title: "Launch and tune", text: "We roll it out, review its conversations and refine it based on that review." },
     ],
     faqs: sharedFaqs,
   },

@@ -22,17 +22,11 @@ const CONFIG = resolve(FN, "catalyst-config.json");
 
 // Settings the function reads (src/lib/contact.ts, zoho-lead.ts, turnstile.ts)
 const KEYS = [
-  "ZOHO_CRM_CLIENT_ID",
-  "ZOHO_CRM_CLIENT_SECRET",
-  "ZOHO_CRM_REFRESH_TOKEN",
-  "ZOHO_CRM_ACCOUNTS_URL",
-  "ZOHO_CRM_API_URL",
-  "ZOHO_CRM_LEAD_SOURCE",
-  "ZOHO_CRM_LAYOUT_ID",
+  "ZOHO_CRM_WEBTOLEAD_URL",
   "TURNSTILE_SECRET_KEY",
   "TURNSTILE_HOSTNAMES",
 ];
-const REQUIRED = ["ZOHO_CRM_CLIENT_ID", "ZOHO_CRM_CLIENT_SECRET", "ZOHO_CRM_REFRESH_TOKEN", "TURNSTILE_SECRET_KEY"];
+const REQUIRED = ["ZOHO_CRM_WEBTOLEAD_URL", "TURNSTILE_SECRET_KEY"];
 
 const { combinedEnv } = nextEnv.loadEnvConfig(ROOT, false, { info() {}, error() {} });
 const missing = REQUIRED.filter((k) => !combinedEnv[k]);

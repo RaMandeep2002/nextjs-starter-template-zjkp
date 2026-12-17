@@ -13,7 +13,7 @@ import { ClipReveal, Heading, Rise } from "../ui/motion-kit";
    false. Set `photo` to null to show the monogram instead. */
 const founder = {
   name: "Rahul Gupta",
-  title: "Founder",
+  title: "CEO and founder",
   photo: "/assets/founder-avatar.svg" as string | null,
   isAvatar: true,
   bio: "SRG Digi World was founded to help businesses use technology in practical, meaningful ways. Under the leadership of Rahul Gupta, the team works across Zoho, Salesforce, custom software development and business automation to build solutions that simplify operations and support sustainable growth.",

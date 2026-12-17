@@ -178,7 +178,7 @@ const NAV: NavEntry[] = [
       },
     },
   },
-  { id: "web", label: "Web Development", href: "/website-development" },
+  { id: "web", label: "Website Development", href: "/website-development" },
   {
     id: "custom",
     label: "Custom Development",

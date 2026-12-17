@@ -30,14 +30,14 @@ export const featuredCerts: Cert[] = [
   {
     title: "Zoho",
     subtitle: "Authorized Partner",
-    image: "https://personal1234-development.zohostratus.in/advancedpartner.webp",
+    image: "/assets/certificates/zoho-authorized-partner.webp",
     brand: "zoho",
   },
   {
     title: "Zoho",
     subtitle: "AI Enabled Partner",
     image:
-      "https://personal1234-development.zohostratus.in/zoho-ai-enabled-partner-badge%20%281%29.png",
+      "/assets/certificates/zoho-ai-enabled-partner.png",
     brand: "zoho",
   },
 ];
@@ -47,34 +47,34 @@ export const otherCerts: Cert[] = [
   {
     title: "Salesforce",
     subtitle: "Platform Administrator",
-    image: "https://personal1234-development.zohostratus.in/pa%20%281%29.png",
+    image: "/assets/certificates/salesforce-platform-administrator.png",
     brand: "salesforce",
   },
   {
     title: "Zoho CRM",
     subtitle: "Certified Administrator",
-    image: "https://personal1234-development.zohostratus.in/crm%20%281%29.png",
+    image: "/assets/certificates/zoho-crm-certified-administrator.png",
     brand: "zoho",
   },
   {
     title: "Salesforce",
     subtitle: "Platform Developer I",
     image:
-      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%201.png",
+      "/assets/certificates/salesforce-platform-developer-1.png",
     brand: "salesforce",
   },
   {
     title: "Zoho Creator",
     subtitle: "Certified Developer",
     image:
-      "https://personal1234-development.zohostratus.in/certified-associate-user-medal.png",
+      "/assets/certificates/zoho-creator-certified-developer-associate.png",
     brand: "zoho",
   },
   {
     title: "Salesforce",
     subtitle: "Advanced Administrator",
     image:
-      "https://personal1234-development.zohostratus.in/image%281%29%20%281%29.png",
+      "/assets/certificates/salesforce-advanced-administrator.png",
     brand: "salesforce",
   },
 
@@ -89,7 +89,7 @@ export const otherCerts: Cert[] = [
     title: "Salesforce",
     subtitle: "Platform Developer II",
     image:
-      "https://personal1234-development.zohostratus.in/salefore%20paltform%20dev%202.png",
+      "/assets/certificates/salesforce-platform-developer-2.png",
     brand: "salesforce",
   },
 ];

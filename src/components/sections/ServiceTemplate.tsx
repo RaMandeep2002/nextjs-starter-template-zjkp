@@ -27,7 +27,7 @@ const SIGN_UP_URL =
   "https://store.zoho.com/ResellerCustomerSignUp.do?id=6f4fc6ef2db1f72c59e3831e05e3f81c008eff422323fcc42fdf70cadbbcc2be";
 const SIGN_UP_CATEGORIES = [
   "Zoho",
-  "Salesforce",
+  // "Salesforce",
   "Website Development",
   "Custom Development",
 ];
@@ -333,7 +333,9 @@ export function ServiceTemplate({
           6. PROCESS: numbered steps joined by a hairline
       ========================================================= */}
       <section id="process" aria-labelledby="process-heading" className={`scroll-mt-28 ${sectionY}`}>
-        <div className={wrap}>
+        {/* This section runs a little wider than the shared wrap (1760px vs
+            1600px) so five cards in a row get more room for their text. */}
+        <div className="mx-auto w-full max-w-[1760px] px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
             <div>
               <Label>How we work together</Label>
@@ -348,8 +350,8 @@ export function ServiceTemplate({
           </div>
         </div>
 
-        {/* Steps use the same full width as the shared wrap */}
-        <div className="mx-auto mt-12 w-full max-w-[1600px] px-6 lg:mt-16 lg:px-8">
+        {/* Same width as the heading row above */}
+        <div className="mx-auto mt-12 w-full max-w-[1760px] px-6 lg:mt-16 lg:px-8">
           <ProcessSteps steps={service.process} />
         </div>
       </section>

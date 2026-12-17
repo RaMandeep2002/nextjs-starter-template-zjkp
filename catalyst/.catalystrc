@@ -1,7 +1,6 @@
 {
   "defaults": {
-    "project": 1,
-    "env": 1
+    "project": 1
   },
   "actives": {
     "project": 1,
@@ -10,17 +9,17 @@
   "projects": [
     {
       "idx": 1,
-      "id": "109356000000013024",
-      "name": "Project-Rainfall",
+      "id": "91962000000041001",
+      "name": "SRG-Website",
       "domain": {
-        "id": "50048998996",
-        "name": "project-rainfall-60100803418.development"
+        "id": "50048806669",
+        "name": "srg-website-60092790438.development"
       },
       "timezone": "Asia/Kolkata",
       "env": [
         {
           "idx": 1,
-          "id": "60100803418",
+          "id": "60092790438",
           "name": "Development",
           "type": 3
         }

@@ -11,7 +11,7 @@ export function Logo({ size = "h-10 sm:h-11" }: { size?: string }) {
     >
       {/* Light mode */}
       <Image
-        src="https://personal1234-development.zohostratus.in/main.png"
+        src="/assets/brand/srg-logo-light.png"
         alt="SRG Digi World"
         width={144}
         height={56}
@@ -20,7 +20,7 @@ export function Logo({ size = "h-10 sm:h-11" }: { size?: string }) {
       />
       {/* Dark mode */}
       <Image
-        src="https://personal1234-development.zohostratus.in/logo%20%281%29.png"
+        src="/assets/brand/srg-logo-dark.png"
         alt="SRG Digi World"
         width={144}
         height={56}

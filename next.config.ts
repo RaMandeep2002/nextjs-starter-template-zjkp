@@ -25,11 +25,6 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "personal1234-development.zohostratus.in",
-        pathname: "/**",
-      },
-       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },

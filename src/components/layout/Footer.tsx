@@ -44,9 +44,9 @@ export function Footer() {
           fading out towards the bottom where it is cropped */}
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 w-max -translate-x-1/2 translate-y-[10%] select-none whitespace-nowrap px-[0.04em] text-[11.4cqw] font-semibold leading-none tracking-[-0.04em] text-transparent [background-clip:text] [-webkit-background-clip:text] bg-gradient-to-b from-fg/[0.09] to-fg/0 dark:from-fg/[0.07]"
+        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 w-max -translate-x-1/2 translate-y-[10%] select-none whitespace-nowrap px-[0.04em] text-[11.4cqw] font-semibold leading-none tracking-[-0.04em] text-transparent [background-clip:text] [-webkit-background-clip:text] bg-gradient-to-b from-fg/[0.09] to-fg/0 dark:from-fg/[0.07] uppercase"
       >
-        SRG DIGI WORLD
+        SRG Digi World
       </p>
 
       <div className="mx-auto w-full max-w-[1600px] px-6 pb-[9vw] lg:px-8">
@@ -109,7 +109,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo size="h-14 sm:h-16" />
             <p className="mt-6 max-w-xs text-[15px] leading-[24px] text-fg-2">
-              Making technology simple, and digital progress feel practical for
+              Digital innovation, made practical. Making technology simple for
               ambitious teams.
             </p>
             <div className="mt-6 flex gap-2">

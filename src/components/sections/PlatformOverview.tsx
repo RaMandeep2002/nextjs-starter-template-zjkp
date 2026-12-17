@@ -69,7 +69,7 @@ const productIcons: Record<string, LucideIcon> = {
 };
 
 const whyUs =
-  "We have expertise in implementing and customizing the platform to meet your specific business needs, along with our commitment to providing exceptional customer service and support.";
+  "We have expertise in implementing and customising the platform to meet your specific business needs, along with our commitment to providing exceptional customer service and support.";
 
 export function PlatformOverview({
   platform,

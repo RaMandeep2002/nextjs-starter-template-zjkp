@@ -33,6 +33,16 @@ export const metadata: Metadata = {
   title: "Salesforce",
   description:
     "Salesforce implementation, configuration, automation, integrations and reporting from SRG Digi World, aligned with your sales, service and customer engagement processes.",
+  // Replaces the site-wide list, which leads with "Zoho partner".
+  keywords: [
+    "Salesforce partner",
+    "Salesforce implementation",
+    "Salesforce integration",
+    "Sales Cloud",
+    "Service Cloud",
+    "Marketing Cloud",
+    "SRG Digi World",
+  ],
 };
 
 /* ------------------------------------------------------------------ */

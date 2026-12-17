@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SRG DiGi World",
+  // The root layout's template appends the site name.
+  title: "Privacy Policy",
   description:
-    "Learn how SRG DiGi World collects, uses, discloses, and protects your personal information.",
+    "Learn how SRG Digi World collects, uses, discloses, and protects your personal information.",
 };
 
 const sections = [
@@ -35,7 +36,7 @@ const sections = [
     items: [
       {
         label: "Provide and Improve Our Services",
-        body: "We use your information to deliver and improve the services we offer. This includes personalising your experience, responding to your inquiries, processing transactions, and providing customer support.",
+        body: "We use your information to deliver and improve the services we offer. This includes personalising your experience, responding to your enquiries, processing transactions, and providing customer support.",
       },
       {
         label: "Communicate with You",
@@ -43,7 +44,7 @@ const sections = [
       },
       {
         label: "Analyse and Aggregate Data",
-        body: "We may use your information to analyze trends, track user behaviour, and gather demographic information for research and statistical purposes. This helps us understand and improve our website and services.",
+        body: "We may use your information to analyse trends, track user behaviour, and gather demographic information for research and statistical purposes. This helps us understand and improve our website and services.",
       },
       {
         label: "Legal Compliance",
@@ -66,7 +67,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            How SRG DiGi World collects, uses, discloses, and protects your
+            How SRG Digi World collects, uses, discloses, and protects your
             information.
           </p>
           <p className="mt-6 text-sm text-slate-500">
@@ -79,7 +80,7 @@ export default function PrivacyPolicyPage() {
       <article className="mx-auto max-w-3xl px-6 py-14 sm:py-16">
         {/* Intro */}
         <p className="text-lg leading-relaxed text-slate-700">
-          At SRG DiGi World, we value the privacy of our users and are committed
+          At SRG Digi World, we value the privacy of our users and are committed
           to protecting their personal information. This Privacy Policy explains
           how we collect, use, disclose, and protect the information we gather
           from users of our website and services.
@@ -119,7 +120,7 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mt-3 text-slate-700 leading-relaxed">
             We take reasonable measures to protect the information we collect
-            from unauthorized access, disclosure, alteration, or destruction. We
+            from unauthorised access, disclosure, alteration, or destruction. We
             employ industry-standard security practices and procedures to
             safeguard your data.
           </p>

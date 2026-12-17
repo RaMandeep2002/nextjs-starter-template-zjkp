@@ -280,7 +280,7 @@ export function CookieConsent() {
                 aria-expanded={showPreferences}
                 className={`h-9 rounded-lg px-2 text-[13px] text-fg-2 transition-colors duration-150 hover:text-fg sm:-ml-2 sm:mr-auto ${focusRing}`}
               >
-                {showPreferences ? "Hide options" : "Customize"}
+                {showPreferences ? "Hide options" : "Customise"}
               </button>
 
               {showPreferences ? (

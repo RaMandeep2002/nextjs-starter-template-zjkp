@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 // zod/mini: same validation, a fraction of the client bundle of full "zod".
@@ -8,6 +8,7 @@ import * as z from "zod/mini";
 import Link from "@/components/ui/Link";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/ui/Turnstile";
+import { siteConfig } from "@/data/site-config";
 import { readAttribution } from "@/lib/attribution";
 import { isInternationalPhone, phoneHint } from "@/lib/phone";
 import { isWebsite } from "@/lib/website";
@@ -17,6 +18,10 @@ import { btnPrimary, btnSecondary, fieldLabel, focusRing, inputBase } from "./ho
    the static build (npm run build:static) has no server, so it posts to the
    Catalyst function set in NEXT_PUBLIC_CONTACT_URL at build time. */
 const CONTACT_URL = process.env.NEXT_PUBLIC_CONTACT_URL || "/api/contact";
+
+/* Longest wait for an answer before showing an error. The server allows
+   Zoho CRM 10s, plus the captcha check; past this the connection is stuck. */
+const SUBMIT_TIMEOUT_MS = 25_000;
 
 const services = [
   "Zoho",
@@ -64,11 +69,17 @@ const schema = z.object({
     z.maxLength(MAX_MESSAGE, `Please keep it under ${MAX_MESSAGE} characters`),
   ),
   captchaToken: z.string().check(z.minLength(1, "Please complete the security check")),
+  consent: z
+    .boolean()
+    .check(z.refine((v) => v === true, "Please agree so we can reply to your enquiry")),
 });
 type FormData = z.infer<typeof schema>;
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error" | "captcha">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "success" | "error" | "offline" | "captcha"
+  >("idle");
+  const alertRef = useRef<HTMLDivElement>(null);
   // Bumped to remount the captcha: each token only works once.
   const [captchaKey, setCaptchaKey] = useState(0);
   const {
@@ -80,7 +91,7 @@ export function ContactForm() {
     reset,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { service: "", captchaToken: "" },
+    defaultValues: { service: "", captchaToken: "", consent: false },
   });
 
   // Preselect the service from the link, e.g. /contact?service=Zoho
@@ -103,6 +114,12 @@ export function ContactForm() {
 
   const messageLength = watch("message")?.length ?? 0;
 
+  // Bring a failed send into view: the form is long and the banner may be off-screen.
+  useEffect(() => {
+    if (status === "error" || status === "offline" || status === "captcha")
+      alertRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [status]);
+
   const onSubmit = async (data: FormData) => {
     setStatus("idle");
     try {
@@ -117,6 +134,7 @@ export function ContactForm() {
             : "text/plain;charset=UTF-8",
         },
         body: JSON.stringify({ ...data, attribution: readAttribution() }),
+        signal: AbortSignal.timeout(SUBMIT_TIMEOUT_MS),
       });
       if (response.ok) {
         setStatus("success");
@@ -126,7 +144,8 @@ export function ContactForm() {
       const body = await response.json().catch(() => null);
       setStatus(body?.code === "captcha" ? "captcha" : "error");
     } catch {
-      setStatus("error");
+      // fetch only throws when no answer came back: offline, dropped or timed out.
+      setStatus(navigator.onLine ? "error" : "offline");
     }
     // That token is spent, so a retry needs a new one.
     setCaptchaKey((k) => k + 1);
@@ -298,43 +317,76 @@ export function ContactForm() {
         </div>
       </div>
 
-      {status === "captcha" && (
-        <p
+      {(status === "captcha" || status === "error" || status === "offline") && (
+        <div
+          ref={alertRef}
           role="alert"
           className="mt-6 flex items-start gap-3 rounded-[10px] border border-red-500/30 p-4 text-sm text-red-700 dark:text-red-300"
         >
           <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
           <span>
-            The security check expired. Please complete it again and resend your
-            message.
+            {status === "captcha" ? (
+              <>
+                The security check expired. Please complete it again and resend
+                your message.
+              </>
+            ) : (
+              <>
+                {status === "offline"
+                  ? "You appear to be offline, so your message wasn't sent."
+                  : "We couldn't send your message."}{" "}
+                Your details are still here: complete the security check and try
+                again, or email us at{" "}
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className={`rounded font-medium underline underline-offset-2 ${focusRing}`}
+                >
+                  {siteConfig.email}
+                </a>
+                .
+              </>
+            )}
           </span>
-        </p>
+        </div>
       )}
 
-      {/* {status === "error" && (
-        <p
-          role="alert"
-          className="mt-6 flex items-start gap-3 rounded-[10px] border border-red-500/30 p-4 text-sm text-red-700 dark:text-red-300"
-        >
-          <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
-          <span>
-            We couldn&apos;t send your message. Please try again.
-          </span>
-        </p>
-      )} */}
-
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-sm leading-[20px] text-fg-3">
-          We will use the information you provide to respond to your enquiry
-          and handle your request in accordance with our{" "}
-          <Link
-            href="/privacy-policy"
-            className={`rounded text-fg-2 underline decoration-fg/20 underline-offset-2 transition-colors hover:decoration-fg ${focusRing}`}
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
+        {/* Consent: required, and checked again by the server. */}
+        <div className="max-w-sm">
+          <div className="flex items-start gap-3">
+            <input
+              id="consent"
+              type="checkbox"
+              aria-invalid={!!errors.consent}
+              aria-describedby={errors.consent ? "consent-error" : undefined}
+              className={`mt-0.5 size-4 shrink-0 cursor-pointer rounded accent-brand ${focusRing}`}
+              {...register("consent")}
+            />
+            <label
+              htmlFor="consent"
+              className="cursor-pointer text-sm leading-[20px] text-fg-2"
+            >
+              I agree to SRG Digi World using these details to respond to my
+              enquiry, as described in the{" "}
+              <Link
+                href="/privacy-policy"
+                className={`rounded text-fg underline decoration-fg/20 underline-offset-2 transition-colors hover:decoration-fg ${focusRing}`}
+              >
+                Privacy Policy
+              </Link>
+              .
+            </label>
+          </div>
+          {errors.consent && (
+            <p
+              id="consent-error"
+              role="alert"
+              className="mt-2 flex items-center gap-2 text-sm text-red-600 dark:text-red-400"
+            >
+              <AlertCircle size={16} strokeWidth={1.5} /> {errors.consent.message}
+            </p>
+          )}
+        </div>
         <button
           type="submit"
           disabled={isSubmitting}

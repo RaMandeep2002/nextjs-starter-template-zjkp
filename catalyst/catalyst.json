@@ -4,5 +4,11 @@
     "targets": [
       "contact"
     ]
-  }
+  },
+  "slate": [
+    {
+      "name": "website",
+      "source": "/Volumes/My personal/github/catalyst_frontend/nextjs-starter-template-zjkp/out"
+    }
+  ]
 }

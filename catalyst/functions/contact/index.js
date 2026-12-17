@@ -5,8 +5,8 @@
 
    The logic is src/lib/contact.ts, the same code the normal build's
    /api/contact route runs, compiled into ./dist by `npm run build:contact-function`
-   (run from the project root). Enquiries go to Zoho CRM only. Secrets
-   (ZOHO_CRM_*, TURNSTILE_*) are this function's environment variables,
+   (run from the project root). Enquiries go to the Zoho CRM "webtolead"
+   function only. Secrets (ZOHO_CRM_WEBTOLEAD_URL, TURNSTILE_*) are this function's environment variables,
    never committed in this folder.
 
    CORS: this function answers the browser's CORS checks itself, for the
@@ -18,6 +18,8 @@
 const { handleContact } = require("./dist/lib/contact.js");
 
 const MAX_BODY = 64 * 1024;
+/* readJson's answer for a body over MAX_BODY: answered with 413. */
+const TOO_LARGE = Symbol("too-large");
 
 /* Sites allowed to post the form, e.g.
    "https://srgdigiworld.com,https://www.srgdigiworld.com". */
@@ -51,6 +53,7 @@ function readJson(req) {
   if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body))
     return Promise.resolve(req.body);
   if (typeof req.body === "string" || Buffer.isBuffer(req.body)) {
+    if (Buffer.byteLength(req.body) > MAX_BODY) return Promise.resolve(TOO_LARGE);
     try {
       return Promise.resolve(JSON.parse(req.body.toString()));
     } catch {
@@ -58,19 +61,37 @@ function readJson(req) {
     }
   }
   return new Promise((resolve) => {
-    let data = "";
+    // Settles once: whichever of the events below comes first.
+    let settled = false;
+    const done = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const chunks = [];
+    let size = 0;
     req.on("data", (chunk) => {
-      data += chunk;
-      if (data.length > MAX_BODY) req.destroy();
+      size += chunk.length; // bytes, not characters
+      if (size > MAX_BODY) {
+        // Stop collecting and drain the rest, keeping the connection open
+        // so the 413 can still be sent.
+        req.removeAllListeners("data");
+        req.resume();
+        done(TOO_LARGE);
+        return;
+      }
+      chunks.push(chunk);
     });
     req.on("end", () => {
       try {
-        resolve(JSON.parse(data));
+        done(JSON.parse(Buffer.concat(chunks).toString("utf8")));
       } catch {
-        resolve(null);
+        done(null);
       }
     });
-    req.on("error", () => resolve(null));
+    req.on("error", () => done(null));
+    // The visitor went away mid-upload: stop waiting.
+    req.on("close", () => done(null));
   });
 }
 
@@ -93,7 +114,11 @@ module.exports = async (req, res) => {
       return res.end();
     }
     if (req.method !== "POST") return send(req, res, 405, { error: "Method not allowed" });
+    // Refuse early when the declared size is already over the limit.
+    if (Number(req.headers["content-length"]) > MAX_BODY)
+      return send(req, res, 413, { error: "Request too large." });
     const input = await readJson(req);
+    if (input === TOO_LARGE) return send(req, res, 413, { error: "Request too large." });
     const forwarded = req.headers["x-forwarded-for"];
     const { status, body } = await handleContact(input, {
       remoteIp: (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim(),

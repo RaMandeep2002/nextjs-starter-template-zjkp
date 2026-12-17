@@ -19,6 +19,7 @@ import {
   projects,
   publicView,
 } from "@/data/projects";
+import { siteConfig } from "@/data/site-config";
 
 export const dynamicParams = false;
 
@@ -31,13 +32,38 @@ export async function generateMetadata({
 }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = projectBySlug.get(slug);
-  return project
-    ? {
-        title: project.title,
-        description: project.summary,
-        alternates: { canonical: `/case-studies/${slug}` },
-      }
-    : {};
+  if (!project) return {};
+
+  /* Sharing tags and keywords for this page alone. Next.js replaces the root
+     layout's openGraph and twitter objects instead of merging them, so the
+     shared fields are repeated here. The client is named only if approved. */
+  const view = project.kind === "case-study" ? publicView(project) : null;
+  const url = `/case-studies/${slug}`;
+  const keywords = [
+    `${project.category} case study`,
+    ...project.stack,
+    ...(view ? [view.industry, view.client] : []),
+    siteConfig.name,
+  ];
+  return {
+    title: project.title,
+    description: project.summary,
+    keywords: [...new Set(keywords)],
+    alternates: { canonical: url },
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      url,
+      siteName: siteConfig.name,
+      locale: "en_US",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary,
+    },
+  };
 }
 
 /* One easing for every hover on the page. */
@@ -323,7 +349,7 @@ export default async function ProjectPage({
                       <span className="mb-2 flex h-9 w-fit items-center rounded-lg bg-white px-2 ring-1 ring-line">
                         <Image
                           src={f.logo}
-                          alt=""
+                          alt={`${f.value} logo`}
                           width={96}
                           height={36}
                           className="h-6 w-auto object-contain"
@@ -351,6 +377,25 @@ export default async function ProjectPage({
               </ul>
             </div>
           </HeroItem>
+
+          {/* Publication statement: named clients only once their written
+              approval is recorded (approvedOn); anonymous ones say so. Our
+              own projects show nothing. */}
+          {study && view && (study.approvedOn || !study.approvals.name) && (
+            <HeroItem>
+              <p className="mt-6 flex items-center gap-2 text-sm text-fg-3">
+                <ShieldCheck
+                  size={16}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
+                {study.approvals.name
+                  ? `Published with permission from ${view.client}.`
+                  : "Published anonymously. Client details are withheld."}
+              </p>
+            </HeroItem>
+          )}
 
           {!study && (
             <HeroItem>

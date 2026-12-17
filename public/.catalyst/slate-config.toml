@@ -1,0 +1,4 @@
+# Catalyst Slate settings. Kept in public/ so every static build copies it
+# into out/.catalyst/, where `catalyst deploy slate website` looks for it.
+framework = "static"
+deployment_name = "default"

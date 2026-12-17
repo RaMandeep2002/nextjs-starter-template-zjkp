@@ -20,6 +20,8 @@ const contactSchema = z.object({
   website: z.string().trim().min(1).max(200).refine(isWebsite),
   service: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(2000),
+  /** The form's required consent box. Without it the enquiry is refused. */
+  consent: z.literal(true),
   /* Campaign tags and pages from the visit (src/lib/attribution.ts).
      Optional: a visitor with storage blocked still gets through. */
   attribution: z
@@ -103,7 +105,7 @@ export async function handleContact(
   if (seenRecently(key)) return { status: 200, body: { ok: true, duplicate: true } };
   recent.set(key, Date.now());
 
-  // Enquiries go to Zoho CRM only. (Email sending was removed: SMTP could
+  // Enquiries go to the Zoho CRM webtolead function only. (Email sending was removed: SMTP could
   // not connect from the Catalyst function.)
   try {
     await submitLead(enquiry.data);

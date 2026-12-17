@@ -235,7 +235,7 @@ export function Hero() {
         { title: "Opportunity Stage Update", desc: "Stage changed: Proposal / Price Quote", status: "ok" },
         { title: "Salesforce CPQ Calculation", desc: "Auto-applied volume discount & multi-currency rules", status: "ok" },
         { title: "Contract PDF Generation", desc: "Formatted via DocuSign REST webhook", status: "ok" },
-        { title: "ERP & NetSuite Synchronization", desc: "Ledger updated and finance team alerted", status: "ok" },
+        { title: "ERP & NetSuite Synchronisation", desc: "Ledger updated and finance team alerted", status: "ok" },
       ],
     },
     web: {
@@ -444,7 +444,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a3ff12] opacity-80" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10b981] dark:bg-[#a3ff12]" />
             </span>
-            <span className="font-bold text-[#16068f] dark:text-[#a3ff12]">SRG DIGI WORLD</span>
+            <span className="font-bold uppercase text-[#16068f] dark:text-[#a3ff12]">SRG Digi World</span>
             <span className="h-3 w-[1px] bg-neutral-300 dark:bg-neutral-700" />
             <span className="text-neutral-600 dark:text-neutral-300">
               Enterprise Cloud &amp; Web Systems
@@ -710,7 +710,7 @@ export function Hero() {
                 </div>
 
                 <div className="mt-4 rounded-lg bg-emerald-500/10 p-2.5 text-center text-xs font-semibold text-emerald-700 dark:bg-[#a3ff12]/10 dark:text-[#a3ff12]">
-                  ✓ All endpoints fully synchronized
+                  ✓ All endpoints fully synchronised
                 </div>
               </div>
             </div>
@@ -803,7 +803,7 @@ export function AboutSnapshot() {
             <SectionHeading
               eyebrow="A Clear Modern Edge"
               title="Technology should feel like momentum, not maintenance."
-              text="With SRG DiGi World you choose inventiveness, clarity and productive outcome. Our team analyses your brand closely, studies the depths of it and formulates a plan of action that works the best for you. Each project is handled with utmost care and innovation so that you leave with a pleasant experience. We simplify technology and make it seem like cakewalk! "
+              text="With SRG Digi World you choose inventiveness, clarity and productive outcome. Our team analyses your brand closely, studies the depths of it and formulates a plan of action that works the best for you. Each project is handled with utmost care and innovation so that you leave with a pleasant experience. We simplify technology and make it seem like cakewalk! "
             />
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -1016,7 +1016,7 @@ export function ServicesSection() {
                   </div>
                   <div className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                     <strong className="block font-bold">100 / 100 Speed Score</strong>
-                    Edge-rendered &amp; SEO-optimized
+                    Edge-rendered &amp; SEO-optimised
                   </div>
                 </div>
               </div>
@@ -1306,7 +1306,7 @@ export function ProcessSection() {
     {
       num: "01",
       title: "Discover & Audit",
-      desc: "We diagnose your current data bottlenecks, software spend, and operational pain points to design a clear, prioritized architectural plan.",
+      desc: "We diagnose your current data bottlenecks, software spend, and operational pain points to design a clear, prioritised architectural plan.",
       deliverable: "Architecture Blueprint & Scope",
     },
     {
@@ -1553,11 +1553,11 @@ export function FaqSection() {
     },
     {
       q: "What happens after our project launches? Do you provide ongoing maintenance?",
-      a: "We offer tailored SLA support packages including 24/7 emergency error monitoring, ongoing feature additions, periodic schema optimizations, and quarterly workflow audits.",
+      a: "We offer tailored SLA support packages including 24/7 emergency error monitoring, ongoing feature additions, periodic schema optimisations, and quarterly workflow audits.",
     },
     {
       q: "Can you build custom web applications that integrate bi-directionally with our CRM?",
-      a: "Absolutely. We specialize in building Next.js web applications, client portals, and e-commerce storefronts that communicate in real-time with your CRM and backend databases via secure REST APIs and webhooks.",
+      a: "Absolutely. We specialise in building Next.js web applications, client portals, and e-commerce storefronts that communicate in real-time with your CRM and backend databases via secure REST APIs and webhooks.",
     },
   ];
 
@@ -1688,7 +1688,7 @@ export function FinalCta() {
                 rel="noreferrer"
                 className="inline-flex h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
               >
-                <span>Instant WhatsApp Inquiry</span>
+                <span>Instant WhatsApp Enquiry</span>
                 <ArrowUpRight size={16} />
               </a>
             </div>
